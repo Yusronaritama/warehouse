@@ -174,19 +174,19 @@ function handleConfirmStockAction({ item, type, amount, input_unit, notes }) {
     <Head title="Warehouse Inventory & Asset Manager (Nordic Dim)" />
 
     <AuthenticatedLayout>
-        <!-- Page Title & Header Bar (Nordic Dim: bg-[#2E3440]/95 border-b border-[#434C5E]) -->
+        <!-- Page Title & Header Bar (Nordic Dim: bg-white/80 border-b border-[#434C5E]) -->
         <template #header>
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div class="flex items-center gap-2.5">
-                    <span class="p-1.5 bg-[#434C5E] border border-[#4C566A] rounded-lg text-[#88C0D0]">
+                    <span class="p-1.5 bg-sky-50/90 border border-white/80 rounded-lg text-sky-600">
                         <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
                         </svg>
                     </span>
                     <div>
-                        <h1 class="text-lg sm:text-xl font-bold tracking-tight text-[#ECEFF4] flex items-center gap-2">
+                        <h1 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 flex items-center gap-2">
                             <span>Manajemen Stok & Aset Gudang</span>
-                            <span class="hidden sm:inline-flex text-[11px] font-mono font-medium px-2 py-0.5 rounded-full bg-[#A3BE8C]/15 text-[#A3BE8C] border border-[#A3BE8C]/30">
+                            <span class="hidden sm:inline-flex text-[11px] font-mono font-medium px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 border border-emerald-400/50">
                                 Live Database
                             </span>
                         </h1>
@@ -194,12 +194,12 @@ function handleConfirmStockAction({ item, type, amount, input_unit, notes }) {
                 </div>
 
                 <div class="flex items-center gap-2">
-                    <!-- Tombol Sekunder: Scan Barcode Rak (bg-[#434C5E] hover:bg-[#4C566A] text-[#ECEFF4] border border-[#4C566A]) -->
+                    <!-- Tombol Sekunder: Scan Barcode Rak (bg-sky-50/90 hover:bg-sky-100 text-slate-900 border border-white/80) -->
                     <button
                         @click="isScanModalOpen = true; initialScanCode = ''"
-                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#434C5E] hover:bg-[#4C566A] text-[#ECEFF4] border border-[#4C566A] font-semibold text-xs transition-all shadow-xs active:scale-95"
+                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-50/90 hover:bg-sky-100 text-slate-900 border border-white/80 font-semibold text-xs transition-all shadow-xs active:scale-95"
                     >
-                        <svg class="w-4 h-4 text-[#88C0D0]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <svg class="w-4 h-4 text-sky-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" />
                         </svg>
                         <span>Scan Rak</span>
@@ -208,19 +208,19 @@ function handleConfirmStockAction({ item, type, amount, input_unit, notes }) {
                     <!-- Tombol Sekunder: Master Barcode Link -->
                     <Link
                         :href="route('barcodes.index')"
-                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#434C5E] hover:bg-[#4C566A] text-[#ECEFF4] border border-[#4C566A] font-semibold text-xs transition-all shadow-xs active:scale-95"
+                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-50/90 hover:bg-sky-100 text-slate-900 border border-white/80 font-semibold text-xs transition-all shadow-xs active:scale-95"
                         title="Master Barcode Rak"
                     >
-                        <svg class="w-4 h-4 text-[#88C0D0]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <svg class="w-4 h-4 text-sky-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
                         </svg>
                         <span>Master Barcode</span>
                     </Link>
 
-                    <!-- Tombol CTA Utama: Tambah Barang (bg-[#5E81AC] hover:bg-[#81A1C1] text-[#ECEFF4]) -->
+                    <!-- Tombol CTA Utama: Tambah Barang (bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white) -->
                     <button
                         @click="handleOpenCreateDrawer"
-                        class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#5E81AC] hover:bg-[#81A1C1] text-[#ECEFF4] font-semibold text-xs transition-all shadow-xs active:scale-95"
+                        class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white font-semibold text-xs transition-all shadow-xs active:scale-95"
                     >
                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" />
@@ -289,11 +289,11 @@ function handleConfirmStockAction({ item, type, amount, input_unit, notes }) {
             :suggested-racks="dbRacks"
         />
 
-        <!-- 6. Floating Action Button (FAB) di Area Bawah Layar (< md) untuk Akses Langsung RackScanModal (bg-[#88C0D0] text-[#2E3440] font-semibold shadow-lg) -->
+        <!-- 6. Floating Action Button (FAB) di Area Bawah Layar (< md) -->
         <button
             type="button"
             @click="isScanModalOpen = true; initialScanCode = ''"
-            class="fixed bottom-20 right-4 z-40 md:hidden w-14 h-14 rounded-full bg-[#88C0D0] hover:bg-[#81A1C1] text-[#2E3440] font-bold shadow-lg shadow-[#88C0D0]/20 flex items-center justify-center active:scale-95 transition-all focus:outline-none focus:ring-2 focus:ring-[#88C0D0]"
+            class="fixed bottom-20 right-4 z-40 md:hidden w-14 h-14 rounded-full bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white font-bold shadow-lg shadow-sky-500/30 flex items-center justify-center active:scale-95 transition-all focus:outline-none focus:ring-2 focus:ring-sky-400"
             title="Scan Barcode Rak"
             aria-label="Scan Barcode Rak"
         >

@@ -67,14 +67,14 @@ const recentActivities = [
         <!-- Terminal Header -->
         <div class="wh-console-header">
             <div class="flex items-center gap-3">
-                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-[#242933] border border-[#4C566A]/60 text-xs font-mono font-medium text-[#D8DEE9]">
-                    <span class="w-2 h-2 rounded-full bg-[#A3BE8C]"></span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-white/80 backdrop-blur-xl border border-white/80 text-xs font-mono font-medium text-slate-700">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
                     SIMULASI TERMINAL GUDANG
                 </span>
             </div>
 
             <!-- Tab Switcher (Nordic Dim) -->
-            <div class="flex items-center gap-1.5 bg-[#242933] p-1.5 rounded-xl border border-[#4C566A]/60 text-xs">
+            <div class="flex items-center gap-1.5 bg-white/80 backdrop-blur-xl p-1.5 rounded-xl border border-white/80 text-xs">
                 <button
                     type="button"
                     class="wh-tab-btn"
@@ -115,9 +115,9 @@ const recentActivities = [
         <div class="wh-console-body">
             <!-- TAB 1: RACK MATRIX VIEW -->
             <div v-if="activeTab === 'racks'" class="space-y-5">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#D8DEE9] pb-1">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-700 pb-1">
                     <span>Pilih salah satu slot rak untuk memeriksa alokasi SKU dan kuantitas:</span>
-                    <span class="inline-flex items-center gap-1.5 font-mono text-[#88C0D0] bg-[#88C0D0]/10 px-2.5 py-1 rounded-md border border-[#88C0D0]/25">
+                    <span class="inline-flex items-center gap-1.5 font-mono text-sky-600 bg-sky-500/10 px-2.5 py-1 rounded-md border border-sky-400/60">
                         Rata-rata Utilisasi: 65.8%
                     </span>
                 </div>
@@ -132,14 +132,14 @@ const recentActivities = [
                         @click="selectSlot(slot)"
                     >
                         <div class="flex items-center justify-between mb-2">
-                            <span class="font-mono font-bold text-sm text-[#ECEFF4]">{{ slot.id }}</span>
+                            <span class="font-mono font-bold text-sm text-slate-900">{{ slot.id }}</span>
                             <span
                                 class="text-[11px] font-mono px-2 py-0.5 rounded-full font-semibold"
                                 :class="{
-                                    'bg-[#A3BE8C]/15 text-[#A3BE8C] border border-[#A3BE8C]/30': slot.status === 'optimal',
-                                    'bg-[#88C0D0]/15 text-[#88C0D0] border border-[#88C0D0]/30': slot.status === 'normal',
-                                    'bg-[#EBCB8B]/15 text-[#EBCB8B] border border-[#EBCB8B]/30': slot.status === 'warning',
-                                    'bg-[#434C5E]/60 text-[#A5B1C2] border border-[#4C566A]': slot.status === 'empty'
+                                    'bg-emerald-500/15 text-emerald-700 border border-emerald-400/50': slot.status === 'optimal',
+                                    'bg-sky-500/15 text-sky-700 border border-sky-400/60': slot.status === 'normal',
+                                    'bg-amber-400/20 text-amber-800 border border-amber-400/60': slot.status === 'warning',
+                                    'bg-sky-50/90 text-slate-500 border border-white/80': slot.status === 'empty'
                                 }"
                             >
                                 {{ slot.usage }}% Terisi
@@ -147,22 +147,22 @@ const recentActivities = [
                         </div>
 
                         <!-- Progress Bar -->
-                        <div class="w-full bg-[#242933] rounded-full h-2 mb-2.5 overflow-hidden border border-[#4C566A]/40">
+                        <div class="w-full bg-white/80 backdrop-blur-xl rounded-full h-2 mb-2.5 overflow-hidden border border-white/80">
                             <div
                                 class="h-2 rounded-full transition-all duration-300"
                                 :class="{
-                                    'bg-[#A3BE8C]': slot.status === 'optimal',
-                                    'bg-[#88C0D0]': slot.status === 'normal',
-                                    'bg-[#EBCB8B]': slot.status === 'warning',
-                                    'bg-[#4C566A]': slot.status === 'empty'
+                                    'bg-emerald-500': slot.status === 'optimal',
+                                    'bg-sky-500': slot.status === 'normal',
+                                    'bg-amber-400': slot.status === 'warning',
+                                    'bg-slate-200': slot.status === 'empty'
                                 }"
                                 :style="{ width: `${slot.usage}%` }"
                             ></div>
                         </div>
 
                         <div class="text-left">
-                            <p class="text-xs text-[#ECEFF4] font-medium truncate">{{ slot.item }}</p>
-                            <p class="text-[11px] text-[#A5B1C2] font-mono mt-0.5">{{ slot.level }}</p>
+                            <p class="text-xs text-slate-900 font-medium truncate">{{ slot.item }}</p>
+                            <p class="text-[11px] text-slate-500 font-mono mt-0.5">{{ slot.level }}</p>
                         </div>
                     </button>
                 </div>
@@ -171,19 +171,19 @@ const recentActivities = [
                 <div class="wh-inspector-box">
                     <div class="flex items-start justify-between flex-wrap gap-4">
                         <div>
-                            <span class="text-xs font-mono uppercase tracking-wider text-[#88C0D0] font-semibold">
+                            <span class="text-xs font-mono uppercase tracking-wider text-sky-600 font-semibold">
                                 Detail Slot Terpilih
                             </span>
-                            <h4 class="text-base font-bold text-[#ECEFF4] mt-1">
+                            <h4 class="text-base font-bold text-slate-900 mt-1">
                                 {{ selectedSlot.id }} ({{ selectedSlot.zone }})
                             </h4>
-                            <p class="text-xs text-[#D8DEE9] mt-1">
-                                Konten: <strong class="text-[#ECEFF4]">{{ selectedSlot.item }}</strong> &bull; SKU: <span class="font-mono text-[#88C0D0]">{{ selectedSlot.sku }}</span>
+                            <p class="text-xs text-slate-700 mt-1">
+                                Konten: <strong class="text-slate-900">{{ selectedSlot.item }}</strong> &bull; SKU: <span class="font-mono text-sky-600">{{ selectedSlot.sku }}</span>
                             </p>
                         </div>
                         <div class="text-right">
-                            <span class="text-xs text-[#A5B1C2] block">Kuantitas Tersimpan</span>
-                            <span class="text-xl font-mono font-bold text-[#A3BE8C]">{{ selectedSlot.qty }}</span>
+                            <span class="text-xs text-slate-500 block">Kuantitas Tersimpan</span>
+                            <span class="text-xl font-mono font-bold text-emerald-600">{{ selectedSlot.qty }}</span>
                         </div>
                     </div>
                 </div>
@@ -191,22 +191,22 @@ const recentActivities = [
 
             <!-- TAB 2: BARCODE SIMULATION VIEW -->
             <div v-if="activeTab === 'scanner'" class="space-y-5">
-                <div class="text-xs text-[#D8DEE9]">
+                <div class="text-xs text-slate-700">
                     Uji coba bagaimana sistem WAREFIVE membaca barcode rak atau label SKU barang:
                 </div>
 
                 <div class="flex flex-wrap items-center gap-2.5">
-                    <span class="text-xs text-[#A5B1C2]">Pilih sampel uji:</span>
+                    <span class="text-xs text-slate-500">Pilih sampel uji:</span>
                     <button
                         type="button"
-                        class="px-3 py-1.5 rounded-lg bg-[#2E3440] hover:bg-[#434C5E] text-xs text-[#88C0D0] font-mono border border-[#4C566A] transition-colors"
+                        class="px-3 py-1.5 rounded-lg bg-white/70 backdrop-blur-xl hover:bg-sky-50/90 text-xs text-sky-600 font-mono border border-white/80 transition-colors"
                         @click="testScan('WH-KRWNG-RACK-B02')"
                     >
                         Barcode Rak: WH-KRWNG-RACK-B02
                     </button>
                     <button
                         type="button"
-                        class="px-3 py-1.5 rounded-lg bg-[#2E3440] hover:bg-[#434C5E] text-xs text-[#81A1C1] font-mono border border-[#4C566A] transition-colors"
+                        class="px-3 py-1.5 rounded-lg bg-white/70 backdrop-blur-xl hover:bg-sky-50/90 text-xs text-blue-600 font-mono border border-white/80 transition-colors"
                         @click="testScan('SKU-HYD-550')"
                     >
                         Barcode Barang: SKU-HYD-550
@@ -214,7 +214,7 @@ const recentActivities = [
                 </div>
 
                 <!-- Simulated Scanner Display -->
-                <div class="p-5 rounded-xl bg-[#2E3440] border border-[#4C566A]/60 flex flex-col md:flex-row items-center gap-6">
+                <div class="p-5 rounded-xl bg-white/70 backdrop-blur-xl border border-white/80 flex flex-col md:flex-row items-center gap-6">
                     <!-- SVG Barcode Graphic Mockup -->
                     <div class="flex flex-col items-center bg-white p-3.5 rounded-lg border border-slate-300 shadow-sm">
                         <svg class="h-14 w-48 text-black" viewBox="0 0 200 60" fill="currentColor">
@@ -256,19 +256,19 @@ const recentActivities = [
                     <!-- Scan Telemetry Response -->
                     <div class="flex-1 w-full space-y-2 text-xs">
                         <div class="flex items-center gap-2">
-                            <span class="w-2 h-2 rounded-full bg-[#A3BE8C]"></span>
-                            <span class="font-mono text-[#A3BE8C] font-bold uppercase tracking-wide">{{ scanResult.type }}</span>
+                            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                            <span class="font-mono text-emerald-600 font-bold uppercase tracking-wide">{{ scanResult.type }}</span>
                         </div>
-                        <h4 class="text-sm font-bold text-[#ECEFF4]">{{ scanResult.title }}</h4>
-                        <p class="text-[#D8DEE9]">{{ scanResult.capacity }}</p>
-                        <p class="text-[#A5B1C2] font-mono">{{ scanResult.itemsCount }} &bull; {{ scanResult.updatedAt }}</p>
+                        <h4 class="text-sm font-bold text-slate-900">{{ scanResult.title }}</h4>
+                        <p class="text-slate-700">{{ scanResult.capacity }}</p>
+                        <p class="text-slate-500 font-mono">{{ scanResult.itemsCount }} &bull; {{ scanResult.updatedAt }}</p>
                     </div>
                 </div>
             </div>
 
             <!-- TAB 3: ACTIVITY LOGS VIEW -->
             <div v-if="activeTab === 'activity'" class="space-y-3">
-                <div class="text-xs text-[#D8DEE9]">
+                <div class="text-xs text-slate-700">
                     Aktivitas mutasi barang dan pencatatan audit log terkini di gudang:
                 </div>
 
@@ -276,27 +276,27 @@ const recentActivities = [
                     <div
                         v-for="(act, idx) in recentActivities"
                         :key="idx"
-                        class="p-3.5 rounded-xl bg-[#2E3440] border border-[#4C566A]/60 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs"
+                        class="p-3.5 rounded-xl bg-white/70 backdrop-blur-xl border border-white/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs"
                     >
                         <div class="flex items-start sm:items-center gap-3">
-                            <span class="font-mono text-[#A5B1C2] whitespace-nowrap">{{ act.time }}</span>
+                            <span class="font-mono text-slate-500 whitespace-nowrap">{{ act.time }}</span>
                             <span
                                 class="px-2.5 py-0.5 rounded text-[10px] font-mono font-bold"
                                 :class="{
-                                    'bg-[#A3BE8C]/15 text-[#A3BE8C] border border-[#A3BE8C]/30': act.type === 'INBOUND',
-                                    'bg-[#EBCB8B]/15 text-[#EBCB8B] border border-[#EBCB8B]/30': act.type === 'MUTASI',
-                                    'bg-[#88C0D0]/15 text-[#88C0D0] border border-[#88C0D0]/30': act.type === 'BARCODE',
-                                    'bg-[#BF616A]/15 text-[#BF616A] border border-[#BF616A]/30': act.type === 'OUTBOUND',
+                                    'bg-emerald-500/15 text-emerald-700 border border-emerald-400/50': act.type === 'INBOUND',
+                                    'bg-amber-400/20 text-amber-800 border border-amber-400/60': act.type === 'MUTASI',
+                                    'bg-sky-500/15 text-sky-700 border border-sky-400/60': act.type === 'BARCODE',
+                                    'bg-rose-500/15 text-rose-700 border border-rose-400/50': act.type === 'OUTBOUND',
                                 }"
                             >
                                 {{ act.badge }}
                             </span>
-                            <span class="text-[#ECEFF4]">{{ act.text }}</span>
+                            <span class="text-slate-900">{{ act.text }}</span>
                         </div>
-                        <div class="flex items-center gap-2 text-[#A5B1C2] sm:text-right text-[11px]">
-                            <span class="font-mono text-[#88C0D0]">{{ act.rack }}</span>
+                        <div class="flex items-center gap-2 text-slate-500 sm:text-right text-[11px]">
+                            <span class="font-mono text-sky-600">{{ act.rack }}</span>
                             <span class="text-[#4C566A]">&bull;</span>
-                            <span class="text-[#A5B1C2]">{{ act.operator }}</span>
+                            <span class="text-slate-500">{{ act.operator }}</span>
                         </div>
                     </div>
                 </div>
@@ -310,22 +310,22 @@ const recentActivities = [
     width: 100%;
     max-width: 1100px;
     margin: 0 auto;
-    background: #3B4252;
-    border: 1px solid rgba(76, 86, 106, 0.6);
+    background: rgba(255, 255, 255, 0.68); backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.85);
     border-radius: 16px;
     overflow: hidden;
-    box-shadow: 0 20px 35px -10px rgba(36, 41, 51, 0.6);
+    box-shadow: 0 10px 30px -8px rgba(14, 116, 144, 0.12);
     transition: border-color 0.2s ease;
 }
 
 .wh-console-card:hover {
-    border-color: rgba(136, 192, 208, 0.4);
+    border-color: rgba(14, 165, 233, 0.45);
 }
 
 .wh-console-header {
-    background: #2E3440;
+    background: rgba(255, 255, 255, 0.72);
     padding: 1rem 1.5rem;
-    border-bottom: 1px solid rgba(76, 86, 106, 0.6);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.85);
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -339,7 +339,7 @@ const recentActivities = [
     gap: 0.45rem;
     padding: 0.45rem 0.85rem;
     border-radius: 8px;
-    color: #A5B1C2;
+    color: #475569;
     background: transparent;
     border: none;
     cursor: pointer;
@@ -350,17 +350,17 @@ const recentActivities = [
 }
 
 .wh-tab-btn:hover {
-    color: #ECEFF4;
-    background: rgba(255, 255, 255, 0.06);
+    color: #0f172a;
+    background: rgba(224, 242, 254, 0.7);
 }
 
 .wh-tab-btn:focus-visible {
-    outline: 2px solid #88C0D0;
+    outline: 2px solid #0ea5e9;
 }
 
 .wh-tab-btn--active {
-    color: #ECEFF4;
-    background: #5E81AC;
+    color: #ffffff;
+    background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
     font-weight: 600;
 }
 
@@ -370,8 +370,8 @@ const recentActivities = [
 }
 
 .wh-slot-item {
-    background: #2E3440;
-    border: 1px solid rgba(76, 86, 106, 0.6);
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.9);
     border-radius: 12px;
     padding: 1rem;
     cursor: pointer;
@@ -381,25 +381,25 @@ const recentActivities = [
 }
 
 .wh-slot-item:hover {
-    border-color: rgba(136, 192, 208, 0.4);
+    border-color: rgba(14, 165, 233, 0.45);
     transform: translateY(-1px);
 }
 
 .wh-slot-item:focus-visible {
-    outline: 2px solid #88C0D0;
+    outline: 2px solid #0ea5e9;
 }
 
 .wh-slot-item--selected {
-    border-color: #88C0D0;
-    background: #434C5E;
-    box-shadow: 0 0 14px rgba(136, 192, 208, 0.2);
+    border-color: #0284c7;
+    background: rgba(224, 242, 254, 0.85);
+    box-shadow: 0 0 14px rgba(14, 165, 233, 0.2);
 }
 
 .wh-inspector-box {
     margin-top: 1.25rem;
     padding: 1.25rem 1.5rem;
     border-radius: 12px;
-    background: #2E3440;
-    border: 1px solid rgba(136, 192, 208, 0.3);
+    background: rgba(255, 255, 255, 0.78);
+    border: 1px solid rgba(186, 230, 253, 0.9);
 }
 </style>

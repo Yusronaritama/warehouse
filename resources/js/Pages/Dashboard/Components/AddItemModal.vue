@@ -328,9 +328,9 @@ function submit() {
 </script>
 
 <template>
-    <div v-if="modelValue" class="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
-        <div class="bg-slate-900 border border-slate-800 rounded-xl max-w-lg w-full p-6 shadow-2xl">
-            <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+    <div v-if="modelValue" class="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-white/85 backdrop-blur-xl backdrop-blur-sm">
+        <div class="bg-white/85 backdrop-blur-xl border border-sky-100 rounded-xl max-w-lg w-full p-6 shadow-2xl">
+            <div class="flex items-center justify-between pb-3 border-b border-sky-100">
                 <h3 class="text-lg font-bold text-white flex items-center gap-2">
                     <span class="p-1 rounded bg-amber-500/10 text-amber-400 border border-amber-500/20">
                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -339,26 +339,26 @@ function submit() {
                     </span>
                     Tambah Barang & Cantumkan Lokasi Rak
                 </h3>
-                <button @click="close" class="text-slate-400 hover:text-white text-xl">&times;</button>
+                <button @click="close" class="text-slate-500 hover:text-slate-900 text-xl">&times;</button>
             </div>
 
             <form @submit.prevent="submit" class="mt-4 space-y-3.5">
                 <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-300 mb-1">Kode SKU / Aset</label>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Kode SKU / Aset</label>
                         <input
                             v-model="form.code"
                             type="text"
                             placeholder="cth: AST-LIFT-002"
                             required
-                            class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:border-amber-500 font-mono"
+                            class="w-full bg-slate-950 border border-sky-200 rounded-lg px-3 py-2 text-sm text-white focus:border-amber-500 font-mono"
                         />
                     </div>
 
                     <!-- Kategori dengan Fleksibilitas Tambah Kategori Baru -->
                     <div>
                         <div class="flex items-center justify-between mb-1">
-                            <label class="block text-xs font-semibold text-slate-300">
+                            <label class="block text-xs font-semibold text-slate-700">
                                 Kategori <span class="text-rose-400">*</span>
                             </label>
                             <button
@@ -375,7 +375,7 @@ function submit() {
                             <select
                                 :value="form.category"
                                 @change="onCategorySelect"
-                                class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:border-amber-500"
+                                class="w-full bg-slate-950 border border-sky-200 rounded-lg px-3 py-2 text-sm text-white focus:border-amber-500"
                                 required
                             >
                                 <option v-for="cat in allCategories" :key="cat" :value="cat">
@@ -400,7 +400,7 @@ function submit() {
                                 <button
                                     type="button"
                                     @click="isCustomCategory = false; form.category = allCategories[0] || 'Bahan Baku'"
-                                    class="absolute right-2 top-1/2 -translate-y-1/2 px-1.5 py-0.5 rounded text-[10px] bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700"
+                                    class="absolute right-2 top-1/2 -translate-y-1/2 px-1.5 py-0.5 rounded text-[10px] bg-sky-50/85 hover:bg-slate-700 text-slate-700 border border-sky-200"
                                 >
                                     Batal
                                 </button>
@@ -408,13 +408,13 @@ function submit() {
 
                             <!-- Chips Kategori yang Tersimpan -->
                             <div v-if="allCategories.length > 0" class="flex flex-wrap items-center gap-1">
-                                <span class="text-[10px] text-slate-400">Pilihan cepat:</span>
+                                <span class="text-[10px] text-slate-500">Pilihan cepat:</span>
                                 <button
                                     v-for="cat in allCategories.slice(0, 4)"
                                     :key="cat"
                                     type="button"
                                     @click="selectCategory(cat)"
-                                    class="px-1.5 py-0.5 rounded text-[10px] bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-colors"
+                                    class="px-1.5 py-0.5 rounded text-[10px] bg-sky-50/85 hover:bg-slate-700 text-slate-700 border border-sky-200 transition-colors"
                                 >
                                     {{ cat }}
                                 </button>
@@ -424,13 +424,13 @@ function submit() {
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-slate-300 mb-1">Nama Barang / Deskripsi Aset</label>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Barang / Deskripsi Aset</label>
                     <input
                         v-model="form.name"
                         type="text"
                         placeholder="cth: Forklift Diesel 3 Ton Isuzu Engine"
                         required
-                        class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:border-amber-500"
+                        class="w-full bg-slate-950 border border-sky-200 rounded-lg px-3 py-2 text-sm text-white focus:border-amber-500"
                     />
                 </div>
 
@@ -457,11 +457,11 @@ function submit() {
                     <div v-if="!isCustomLocation" class="space-y-2">
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
                             <div class="sm:col-span-2">
-                                <label class="block text-[11px] text-slate-400 mb-1">Pilih Master Rak:</label>
+                                <label class="block text-[11px] text-slate-500 mb-1">Pilih Master Rak:</label>
                                 <select
                                     :value="selectedRackCode"
                                     @change="onRackSelect"
-                                    class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:border-amber-500 font-mono"
+                                    class="w-full bg-white/85 backdrop-blur-xl border border-sky-200 rounded-lg px-2.5 py-1.5 text-xs text-white focus:border-amber-500 font-mono"
                                     required
                                 >
                                     <option v-for="r in availableRacks" :key="r.code" :value="r.code">
@@ -473,25 +473,25 @@ function submit() {
                                 </select>
                             </div>
                             <div>
-                                <label class="block text-[11px] text-slate-400 mb-1">Tingkat / Slot:</label>
+                                <label class="block text-[11px] text-slate-500 mb-1">Tingkat / Slot:</label>
                                 <input
                                     v-model="shelfDetail"
                                     type="text"
                                     placeholder="cth: Rak 1"
-                                    class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:border-amber-500 font-mono"
+                                    class="w-full bg-white/85 backdrop-blur-xl border border-sky-200 rounded-lg px-2.5 py-1.5 text-xs text-white focus:border-amber-500 font-mono"
                                 />
                             </div>
                         </div>
 
                         <!-- Live preview format lokasi -->
-                        <div class="flex items-center justify-between text-[11px] bg-slate-900/90 border border-slate-800 rounded px-2.5 py-1 text-slate-300 font-mono">
-                            <span class="text-slate-400 text-[10px]">Tersimpan sebagai:</span>
+                        <div class="flex items-center justify-between text-[11px] bg-white/85 backdrop-blur-xl border border-sky-100 rounded px-2.5 py-1 text-slate-700 font-mono">
+                            <span class="text-slate-500 text-[10px]">Tersimpan sebagai:</span>
                             <span class="text-amber-300 font-semibold">{{ form.location }}</span>
                         </div>
 
                         <!-- Chips Pilihan Cepat Rak -->
                         <div v-if="availableRacks.length > 0" class="flex flex-wrap items-center gap-1 pt-1 border-t border-slate-900">
-                            <span class="text-[10px] text-slate-400">Pilihan cepat:</span>
+                            <span class="text-[10px] text-slate-500">Pilihan cepat:</span>
                             <button
                                 v-for="r in availableRacks.slice(0, 6)"
                                 :key="r.code"
@@ -501,7 +501,7 @@ function submit() {
                                     'px-1.5 py-0.5 rounded text-[10px] font-mono transition-colors border',
                                     selectedRackCode === r.code
                                         ? 'bg-amber-500/20 text-amber-300 border-amber-500/40 font-bold'
-                                        : 'bg-slate-900 hover:bg-slate-800 text-slate-300 border-slate-800'
+                                        : 'bg-white/85 backdrop-blur-xl hover:bg-sky-50/85 text-slate-700 border-sky-100'
                                 ]"
                             >
                                 {{ r.code }}
@@ -517,27 +517,27 @@ function submit() {
                                 type="text"
                                 placeholder="cth: Zone A (A-01) Rak Tingkat 2"
                                 required
-                                class="w-full bg-slate-900 border border-amber-500/60 rounded-lg pl-3 pr-14 py-2 text-sm text-white focus:border-amber-400 font-mono"
+                                class="w-full bg-white/85 backdrop-blur-xl border border-amber-500/60 rounded-lg pl-3 pr-14 py-2 text-sm text-white focus:border-amber-400 font-mono"
                             />
                             <button
                                 type="button"
                                 @click="isCustomLocation = false; updateLocationFromSelect()"
-                                class="absolute right-2 top-1/2 -translate-y-1/2 px-1.5 py-0.5 rounded text-[10px] bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700"
+                                class="absolute right-2 top-1/2 -translate-y-1/2 px-1.5 py-0.5 rounded text-[10px] bg-sky-50/85 hover:bg-slate-700 text-slate-700 border border-sky-200"
                             >
                                 Batal
                             </button>
                         </div>
-                        <span class="text-[11px] text-slate-400 block">
+                        <span class="text-[11px] text-slate-500 block">
                             Format bebas. Tercantum di tabel dan dapat diperbarui sewaktu-waktu.
                         </span>
                     </div>
                 </div>
 
                 <!-- Bagian Satuan & Stok Bertingkat (Multi-UoM) -->
-                <div class="p-3 bg-slate-950/70 border border-slate-800 rounded-lg space-y-3">
+                <div class="p-3 bg-slate-950/70 border border-sky-100 rounded-lg space-y-3">
                     <div class="grid grid-cols-3 gap-2.5">
                         <div>
-                            <label class="block text-xs font-semibold text-slate-300 mb-1">
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">
                                 Jumlah Stok Awal
                             </label>
                             <input
@@ -545,17 +545,17 @@ function submit() {
                                 type="number"
                                 min="1"
                                 required
-                                class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:border-amber-500 font-mono font-bold"
+                                class="w-full bg-white/85 backdrop-blur-xl border border-sky-200 rounded-lg px-3 py-2 text-sm text-white focus:border-amber-500 font-mono font-bold"
                             />
                         </div>
 
                         <div>
-                            <label class="block text-xs font-semibold text-slate-300 mb-1">
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">
                                 Satuan Dasar (Eceran) <span class="text-rose-400">*</span>
                             </label>
                             <select
                                 v-model="form.base_unit"
-                                class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:border-amber-500 font-medium"
+                                class="w-full bg-white/85 backdrop-blur-xl border border-sky-200 rounded-lg px-3 py-2 text-sm text-white focus:border-amber-500 font-medium"
                                 required
                             >
                                 <option value="Pcs">Pcs</option>
@@ -570,12 +570,12 @@ function submit() {
                         </div>
 
                         <div>
-                            <label class="block text-xs font-semibold text-slate-300 mb-1">Min. Alert</label>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Min. Alert</label>
                             <input
                                 v-model="form.minStock"
                                 type="number"
                                 min="1"
-                                class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:border-amber-500 font-mono"
+                                class="w-full bg-white/85 backdrop-blur-xl border border-sky-200 rounded-lg px-3 py-2 text-sm text-white focus:border-amber-500 font-mono"
                             />
                         </div>
                     </div>
@@ -586,7 +586,7 @@ function submit() {
                             <input
                                 type="checkbox"
                                 v-model="form.has_packaging"
-                                class="rounded bg-slate-900 border-slate-700 text-amber-500 focus:ring-amber-500"
+                                class="rounded bg-white/85 backdrop-blur-xl border-sky-200 text-amber-500 focus:ring-amber-500"
                             />
                             <span class="text-xs text-amber-300 font-semibold">
                                 Punya Satuan Kemasan Bertingkat? (cth: 1 Box = 20 Pcs, 1 Sak = 25 KG)
@@ -597,12 +597,12 @@ function submit() {
                         <div v-if="form.has_packaging" class="mt-2.5 pt-2 border-t border-slate-900 space-y-2">
                             <div class="grid grid-cols-2 gap-2.5">
                                 <div>
-                                    <label class="block text-[11px] text-slate-400 mb-1">
+                                    <label class="block text-[11px] text-slate-500 mb-1">
                                         Nama Satuan Kemasan:
                                     </label>
                                     <select
                                         v-model="form.packaging_unit"
-                                        class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:border-amber-500 font-medium"
+                                        class="w-full bg-white/85 backdrop-blur-xl border border-sky-200 rounded-lg px-2.5 py-1.5 text-xs text-white focus:border-amber-500 font-medium"
                                     >
                                         <option value="Box">Box</option>
                                         <option value="Karton">Karton</option>
@@ -615,7 +615,7 @@ function submit() {
                                 </div>
 
                                 <div>
-                                    <label class="block text-[11px] text-slate-400 mb-1">
+                                    <label class="block text-[11px] text-slate-500 mb-1">
                                         Isi per 1 {{ form.packaging_unit || 'Kemasan' }}:
                                     </label>
                                     <div class="relative">
@@ -624,9 +624,9 @@ function submit() {
                                             type="number"
                                             min="2"
                                             placeholder="cth: 20"
-                                            class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:border-amber-500 font-mono font-bold"
+                                            class="w-full bg-white/85 backdrop-blur-xl border border-sky-200 rounded-lg px-2.5 py-1.5 text-xs text-white focus:border-amber-500 font-mono font-bold"
                                         />
-                                        <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[11px] text-slate-400 pointer-events-none">
+                                        <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[11px] text-slate-500 pointer-events-none">
                                             {{ form.base_unit || 'Pcs' }}
                                         </span>
                                     </div>
@@ -634,16 +634,16 @@ function submit() {
                             </div>
 
                             <!-- Pilihan Kuantitas yang Dimasukkan -->
-                            <div class="flex items-center justify-between text-[11px] bg-slate-900 px-2.5 py-1.5 rounded border border-slate-800">
-                                <span class="text-slate-400">Angka stok awal adalah:</span>
+                            <div class="flex items-center justify-between text-[11px] bg-white/85 backdrop-blur-xl px-2.5 py-1.5 rounded border border-sky-100">
+                                <span class="text-slate-500">Angka stok awal adalah:</span>
                                 <div class="flex items-center gap-3">
                                     <label class="flex items-center gap-1 cursor-pointer">
                                         <input type="radio" value="packaging" v-model="form.initial_unit" class="text-amber-500 focus:ring-0" />
-                                        <span class="text-slate-200 font-semibold">{{ form.packaging_unit || 'Kemasan' }}</span>
+                                        <span class="text-slate-800 font-semibold">{{ form.packaging_unit || 'Kemasan' }}</span>
                                     </label>
                                     <label class="flex items-center gap-1 cursor-pointer">
                                         <input type="radio" value="base" v-model="form.initial_unit" class="text-amber-500 focus:ring-0" />
-                                        <span class="text-slate-200 font-semibold">{{ form.base_unit || 'Eceran' }}</span>
+                                        <span class="text-slate-800 font-semibold">{{ form.base_unit || 'Eceran' }}</span>
                                     </label>
                                 </div>
                             </div>
@@ -664,10 +664,10 @@ function submit() {
 
                 <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-300 mb-1">Status Operasional</label>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Status Operasional</label>
                         <select
                             v-model="form.status"
-                            class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:border-amber-500"
+                            class="w-full bg-slate-950 border border-sky-200 rounded-lg px-3 py-2 text-sm text-white focus:border-amber-500"
                         >
                             <option value="Ready">Ready</option>
                             <option value="Low Stock">Low Stock</option>
@@ -675,10 +675,10 @@ function submit() {
                         </select>
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-300 mb-1">Kondisi Fisik</label>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Kondisi Fisik</label>
                         <select
                             v-model="form.condition"
-                            class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:border-amber-500"
+                            class="w-full bg-slate-950 border border-sky-200 rounded-lg px-3 py-2 text-sm text-white focus:border-amber-500"
                         >
                             <option value="Good">Good (Siap Pakai)</option>
                             <option value="New">New (Baru Datang)</option>
@@ -691,7 +691,7 @@ function submit() {
                     <button
                         type="button"
                         @click="close"
-                        class="px-4 py-2 rounded-lg bg-slate-800 text-slate-300 text-sm font-semibold hover:bg-slate-700"
+                        class="px-4 py-2 rounded-lg bg-sky-50/85 text-slate-700 text-sm font-semibold hover:bg-slate-700"
                     >
                         Batal
                     </button>

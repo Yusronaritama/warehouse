@@ -12,7 +12,7 @@ defineProps({
 <template>
     <Link
         :href="href"
-        class="block w-full px-4 py-2 text-start text-sm leading-5 text-[#ECEFF4] transition duration-150 ease-in-out hover:bg-[#3B4252] hover:text-white focus:bg-[#3B4252] focus:outline-none"
+        class="block w-full px-4 py-2 text-start text-sm leading-5 text-slate-700 transition duration-150 ease-in-out hover:bg-sky-50 hover:text-sky-700 focus:bg-sky-50 focus:outline-none"
     >
         <slot />
     </Link>

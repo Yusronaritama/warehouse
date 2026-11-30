@@ -21,12 +21,12 @@ const form = useForm({
 
 <template>
     <section>
-        <header class="pb-4 border-b border-[#4C566A]/60">
-            <h2 class="text-base sm:text-lg font-bold text-[#ECEFF4]">
+        <header class="pb-4 border-b border-white/80">
+            <h2 class="text-base sm:text-lg font-bold text-slate-900">
                 Informasi Profil
             </h2>
 
-            <p class="mt-1 text-xs sm:text-sm text-[#A5B1C2]">
+            <p class="mt-1 text-xs sm:text-sm text-slate-500">
                 Perbarui nama operator dan alamat email akun Anda.
             </p>
         </header>
@@ -36,14 +36,14 @@ const form = useForm({
             class="mt-6 space-y-5"
         >
             <div>
-                <label for="name" class="block text-xs font-semibold text-[#D8DEE9] mb-1.5">
+                <label for="name" class="block text-xs font-semibold text-slate-700 mb-1.5">
                     Nama Lengkap
                 </label>
 
                 <input
                     id="name"
                     type="text"
-                    class="w-full bg-[#2E3440] border border-[#4C566A] rounded-lg px-3.5 py-2.5 text-sm text-[#ECEFF4] focus:outline-none focus:border-[#88C0D0] transition-colors"
+                    class="w-full bg-white/80 border border-white/80 rounded-lg px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-sky-400/60 transition-colors"
                     v-model="form.name"
                     required
                     autofocus
@@ -54,14 +54,14 @@ const form = useForm({
             </div>
 
             <div>
-                <label for="email" class="block text-xs font-semibold text-[#D8DEE9] mb-1.5">
+                <label for="email" class="block text-xs font-semibold text-slate-700 mb-1.5">
                     Alamat Email
                 </label>
 
                 <input
                     id="email"
                     type="email"
-                    class="w-full bg-[#2E3440] border border-[#4C566A] rounded-lg px-3.5 py-2.5 text-sm text-[#ECEFF4] focus:outline-none focus:border-[#88C0D0] transition-colors"
+                    class="w-full bg-white/80 border border-white/80 rounded-lg px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-sky-400/60 transition-colors"
                     v-model="form.email"
                     required
                     autocomplete="username"
@@ -70,14 +70,14 @@ const form = useForm({
                 <InputError class="mt-2" :message="form.errors.email" />
             </div>
 
-            <div v-if="mustVerifyEmail && user.email_verified_at === null" class="p-3 rounded-lg bg-[#EBCB8B]/10 border border-[#EBCB8B]/30">
-                <p class="text-xs sm:text-sm text-[#EBCB8B]">
+            <div v-if="mustVerifyEmail && user.email_verified_at === null" class="p-3 rounded-lg bg-amber-400/10 border border-amber-400/60">
+                <p class="text-xs sm:text-sm text-amber-700">
                     Alamat email Anda belum terverifikasi.
                     <Link
                         :href="route('verification.send')"
                         method="post"
                         as="button"
-                        class="underline font-semibold text-[#ECEFF4] hover:text-[#88C0D0] ml-1"
+                        class="underline font-semibold text-slate-900 hover:text-sky-700 ml-1"
                     >
                         Klik di sini untuk mengirim ulang email verifikasi.
                     </Link>
@@ -85,7 +85,7 @@ const form = useForm({
 
                 <div
                     v-show="status === 'verification-link-sent'"
-                    class="mt-2 text-xs font-medium text-[#A3BE8C]"
+                    class="mt-2 text-xs font-medium text-emerald-600"
                 >
                     Tautan verifikasi baru telah dikirim ke alamat email Anda.
                 </div>
@@ -95,7 +95,7 @@ const form = useForm({
                 <button
                     type="submit"
                     :disabled="form.processing"
-                    class="px-5 py-2.5 rounded-lg bg-[#5E81AC] hover:bg-[#81A1C1] text-[#ECEFF4] font-semibold text-sm shadow-xs active:scale-95 transition-all disabled:opacity-50"
+                    class="px-5 py-2.5 rounded-lg bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white font-semibold text-sm shadow-xs active:scale-95 transition-all disabled:opacity-50"
                 >
                     {{ form.processing ? 'Menyimpan...' : 'Simpan Perubahan' }}
                 </button>
@@ -108,7 +108,7 @@ const form = useForm({
                 >
                     <p
                         v-if="form.recentlySuccessful"
-                        class="text-xs sm:text-sm text-[#A3BE8C] font-medium"
+                        class="text-xs sm:text-sm text-emerald-600 font-medium"
                     >
                         Tersimpan.
                     </p>

@@ -32,19 +32,19 @@ const updatePassword = () => {
 
 <template>
     <section>
-        <header class="pb-4 border-b border-[#4C566A]/60">
-            <h2 class="text-base sm:text-lg font-bold text-[#ECEFF4]">
+        <header class="pb-4 border-b border-white/80">
+            <h2 class="text-base sm:text-lg font-bold text-slate-900">
                 Ubah Kata Sandi
             </h2>
 
-            <p class="mt-1 text-xs sm:text-sm text-[#A5B1C2]">
+            <p class="mt-1 text-xs sm:text-sm text-slate-500">
                 Gunakan kata sandi yang panjang dan acak untuk menjaga keamanan akun Anda.
             </p>
         </header>
 
         <form @submit.prevent="updatePassword" class="mt-6 space-y-5">
             <div>
-                <label for="current_password" class="block text-xs font-semibold text-[#D8DEE9] mb-1.5">
+                <label for="current_password" class="block text-xs font-semibold text-slate-700 mb-1.5">
                     Kata Sandi Saat Ini
                 </label>
 
@@ -53,7 +53,7 @@ const updatePassword = () => {
                     ref="currentPasswordInput"
                     v-model="form.current_password"
                     type="password"
-                    class="w-full bg-[#2E3440] border border-[#4C566A] rounded-lg px-3.5 py-2.5 text-sm text-[#ECEFF4] focus:outline-none focus:border-[#88C0D0] transition-colors"
+                    class="w-full bg-white/80 border border-white/80 rounded-lg px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-sky-400/60 transition-colors"
                     autocomplete="current-password"
                 />
 
@@ -64,7 +64,7 @@ const updatePassword = () => {
             </div>
 
             <div>
-                <label for="password" class="block text-xs font-semibold text-[#D8DEE9] mb-1.5">
+                <label for="password" class="block text-xs font-semibold text-slate-700 mb-1.5">
                     Kata Sandi Baru
                 </label>
 
@@ -73,7 +73,7 @@ const updatePassword = () => {
                     ref="passwordInput"
                     v-model="form.password"
                     type="password"
-                    class="w-full bg-[#2E3440] border border-[#4C566A] rounded-lg px-3.5 py-2.5 text-sm text-[#ECEFF4] focus:outline-none focus:border-[#88C0D0] transition-colors"
+                    class="w-full bg-white/80 border border-white/80 rounded-lg px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-sky-400/60 transition-colors"
                     autocomplete="new-password"
                 />
 
@@ -81,7 +81,7 @@ const updatePassword = () => {
             </div>
 
             <div>
-                <label for="password_confirmation" class="block text-xs font-semibold text-[#D8DEE9] mb-1.5">
+                <label for="password_confirmation" class="block text-xs font-semibold text-slate-700 mb-1.5">
                     Konfirmasi Kata Sandi Baru
                 </label>
 
@@ -89,7 +89,7 @@ const updatePassword = () => {
                     id="password_confirmation"
                     v-model="form.password_confirmation"
                     type="password"
-                    class="w-full bg-[#2E3440] border border-[#4C566A] rounded-lg px-3.5 py-2.5 text-sm text-[#ECEFF4] focus:outline-none focus:border-[#88C0D0] transition-colors"
+                    class="w-full bg-white/80 border border-white/80 rounded-lg px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-sky-400/60 transition-colors"
                     autocomplete="new-password"
                 />
 
@@ -103,7 +103,7 @@ const updatePassword = () => {
                 <button
                     type="submit"
                     :disabled="form.processing"
-                    class="px-5 py-2.5 rounded-lg bg-[#5E81AC] hover:bg-[#81A1C1] text-[#ECEFF4] font-semibold text-sm shadow-xs active:scale-95 transition-all disabled:opacity-50"
+                    class="px-5 py-2.5 rounded-lg bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white font-semibold text-sm shadow-xs active:scale-95 transition-all disabled:opacity-50"
                 >
                     {{ form.processing ? 'Menyimpan...' : 'Perbarui Kata Sandi' }}
                 </button>
@@ -116,7 +116,7 @@ const updatePassword = () => {
                 >
                     <p
                         v-if="form.recentlySuccessful"
-                        class="text-xs sm:text-sm text-[#A3BE8C] font-medium"
+                        class="text-xs sm:text-sm text-emerald-600 font-medium"
                     >
                         Kata sandi diperbarui.
                     </p>

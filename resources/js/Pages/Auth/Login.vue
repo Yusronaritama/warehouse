@@ -37,23 +37,23 @@ const submit = () => {
         <Head title="Masuk Sistem Warehouse" />
 
         <div class="mb-5">
-            <h2 class="text-lg font-bold text-[#ECEFF4] tracking-tight">Login Petugas Gudang</h2>
-            <p class="text-xs text-[#A5B1C2] mt-1">Masukkan username dan kata sandi Anda.</p>
+            <h2 class="text-lg font-bold text-slate-900 tracking-tight">Login Petugas Gudang</h2>
+            <p class="text-xs text-slate-500 mt-1">Masukkan username dan kata sandi Anda.</p>
         </div>
 
-        <div v-if="status" class="mb-4 text-xs font-medium text-[#A3BE8C] bg-[#A3BE8C]/15 border border-[#A3BE8C]/30 p-2.5 rounded-lg">
+        <div v-if="status" class="mb-4 text-xs font-medium text-emerald-600 bg-emerald-500/15 border border-emerald-400/50 p-2.5 rounded-lg">
             {{ status }}
         </div>
 
         <form @submit.prevent="submit" class="space-y-4">
             <!-- Username/Login -->
             <div>
-                <InputLabel for="login" value="Username Petugas" class="!text-[#D8DEE9] !font-semibold text-xs" />
+                <InputLabel for="login" value="Username Petugas" class="!text-slate-700 !font-semibold text-xs" />
 
                 <TextInput
                     id="login"
                     type="text"
-                    class="mt-1.5 block w-full !bg-[#2E3440] !border-[#4C566A] !text-[#ECEFF4] placeholder-[#8C96A9] focus:!border-[#88C0D0] focus:!ring-[#88C0D0]"
+                    class="mt-1.5 block w-full !bg-white/85 !border-sky-200 !text-slate-900 placeholder-slate-400 focus:!border-sky-400/60 focus:!ring-sky-400"
                     v-model="form.login"
                     required
                     autofocus
@@ -67,11 +67,11 @@ const submit = () => {
             <!-- Password -->
             <div>
                 <div class="flex items-center justify-between mb-1">
-                    <InputLabel for="password" value="Password" class="!text-[#D8DEE9] !font-semibold text-xs" />
+                    <InputLabel for="password" value="Password" class="!text-slate-700 !font-semibold text-xs" />
                     <Link
                         v-if="canResetPassword !== false"
                         :href="route('password.request')"
-                        class="text-xs text-[#88C0D0] hover:text-[#81A1C1] font-medium transition-colors hover:underline"
+                        class="text-xs text-sky-600 hover:text-blue-600 font-medium transition-colors hover:underline"
                     >
                         Lupa Password?
                     </Link>
@@ -81,7 +81,7 @@ const submit = () => {
                     <TextInput
                         id="password"
                         :type="showPassword ? 'text' : 'password'"
-                        class="block w-full pr-10 !bg-[#2E3440] !border-[#4C566A] !text-[#ECEFF4] placeholder-[#8C96A9] focus:!border-[#88C0D0] focus:!ring-[#88C0D0]"
+                        class="block w-full pr-10 !bg-white/85 !border-sky-200 !text-slate-900 placeholder-slate-400 focus:!border-sky-400/60 focus:!ring-sky-400"
                         v-model="form.password"
                         required
                         autocomplete="current-password"
@@ -90,7 +90,7 @@ const submit = () => {
                     <button
                         type="button"
                         @click="showPassword = !showPassword"
-                        class="absolute inset-y-0 right-0 flex items-center pr-3 text-[#A5B1C2] hover:text-[#ECEFF4] transition-colors focus:outline-none"
+                        class="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-500 hover:text-slate-900 transition-colors focus:outline-none"
                         :aria-label="showPassword ? 'Sembunyikan password' : 'Lihat password'"
                     >
                         <svg v-if="showPassword" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -109,13 +109,13 @@ const submit = () => {
             <!-- Remember me & Register link -->
             <div class="flex items-center justify-between text-xs">
                 <label class="flex items-center cursor-pointer">
-                    <Checkbox name="remember" v-model:checked="form.remember" class="!bg-[#2E3440] !border-[#4C566A] !text-[#5E81AC] focus:!ring-[#88C0D0]" />
-                    <span class="ms-2 text-[#A5B1C2]">Ingat sesi saya</span>
+                    <Checkbox name="remember" v-model:checked="form.remember" class="!bg-white/85 !border-sky-200 !text-sky-600 focus:!ring-sky-400" />
+                    <span class="ms-2 text-slate-500">Ingat sesi saya</span>
                 </label>
 
                 <Link
                     :href="route('register')"
-                    class="text-[#A5B1C2] hover:text-[#88C0D0] transition-colors"
+                    class="text-slate-500 hover:text-sky-700 transition-colors"
                 >
                     Belum punya akun? Daftar
                 </Link>
@@ -124,7 +124,7 @@ const submit = () => {
             <!-- Submit -->
             <div class="pt-2">
                 <PrimaryButton
-                    class="w-full justify-center !bg-[#5E81AC] hover:!bg-[#81A1C1] !text-[#ECEFF4] !font-bold !py-2.5 !rounded-lg !border-0 shadow-lg shadow-[#5E81AC]/25"
+                    class="w-full justify-center !bg-gradient-to-r !from-sky-500 !to-blue-600 hover:!from-sky-600 hover:!to-blue-700 !text-white !font-bold !py-2.5 !rounded-lg !border-0 shadow-lg shadow-[#5E81AC]/25"
                     :class="{ 'opacity-25': form.processing }"
                     :disabled="form.processing"
                 >
@@ -133,11 +133,11 @@ const submit = () => {
             </div>
 
             <!-- Bantuan / Quick Links -->
-            <div class="pt-3 border-t border-[#4C566A]/60 flex items-center justify-between text-xs text-[#A5B1C2]">
+            <div class="pt-3 border-t border-white/80 flex items-center justify-between text-xs text-slate-500">
                 <span>Kendala akses akun?</span>
                 <Link
                     :href="route('password.request')"
-                    class="text-[#88C0D0] hover:text-[#81A1C1] font-medium transition-colors hover:underline flex items-center gap-1"
+                    class="text-sky-600 hover:text-blue-600 font-medium transition-colors hover:underline flex items-center gap-1"
                 >
                     <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/>

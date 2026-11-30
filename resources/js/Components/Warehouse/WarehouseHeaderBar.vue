@@ -13,7 +13,7 @@ defineProps({
             <!-- Brand Logo -->
             <a href="/" class="wh-brand" aria-label="Beranda WAREFIVE WMS">
                 <span class="wh-brand-icon" aria-hidden="true">
-                    <svg class="w-5 h-5 text-[#88C0D0]" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <svg class="w-5 h-5 text-sky-600" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M21 7.5L12 2.5L3 7.5V16.5L12 21.5L21 16.5V7.5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                         <path d="M12 22V12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                         <path d="M12 12L20.5 7.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -22,15 +22,15 @@ defineProps({
                     </svg>
                 </span>
                 <div class="flex flex-col">
-                    <span class="wh-brand-name">WAREFIVE<span class="text-[#88C0D0]">.</span></span>
+                    <span class="wh-brand-name">WAREFIVE<span class="text-sky-600">.</span></span>
                     <span class="wh-brand-sub">ENTERPRISE WMS</span>
                 </div>
             </a>
 
             <!-- Facility Status Pill (Nordic Dim) -->
-            <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#2E3440] border border-[#4C566A]/60 text-xs text-[#D8DEE9] shadow-xs">
-                <span class="w-2 h-2 rounded-full bg-[#A3BE8C] animate-pulse"></span>
-                <span>Fasilitas: <strong class="text-[#ECEFF4]">WH-KRWNG</strong> <span class="hidden sm:inline">Barat</span></span>
+            <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/70 backdrop-blur-xl border border-white/80 text-xs text-slate-700 shadow-xs">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span>Fasilitas: <strong class="text-slate-900">WH-KRWNG</strong> <span class="hidden sm:inline">Barat</span></span>
             </div>
 
             <!-- Desktop Active Actions -->
@@ -61,19 +61,19 @@ defineProps({
             </nav>
         </div>
 
-        <!-- MOBILE FLOATING BOTTOM ACTION BAR (Nordic Dim) -->
+        <!-- MOBILE FLOATING BOTTOM ACTION BAR (Light Glass) -->
         <nav
             v-if="canLogin"
-            class="md:hidden fixed bottom-3 inset-x-4 z-50 bg-[#242933]/95 border border-[#3B4252] rounded-2xl backdrop-blur-xl p-2.5 flex items-center gap-2.5 shadow-2xl shadow-black/50"
+            class="md:hidden fixed bottom-3 inset-x-4 z-50 bg-white/85 border border-white rounded-2xl backdrop-blur-xl p-2.5 flex items-center gap-2.5 shadow-xl shadow-sky-900/10"
             role="navigation"
             aria-label="Navigasi Aksi Mobile"
         >
             <Link
                 v-if="$page.props.auth?.user"
                 :href="route('dashboard')"
-                class="flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#5E81AC] hover:bg-[#81A1C1] text-[#ECEFF4] font-bold text-sm shadow-md active:scale-98 transition-transform"
+                class="flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white font-bold text-sm shadow-md active:scale-98 transition-transform"
             >
-                <svg class="w-5 h-5 text-[#ECEFF4]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
                 </svg>
                 Buka Dashboard
@@ -82,9 +82,9 @@ defineProps({
             <template v-else>
                 <Link
                     :href="route('login')"
-                    class="flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#5E81AC] hover:bg-[#81A1C1] text-[#ECEFF4] font-bold text-sm shadow-md active:scale-98 transition-transform"
+                    class="flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white font-bold text-sm shadow-md active:scale-98 transition-transform"
                 >
-                    <svg class="w-4 h-4 text-[#ECEFF4]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <svg class="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/>
                     </svg>
                     Masuk Petugas
@@ -93,7 +93,7 @@ defineProps({
                 <Link
                     v-if="canRegister"
                     :href="route('register')"
-                    class="flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#3B4252] border border-[#4C566A] text-[#ECEFF4] font-semibold text-sm active:scale-98 transition-transform"
+                    class="flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-white/80 backdrop-blur-xl border border-sky-200 text-slate-900 font-semibold text-sm active:scale-98 transition-transform"
                 >
                     Daftar Akun
                 </Link>
@@ -107,9 +107,10 @@ defineProps({
     position: sticky;
     top: 0;
     z-index: 50;
-    background: rgba(36, 41, 51, 0.95);
-    border-bottom: 1px solid #3B4252;
-    backdrop-filter: blur(14px);
+    background: rgba(255, 255, 255, 0.72);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 4px 20px -4px rgba(14, 116, 144, 0.08);
     transition: background-color 0.2s ease;
 }
 
@@ -129,7 +130,7 @@ defineProps({
     align-items: center;
     gap: 0.75rem;
     text-decoration: none;
-    color: #ECEFF4;
+    color: #0f172a;
 }
 
 .wh-brand-icon {
@@ -139,7 +140,7 @@ defineProps({
     width: 40px;
     height: 40px;
     border-radius: 10px;
-    background: rgba(136, 192, 208, 0.12);
+    background: rgba(14, 165, 233, 0.12);
     border: 1px solid rgba(136, 192, 208, 0.25);
 }
 
@@ -148,14 +149,14 @@ defineProps({
     font-weight: 800;
     letter-spacing: -0.03em;
     line-height: 1.1;
-    color: #ECEFF4;
+    color: #0f172a;
 }
 
 .wh-brand-sub {
     font-size: 0.68rem;
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     font-weight: 700;
-    color: #A5B1C2;
+    color: #475569;
     letter-spacing: 0.08em;
 }
 
@@ -164,7 +165,7 @@ defineProps({
     border-radius: 8px;
     font-size: 0.9rem;
     font-weight: 500;
-    color: #D8DEE9;
+    color: #334155;
     text-decoration: none;
     transition: color 0.15s ease, background-color 0.15s ease;
     min-height: 44px;
@@ -173,8 +174,8 @@ defineProps({
 }
 
 .wh-nav-link:hover {
-    color: #ECEFF4;
-    background: rgba(67, 76, 94, 0.6);
+    color: #0284c7;
+    background: rgba(224, 242, 254, 0.85);
 }
 
 .wh-nav-link:focus-visible {
@@ -187,8 +188,8 @@ defineProps({
     align-items: center;
     gap: 0.5rem;
     padding: 0.55rem 1.25rem;
-    background: #5E81AC;
-    color: #ECEFF4;
+    background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
+    color: #ffffff;
     font-size: 0.9rem;
     font-weight: 700;
     border-radius: 8px;
@@ -198,7 +199,7 @@ defineProps({
 }
 
 .wh-btn-primary:hover {
-    background: #81A1C1;
+    background: linear-gradient(135deg, #0284c7 0%, #1d4ed8 100%);
     box-shadow: 0 4px 16px rgba(94, 129, 172, 0.3);
     transform: translateY(-1px);
 }

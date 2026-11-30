@@ -125,19 +125,19 @@ const filteredItems = computed(() => {
 </script>
 
 <template>
-    <div id="inventory-table" class="bg-[#3B4252] border border-[#4C566A]/60 rounded-xl overflow-hidden shadow-xs mb-6">
-        <!-- 1. Action Toolbar: 1 Baris Menempel di Atas Tabel (Nordic Dim Surface: bg-[#3B4252]) -->
-        <div class="p-3.5 lg:p-4 border-b border-[#4C566A]/60 bg-[#3B4252] flex flex-col gap-3">
+    <div id="inventory-table" class="bg-white/70 backdrop-blur-xl border border-white/80 rounded-xl overflow-hidden shadow-xs mb-6">
+        <!-- 1. Action Toolbar: 1 Baris Menempel di Atas Tabel (Nordic Dim Surface: bg-white/70 backdrop-blur-xl) -->
+        <div class="p-3.5 lg:p-4 border-b border-white/80 bg-white/70 backdrop-blur-xl flex flex-col gap-3">
             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                 <!-- Sisi Kiri: Tab Cepat, Search Input, & Filter Dropdowns -->
                 <div class="flex flex-wrap items-center gap-2.5 flex-1">
                     <!-- Tab Cepat ('Semua', 'Stok Kritis', 'Terbaru') -->
-                    <div class="inline-flex p-1 rounded-lg bg-[#2E3440] border border-[#4C566A] shrink-0">
+                    <div class="inline-flex p-1 rounded-lg bg-white/80 border border-white/80 shrink-0">
                         <button
                             type="button"
                             @click="quickTab = 'all'"
                             class="px-3 py-1.5 rounded-md text-xs font-semibold transition-all"
-                            :class="quickTab === 'all' ? 'bg-[#5E81AC] text-[#ECEFF4] shadow-xs font-bold' : 'text-[#A5B1C2] hover:text-[#ECEFF4]'"
+                            :class="quickTab === 'all' ? 'bg-gradient-to-r from-sky-500 to-blue-600 text-white shadow-xs font-bold' : 'text-slate-500 hover:text-slate-900'"
                         >
                             Semua
                         </button>
@@ -145,36 +145,36 @@ const filteredItems = computed(() => {
                             type="button"
                             @click="quickTab = 'critical'"
                             class="px-3 py-1.5 rounded-md text-xs font-semibold transition-all flex items-center gap-1.5"
-                            :class="quickTab === 'critical' ? 'bg-[#BF616A]/20 text-[#BF616A] border border-[#BF616A]/40 shadow-xs font-bold' : 'text-[#A5B1C2] hover:text-[#BF616A]'"
+                            :class="quickTab === 'critical' ? 'bg-rose-500/20 text-rose-600 border border-rose-400/50 shadow-xs font-bold' : 'text-slate-500 hover:text-rose-600'"
                         >
                             <span>Stok Kritis</span>
-                            <span class="w-1.5 h-1.5 rounded-full bg-[#BF616A]"></span>
+                            <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>
                         </button>
                         <button
                             type="button"
                             @click="quickTab = 'recent'"
                             class="px-3 py-1.5 rounded-md text-xs font-semibold transition-all"
-                            :class="quickTab === 'recent' ? 'bg-[#434C5E] text-[#ECEFF4] border border-[#4C566A] shadow-xs font-bold' : 'text-[#A5B1C2] hover:text-[#ECEFF4]'"
+                            :class="quickTab === 'recent' ? 'bg-sky-50/90 text-slate-900 border border-white/80 shadow-xs font-bold' : 'text-slate-500 hover:text-slate-900'"
                         >
                             Terbaru
                         </button>
                     </div>
 
-                    <!-- Input Search (bg-[#2E3440] border-[#4C566A] text-[#ECEFF4] placeholder-[#8C96A9]) -->
+                    <!-- Input Search (bg-white/80 border-white/80 text-slate-900 placeholder-slate-400) -->
                     <div class="relative flex-1 min-w-[180px] max-w-sm">
                         <input
                             v-model="searchQuery"
                             type="text"
                             placeholder="Cari SKU, Nama, atau Rak..."
-                            class="w-full bg-[#2E3440] border border-[#4C566A] rounded-lg pl-8 pr-3 py-1.5 text-xs text-[#ECEFF4] placeholder-[#8C96A9] focus:outline-none focus:border-[#88C0D0] focus:ring-1 focus:ring-[#88C0D0] transition-colors"
+                            class="w-full bg-white/80 border border-white/80 rounded-lg pl-8 pr-3 py-1.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-sky-400/60 focus:ring-1 focus:ring-sky-400 transition-colors"
                         />
-                        <svg class="w-3.5 h-3.5 text-[#8C96A9] absolute left-2.5 top-2.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <svg class="w-3.5 h-3.5 text-slate-500 absolute left-2.5 top-2.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
                         </svg>
                         <button
                             v-if="searchQuery"
                             @click="searchQuery = ''"
-                            class="absolute right-2 top-2 text-[#8C96A9] hover:text-[#ECEFF4]"
+                            class="absolute right-2 top-2 text-slate-500 hover:text-slate-900"
                         >
                             <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
@@ -186,7 +186,7 @@ const filteredItems = computed(() => {
                     <div class="flex items-center gap-2">
                         <select
                             v-model="selectedCategory"
-                            class="bg-[#2E3440] border border-[#4C566A] rounded-lg py-1.5 px-2.5 text-xs text-[#ECEFF4] focus:border-[#88C0D0] focus:ring-0"
+                            class="bg-white/80 border border-white/80 rounded-lg py-1.5 px-2.5 text-xs text-slate-900 focus:border-sky-400/60 focus:ring-0"
                         >
                             <option value="All">Semua Kategori</option>
                             <option v-for="cat in categories.filter(c => c !== 'All')" :key="cat" :value="cat">{{ cat }}</option>
@@ -195,7 +195,7 @@ const filteredItems = computed(() => {
                         <select
                             v-if="availableRacks.length > 0"
                             v-model="selectedRack"
-                            class="bg-[#2E3440] border border-[#4C566A] rounded-lg py-1.5 px-2.5 text-xs text-[#ECEFF4] font-mono focus:border-[#88C0D0] focus:ring-0"
+                            class="bg-white/80 border border-white/80 rounded-lg py-1.5 px-2.5 text-xs text-slate-900 font-mono focus:border-sky-400/60 focus:ring-0"
                         >
                             <option value="All">Semua Rak</option>
                             <option v-for="rack in availableRacks" :key="rack" :value="rack">Rak {{ rack }}</option>
@@ -205,24 +205,24 @@ const filteredItems = computed(() => {
 
                 <!-- Sisi Kanan: Tombol Solid + Tambah Barang & Tombol Sekunder Scan Rak -->
                 <div class="flex items-center gap-2 shrink-0 self-end lg:self-center">
-                    <!-- Tombol Sekunder: Scan Rak (bg-[#434C5E] hover:bg-[#4C566A] text-[#ECEFF4] border border-[#4C566A]) -->
+                    <!-- Tombol Sekunder: Scan Rak (bg-sky-50/90 hover:bg-sky-100 text-slate-900 border border-white/80) -->
                     <button
                         type="button"
                         @click="emit('scanRack', '')"
-                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#434C5E] hover:bg-[#4C566A] text-[#ECEFF4] border border-[#4C566A] text-xs font-semibold transition-all active:scale-95 shadow-xs"
+                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-50/90 hover:bg-sky-100 text-slate-900 border border-white/80 text-xs font-semibold transition-all active:scale-95 shadow-xs"
                         title="Buka Pemindai Barcode Rak"
                     >
-                        <svg class="w-4 h-4 text-[#88C0D0]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <svg class="w-4 h-4 text-sky-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" />
                         </svg>
                         <span>Scan Rak</span>
                     </button>
 
-                    <!-- Tombol CTA Utama: + Tambah Barang (bg-[#5E81AC] hover:bg-[#81A1C1] text-[#ECEFF4]) -->
+                    <!-- Tombol CTA Utama: + Tambah Barang (bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white) -->
                     <button
                         type="button"
                         @click="emit('openCreateDrawer')"
-                        class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#5E81AC] hover:bg-[#81A1C1] text-[#ECEFF4] text-xs font-bold shadow-xs active:scale-95 transition-all"
+                        class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white text-xs font-bold shadow-xs active:scale-95 transition-all"
                         title="Buka Slide-Over Tambah Barang"
                     >
                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -236,9 +236,9 @@ const filteredItems = computed(() => {
 
         <!-- 2. Mode Desktop (hidden md:block): Tabel Ringkas Maksimal 5 Kolom -->
         <div class="hidden md:block overflow-x-auto">
-            <table class="w-full text-left text-sm text-[#D8DEE9]">
-                <!-- Header Tabel: bg-[#434C5E]/60 text-[#D8DEE9] border-b border-[#4C566A]/60 -->
-                <thead class="bg-[#434C5E]/60 text-[11px] uppercase font-semibold text-[#D8DEE9] border-b border-[#4C566A]/60 tracking-wider">
+            <table class="w-full text-left text-sm text-slate-700">
+                <!-- Header Tabel: bg-sky-50/90 text-slate-700 border-b border-white/80 -->
+                <thead class="bg-sky-50/90 text-[11px] uppercase font-semibold text-slate-700 border-b border-white/80 tracking-wider">
                     <tr>
                         <!-- Kolom 1: Nama + SKU font-mono di 1 sel -->
                         <th class="px-4 py-3">Nama Barang & SKU</th>
@@ -252,36 +252,36 @@ const filteredItems = computed(() => {
                         <th class="px-4 py-3 text-right">Aksi</th>
                     </tr>
                 </thead>
-                <!-- Efek Hover Baris Tabel: hover:bg-[#434C5E]/50 -->
+                <!-- Efek Hover Baris Tabel: hover:bg-sky-50/90 -->
                 <tbody class="divide-y divide-[#4C566A]/40">
                     <tr
                         v-for="item in filteredItems"
                         :key="item.id"
-                        class="hover:bg-[#434C5E]/50 transition-colors group"
+                        class="hover:bg-sky-50/90 transition-colors group"
                     >
                         <!-- Kolom 1: Nama Barang + SKU font-mono + Soft Aurora Badge Status di 1 sel -->
                         <td class="px-4 py-3.5">
                             <div>
-                                <div class="font-medium text-[#ECEFF4] group-hover:text-[#88C0D0] transition-colors">
+                                <div class="font-medium text-slate-900 group-hover:text-sky-700 transition-colors">
                                     {{ item.name }}
                                 </div>
                                 <div class="flex items-center gap-2 mt-1">
-                                    <span class="font-mono text-xs font-semibold text-[#D8DEE9] bg-[#2E3440] px-1.5 py-0.5 rounded border border-[#4C566A]/60">
+                                    <span class="font-mono text-xs font-semibold text-slate-700 bg-white/80 px-1.5 py-0.5 rounded border border-white/80">
                                         {{ item.code }}
                                     </span>
                                     <!-- Badge Status Soft Aurora -->
                                     <span
                                         class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium border"
                                         :class="{
-                                            'bg-[#A3BE8C]/15 text-[#A3BE8C] border-[#A3BE8C]/30': item.status === 'Ready',
-                                            'bg-[#EBCB8B]/15 text-[#EBCB8B] border-[#EBCB8B]/30': item.status === 'Low Stock',
-                                            'bg-[#BF616A]/15 text-[#BF616A] border-[#BF616A]/30': item.status === 'In Maintenance',
+                                            'bg-emerald-500/15 text-emerald-600 border-emerald-400/50': item.status === 'Ready',
+                                            'bg-amber-400/15 text-amber-700 border-amber-400/60': item.status === 'Low Stock',
+                                            'bg-rose-500/15 text-rose-600 border-rose-400/50': item.status === 'In Maintenance',
                                         }"
                                     >
                                         <span class="w-1.5 h-1.5 rounded-full" :class="{
-                                            'bg-[#A3BE8C]': item.status === 'Ready',
-                                            'bg-[#EBCB8B]': item.status === 'Low Stock',
-                                            'bg-[#BF616A]': item.status === 'In Maintenance',
+                                            'bg-emerald-500': item.status === 'Ready',
+                                            'bg-amber-400': item.status === 'Low Stock',
+                                            'bg-rose-500': item.status === 'In Maintenance',
                                         }"></span>
                                         {{ item.status }}
                                     </span>
@@ -291,11 +291,11 @@ const filteredItems = computed(() => {
 
                         <!-- Kolom 2: Kategori & Kondisi -->
                         <td class="px-4 py-3.5 whitespace-nowrap">
-                            <span class="inline-block text-xs text-[#D8DEE9] bg-[#2E3440] px-2.5 py-1 rounded-md border border-[#4C566A]/60">
+                            <span class="inline-block text-xs text-slate-700 bg-white/80 px-2.5 py-1 rounded-md border border-white/80">
                                 {{ item.category }}
                             </span>
-                            <div class="text-[11px] text-[#A5B1C2] mt-1">
-                                Kondisi: <span class="text-[#ECEFF4] font-medium">{{ item.condition }}</span>
+                            <div class="text-[11px] text-slate-500 mt-1">
+                                Kondisi: <span class="text-slate-900 font-medium">{{ item.condition }}</span>
                             </div>
                         </td>
 
@@ -307,16 +307,16 @@ const filteredItems = computed(() => {
                                     type="button"
                                     @click="emit('scanRack', item.location)"
                                     title="Klik untuk membuka mutasi rak ini"
-                                    class="inline-flex items-center gap-1.5 font-mono text-xs text-[#ECEFF4] bg-[#2E3440] hover:bg-[#434C5E] hover:text-[#88C0D0] hover:border-[#88C0D0]/50 px-2.5 py-1 rounded-md border border-[#4C566A]/60 transition-all"
+                                    class="inline-flex items-center gap-1.5 font-mono text-xs text-slate-900 bg-white/80 hover:bg-sky-50/90 hover:text-sky-700 hover:border-sky-400/60 px-2.5 py-1 rounded-md border border-white/80 transition-all"
                                 >
-                                    <span class="w-1.5 h-1.5 rounded-full bg-[#EBCB8B]"></span>
+                                    <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
                                     <span>{{ item.location }}</span>
-                                    <svg class="w-3 h-3 text-[#A5B1C2]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <svg class="w-3 h-3 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01" />
                                     </svg>
                                 </button>
-                                <div class="text-[10px] text-[#A5B1C2] flex items-center gap-1 pl-1">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-[#A3BE8C]"></span>
+                                <div class="text-[10px] text-slate-500 flex items-center gap-1 pl-1">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
                                     <span>Slot Rak Tersedia</span>
                                 </div>
                             </div>
@@ -328,7 +328,7 @@ const filteredItems = computed(() => {
                                     <select
                                         v-if="!isCustomLocation"
                                         v-model="editLocationText"
-                                        class="bg-[#2E3440] border border-[#88C0D0] rounded px-2 py-1 text-xs text-[#ECEFF4] font-mono flex-1 focus:outline-none focus:ring-1 focus:ring-[#88C0D0]"
+                                        class="bg-white/80 border border-sky-400/60 rounded px-2 py-1 text-xs text-slate-900 font-mono flex-1 focus:outline-none focus:ring-1 focus:ring-sky-400"
                                     >
                                         <option value="" disabled>-- Pilih Rak DB --</option>
                                         <option v-for="opt in dbRackOptions" :key="opt" :value="opt">
@@ -341,7 +341,7 @@ const filteredItems = computed(() => {
                                         v-else
                                         v-model="editLocationText"
                                         type="text"
-                                        class="bg-[#2E3440] border border-[#88C0D0] rounded px-2 py-1 text-xs text-[#ECEFF4] font-mono flex-1 focus:outline-none focus:ring-1 focus:ring-[#88C0D0]"
+                                        class="bg-white/80 border border-sky-400/60 rounded px-2 py-1 text-xs text-slate-900 font-mono flex-1 focus:outline-none focus:ring-1 focus:ring-sky-400"
                                         @keyup.enter="saveLocation(item)"
                                         @keyup.esc="cancelEditLocation"
                                         placeholder="cth: Zone A (A-01) Rak 1"
@@ -352,7 +352,7 @@ const filteredItems = computed(() => {
                                     <button
                                         type="button"
                                         @click="isCustomLocation = !isCustomLocation"
-                                        class="p-1 rounded bg-[#3B4252] border border-[#4C566A] text-[#88C0D0] hover:bg-[#434C5E] text-[10px] font-mono"
+                                        class="p-1 rounded bg-white/70 backdrop-blur-xl border border-white/80 text-sky-600 hover:bg-sky-50/90 text-[10px] font-mono"
                                         :title="isCustomLocation ? 'Pilih Rak dari DB' : 'Ketik Manual / Rename'"
                                     >
                                         {{ isCustomLocation ? 'DB' : '✏️' }}
@@ -361,7 +361,7 @@ const filteredItems = computed(() => {
                                     <!-- Simpan -->
                                     <button
                                         @click="saveLocation(item)"
-                                        class="p-1 rounded bg-[#5E81AC] text-[#ECEFF4] hover:bg-[#81A1C1]"
+                                        class="p-1 rounded bg-gradient-to-r from-sky-500 to-blue-600 text-white hover:bg-blue-600"
                                         title="Simpan Lokasi"
                                     >
                                         <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -372,7 +372,7 @@ const filteredItems = computed(() => {
                                     <!-- Batal -->
                                     <button
                                         @click="cancelEditLocation"
-                                        class="p-1 rounded bg-[#434C5E] text-[#A5B1C2] hover:text-[#ECEFF4]"
+                                        class="p-1 rounded bg-sky-50/90 text-slate-500 hover:text-slate-900"
                                         title="Batal"
                                     >
                                         <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -380,12 +380,12 @@ const filteredItems = computed(() => {
                                         </svg>
                                     </button>
                                 </div>
-                                <div class="flex items-center justify-between text-[10px] text-[#A5B1C2]">
+                                <div class="flex items-center justify-between text-[10px] text-slate-500">
                                     <span>{{ isCustomLocation ? 'Mode: Rename Manual' : 'Mode: Opsi Rak DB' }}</span>
                                     <button
                                         type="button"
                                         @click="isCustomLocation = !isCustomLocation"
-                                        class="text-[#88C0D0] hover:underline"
+                                        class="text-sky-600 hover:underline"
                                     >
                                         {{ isCustomLocation ? 'Pilih opsi DB' : '+ Ketik Manual' }}
                                     </button>
@@ -395,12 +395,12 @@ const filteredItems = computed(() => {
 
                         <!-- Kolom 4: Jumlah Stok dengan Quick Stepper (-) dan (+) -->
                         <td class="px-4 py-3.5 whitespace-nowrap text-center">
-                            <div class="inline-flex items-center gap-1.5 bg-[#2E3440] border border-[#4C566A]/60 rounded-lg p-1">
+                            <div class="inline-flex items-center gap-1.5 bg-white/80 border border-white/80 rounded-lg p-1">
                                 <!-- Ghost minus button -->
                                 <button
                                     type="button"
                                     @click="emit('stockOut', item)"
-                                    class="w-6 h-6 rounded flex items-center justify-center text-[#A5B1C2] hover:bg-[#434C5E] hover:text-[#ECEFF4] active:scale-95 transition-all text-xs font-bold"
+                                    class="w-6 h-6 rounded flex items-center justify-center text-slate-500 hover:bg-sky-50/90 hover:text-slate-900 active:scale-95 transition-all text-xs font-bold"
                                     title="Stok Keluar (Outbound)"
                                 >
                                     -
@@ -409,7 +409,7 @@ const filteredItems = computed(() => {
                                 <!-- Angka Stok Font-Mono -->
                                 <span
                                     class="font-mono font-bold text-sm min-w-[36px] text-center"
-                                    :class="item.stock <= item.minStock ? 'text-[#BF616A]' : 'text-[#ECEFF4]'"
+                                    :class="item.stock <= item.minStock ? 'text-rose-600' : 'text-slate-900'"
                                 >
                                     {{ item.stock }}
                                 </span>
@@ -418,13 +418,13 @@ const filteredItems = computed(() => {
                                 <button
                                     type="button"
                                     @click="emit('stockIn', item)"
-                                    class="w-6 h-6 rounded flex items-center justify-center text-[#A5B1C2] hover:bg-[#434C5E] hover:text-[#ECEFF4] active:scale-95 transition-all text-xs font-bold"
+                                    class="w-6 h-6 rounded flex items-center justify-center text-slate-500 hover:bg-sky-50/90 hover:text-slate-900 active:scale-95 transition-all text-xs font-bold"
                                     title="Stok Masuk (Inbound)"
                                 >
                                     +
                                 </button>
                             </div>
-                            <div class="text-[10px] text-[#A5B1C2] mt-1 font-mono">
+                            <div class="text-[10px] text-slate-500 mt-1 font-mono">
                                 {{ item.base_unit || item.unit }} (Min: {{ item.minStock }})
                             </div>
                         </td>
@@ -432,11 +432,11 @@ const filteredItems = computed(() => {
                         <!-- Kolom 5: Aksi 1-Klik Langsung (Ghost Buttons Soft Aurora) -->
                         <td class="px-4 py-3.5 whitespace-nowrap text-right">
                             <div class="flex items-center justify-end gap-1">
-                                <!-- Tombol Relokasi (hover:bg-[#88C0D0]/15 hover:text-[#88C0D0]) -->
+                                <!-- Tombol Relokasi (hover:bg-sky-500/15 hover:text-sky-700) -->
                                 <button
                                     type="button"
                                     @click="startEditLocation(item)"
-                                    class="p-1.5 rounded-lg text-[#A5B1C2] hover:bg-[#88C0D0]/15 hover:text-[#88C0D0] transition-colors"
+                                    class="p-1.5 rounded-lg text-slate-500 hover:bg-sky-500/15 hover:text-sky-700 transition-colors"
                                     title="Relokasi Rak"
                                 >
                                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -444,11 +444,11 @@ const filteredItems = computed(() => {
                                     </svg>
                                 </button>
 
-                                <!-- Tombol Edit (hover:bg-[#EBCB8B]/15 hover:text-[#EBCB8B]) -->
+                                <!-- Tombol Edit (hover:bg-amber-400/15 hover:text-amber-700) -->
                                 <button
                                     type="button"
                                     @click="emit('editItem', item)"
-                                    class="p-1.5 rounded-lg text-[#A5B1C2] hover:bg-[#EBCB8B]/15 hover:text-[#EBCB8B] transition-colors"
+                                    class="p-1.5 rounded-lg text-slate-500 hover:bg-amber-400/15 hover:text-amber-700 transition-colors"
                                     title="Edit Barang"
                                 >
                                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -456,11 +456,11 @@ const filteredItems = computed(() => {
                                     </svg>
                                 </button>
 
-                                <!-- Tombol Hapus (hover:bg-[#BF616A]/15 hover:text-[#BF616A]) -->
+                                <!-- Tombol Hapus (hover:bg-rose-500/15 hover:text-rose-600) -->
                                 <button
                                     type="button"
                                     @click="emit('deleteItem', item)"
-                                    class="p-1.5 rounded-lg text-[#A5B1C2] hover:bg-[#BF616A]/15 hover:text-[#BF616A] transition-colors"
+                                    class="p-1.5 rounded-lg text-slate-500 hover:bg-rose-500/15 hover:text-rose-600 transition-colors"
                                     title="Hapus Barang"
                                 >
                                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -472,31 +472,31 @@ const filteredItems = computed(() => {
                     </tr>
 
                     <tr v-if="filteredItems.length === 0">
-                        <td colspan="5" class="px-5 py-12 text-center text-[#A5B1C2]">
+                        <td colspan="5" class="px-5 py-12 text-center text-slate-500">
                             <p class="text-sm font-medium">Tidak ada barang yang cocok dengan filter pencarian.</p>
-                            <p class="text-xs text-[#8C96A9] mt-1">Coba sesuaikan kata kunci pencarian atau reset filter.</p>
+                            <p class="text-xs text-slate-500 mt-1">Coba sesuaikan kata kunci pencarian atau reset filter.</p>
                         </td>
                     </tr>
                 </tbody>
             </table>
         </div>
 
-        <!-- 3. Mode Mobile (md:hidden): Card List Vertikal Tanpa Horizontal Scroll (Nordic Dim: bg-[#3B4252] border-[#4C566A]/60) -->
+        <!-- 3. Mode Mobile (md:hidden): Card List Vertikal Tanpa Horizontal Scroll (Nordic Dim: bg-white/70 backdrop-blur-xl border-white/80) -->
         <div class="block md:hidden p-3 space-y-3">
             <div
                 v-for="item in filteredItems"
                 :key="item.id"
-                class="bg-[#3B4252] border border-[#4C566A]/60 rounded-xl p-3.5 space-y-3 shadow-xs"
+                class="bg-white/70 backdrop-blur-xl border border-white/80 rounded-xl p-3.5 space-y-3 shadow-xs"
             >
                 <!-- Card Header: Nama & Status Badge Soft Aurora -->
                 <div class="flex items-start justify-between gap-2">
                     <div>
-                        <h4 class="text-sm font-semibold text-[#ECEFF4] leading-tight">{{ item.name }}</h4>
+                        <h4 class="text-sm font-semibold text-slate-900 leading-tight">{{ item.name }}</h4>
                         <div class="flex items-center gap-2 mt-1">
-                            <span class="font-mono text-xs font-bold text-[#D8DEE9] bg-[#2E3440] px-1.5 py-0.5 rounded border border-[#4C566A]/60">
+                            <span class="font-mono text-xs font-bold text-slate-700 bg-white/80 px-1.5 py-0.5 rounded border border-white/80">
                                 {{ item.code }}
                             </span>
-                            <span class="text-[11px] text-[#A5B1C2] bg-[#2E3440] px-2 py-0.5 rounded border border-[#4C566A]/60">
+                            <span class="text-[11px] text-slate-500 bg-white/80 px-2 py-0.5 rounded border border-white/80">
                                 {{ item.category }}
                             </span>
                         </div>
@@ -506,57 +506,57 @@ const filteredItems = computed(() => {
                     <span
                         class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium border shrink-0"
                         :class="{
-                            'bg-[#A3BE8C]/15 text-[#A3BE8C] border-[#A3BE8C]/30': item.status === 'Ready',
-                            'bg-[#EBCB8B]/15 text-[#EBCB8B] border-[#EBCB8B]/30': item.status === 'Low Stock',
-                            'bg-[#BF616A]/15 text-[#BF616A] border-[#BF616A]/30': item.status === 'In Maintenance',
+                            'bg-emerald-500/15 text-emerald-600 border-emerald-400/50': item.status === 'Ready',
+                            'bg-amber-400/15 text-amber-700 border-amber-400/60': item.status === 'Low Stock',
+                            'bg-rose-500/15 text-rose-600 border-rose-400/50': item.status === 'In Maintenance',
                         }"
                     >
                         <span class="w-1.5 h-1.5 rounded-full" :class="{
-                            'bg-[#A3BE8C]': item.status === 'Ready',
-                            'bg-[#EBCB8B]': item.status === 'Low Stock',
-                            'bg-[#BF616A]': item.status === 'In Maintenance',
+                            'bg-emerald-500': item.status === 'Ready',
+                            'bg-amber-400': item.status === 'Low Stock',
+                            'bg-rose-500': item.status === 'In Maintenance',
                         }"></span>
                         {{ item.status }}
                     </span>
                 </div>
 
                 <!-- Card Meta: Lokasi Rak & Kondisi -->
-                <div class="flex items-center justify-between text-xs text-[#A5B1C2] pt-2 border-t border-[#4C566A]/40">
+                <div class="flex items-center justify-between text-xs text-slate-500 pt-2 border-t border-white/80">
                     <button
                         type="button"
                         @click="emit('scanRack', item.location)"
-                        class="inline-flex items-center gap-1.5 font-mono text-xs text-[#ECEFF4] bg-[#2E3440] px-2 py-1 rounded border border-[#4C566A]/60"
+                        class="inline-flex items-center gap-1.5 font-mono text-xs text-slate-900 bg-white/80 px-2 py-1 rounded border border-white/80"
                     >
-                        <svg class="w-3.5 h-3.5 text-[#EBCB8B]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <svg class="w-3.5 h-3.5 text-amber-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
                         </svg>
                         <span>{{ item.location }}</span>
                     </button>
-                    <span class="text-[11px] text-[#A5B1C2]">Kondisi: <span class="text-[#ECEFF4] font-medium">{{ item.condition }}</span></span>
+                    <span class="text-[11px] text-slate-500">Kondisi: <span class="text-slate-900 font-medium">{{ item.condition }}</span></span>
                 </div>
 
                 <!-- Card Footer Action Bar: Stepper (-) (+), Relokasi, Edit, Hapus -->
-                <div class="flex items-center justify-between gap-2 pt-2 border-t border-[#4C566A]/40">
+                <div class="flex items-center justify-between gap-2 pt-2 border-t border-white/80">
                     <!-- Stock Stepper Cepat -->
-                    <div class="inline-flex items-center gap-1.5 bg-[#2E3440] border border-[#4C566A]/60 rounded-lg p-1">
+                    <div class="inline-flex items-center gap-1.5 bg-white/80 border border-white/80 rounded-lg p-1">
                         <button
                             type="button"
                             @click="emit('stockOut', item)"
-                            class="w-7 h-7 rounded flex items-center justify-center text-[#A5B1C2] hover:bg-[#434C5E] hover:text-[#ECEFF4] border border-[#4C566A]/60 text-xs font-bold active:scale-95 transition-all"
+                            class="w-7 h-7 rounded flex items-center justify-center text-slate-500 hover:bg-sky-50/90 hover:text-slate-900 border border-white/80 text-xs font-bold active:scale-95 transition-all"
                             title="Keluar"
                         >
                             -
                         </button>
                         <div class="px-1.5 text-center">
-                            <span class="font-mono font-bold text-xs" :class="item.stock <= item.minStock ? 'text-[#BF616A]' : 'text-[#ECEFF4]'">
+                            <span class="font-mono font-bold text-xs" :class="item.stock <= item.minStock ? 'text-rose-600' : 'text-slate-900'">
                                 {{ item.stock }}
                             </span>
-                            <span class="text-[9px] text-[#A5B1C2] block font-mono">{{ item.base_unit || item.unit }}</span>
+                            <span class="text-[9px] text-slate-500 block font-mono">{{ item.base_unit || item.unit }}</span>
                         </div>
                         <button
                             type="button"
                             @click="emit('stockIn', item)"
-                            class="w-7 h-7 rounded flex items-center justify-center text-[#A5B1C2] hover:bg-[#434C5E] hover:text-[#ECEFF4] border border-[#4C566A]/60 text-xs font-bold active:scale-95 transition-all"
+                            class="w-7 h-7 rounded flex items-center justify-center text-slate-500 hover:bg-sky-50/90 hover:text-slate-900 border border-white/80 text-xs font-bold active:scale-95 transition-all"
                             title="Masuk"
                         >
                             +
@@ -569,7 +569,7 @@ const filteredItems = computed(() => {
                         <button
                             type="button"
                             @click="startEditLocation(item)"
-                            class="p-2 rounded-lg bg-[#88C0D0]/15 text-[#88C0D0] border border-[#88C0D0]/30 hover:bg-[#88C0D0]/25 transition-colors"
+                            class="p-2 rounded-lg bg-sky-500/15 text-sky-600 border border-sky-400/60 hover:bg-sky-500/25 transition-colors"
                             title="Relokasi Rak"
                         >
                             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -581,7 +581,7 @@ const filteredItems = computed(() => {
                         <button
                             type="button"
                             @click="emit('editItem', item)"
-                            class="p-2 rounded-lg bg-[#EBCB8B]/15 text-[#EBCB8B] border border-[#EBCB8B]/30 hover:bg-[#EBCB8B]/25 transition-colors"
+                            class="p-2 rounded-lg bg-amber-400/15 text-amber-700 border border-amber-400/60 hover:bg-amber-400/25 transition-colors"
                             title="Edit Barang"
                         >
                             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -593,7 +593,7 @@ const filteredItems = computed(() => {
                         <button
                             type="button"
                             @click="emit('deleteItem', item)"
-                            class="p-2 rounded-lg bg-[#BF616A]/15 text-[#BF616A] border border-[#BF616A]/30 hover:bg-[#BF616A]/25 transition-colors"
+                            class="p-2 rounded-lg bg-rose-500/15 text-rose-600 border border-rose-400/50 hover:bg-rose-500/25 transition-colors"
                             title="Hapus Barang"
                         >
                             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -604,9 +604,9 @@ const filteredItems = computed(() => {
                 </div>
 
                 <!-- Inline Edit Location on Mobile if activated -->
-                <div v-if="editingItemId === item.id" class="p-3 bg-[#2E3440] rounded-xl border border-[#88C0D0]/60 space-y-2.5 shadow-lg">
+                <div v-if="editingItemId === item.id" class="p-3 bg-white/80 rounded-xl border border-sky-400/60 space-y-2.5 shadow-lg">
                     <div class="flex items-center justify-between">
-                        <span class="text-[11px] font-semibold text-[#88C0D0] flex items-center gap-1.5">
+                        <span class="text-[11px] font-semibold text-sky-600 flex items-center gap-1.5">
                             <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
@@ -617,7 +617,7 @@ const filteredItems = computed(() => {
                         <button
                             type="button"
                             @click="isCustomLocation = !isCustomLocation"
-                            class="text-[11px] text-[#81A1C1] hover:text-[#88C0D0] underline font-medium"
+                            class="text-[11px] text-blue-600 hover:text-sky-700 underline font-medium"
                         >
                             {{ isCustomLocation ? '📋 Pilih Rak dari DB' : '✏️ Ketik Manual / Rename' }}
                         </button>
@@ -628,7 +628,7 @@ const filteredItems = computed(() => {
                         <select
                             v-if="!isCustomLocation"
                             v-model="editLocationText"
-                            class="flex-1 bg-[#3B4252] border border-[#4C566A] rounded-lg px-2.5 py-2 text-xs text-[#ECEFF4] font-mono focus:outline-none focus:border-[#88C0D0]"
+                            class="flex-1 bg-white/70 backdrop-blur-xl border border-white/80 rounded-lg px-2.5 py-2 text-xs text-slate-900 font-mono focus:outline-none focus:border-sky-400/60"
                         >
                             <option value="" disabled>-- Pilih Rak dari Database --</option>
                             <option v-for="opt in dbRackOptions" :key="opt" :value="opt">
@@ -641,7 +641,7 @@ const filteredItems = computed(() => {
                             v-else
                             v-model="editLocationText"
                             type="text"
-                            class="flex-1 bg-[#3B4252] border border-[#4C566A] rounded-lg px-2.5 py-2 text-xs text-[#ECEFF4] font-mono focus:outline-none focus:border-[#88C0D0]"
+                            class="flex-1 bg-white/70 backdrop-blur-xl border border-white/80 rounded-lg px-2.5 py-2 text-xs text-slate-900 font-mono focus:outline-none focus:border-sky-400/60"
                             placeholder="cth: Zone A (A-01) Rak 1"
                             autofocus
                         />
@@ -649,7 +649,7 @@ const filteredItems = computed(() => {
                         <!-- Tombol Simpan -->
                         <button
                             @click="saveLocation(item)"
-                            class="px-3.5 py-2 rounded-lg bg-[#5E81AC] hover:bg-[#81A1C1] text-[#ECEFF4] text-xs font-semibold active:scale-95 transition-all shadow-xs"
+                            class="px-3.5 py-2 rounded-lg bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white text-xs font-semibold active:scale-95 transition-all shadow-xs"
                         >
                             Simpan
                         </button>
@@ -657,7 +657,7 @@ const filteredItems = computed(() => {
                         <!-- Tombol Batal -->
                         <button
                             @click="cancelEditLocation"
-                            class="px-3 py-2 rounded-lg bg-[#434C5E] hover:bg-[#4C566A] text-[#A5B1C2] hover:text-[#ECEFF4] text-xs font-medium transition-colors"
+                            class="px-3 py-2 rounded-lg bg-sky-50/90 hover:bg-sky-100 text-slate-500 hover:text-slate-900 text-xs font-medium transition-colors"
                         >
                             Batal
                         </button>
@@ -666,7 +666,7 @@ const filteredItems = computed(() => {
             </div>
 
             <!-- Empty State Mobile -->
-            <div v-if="filteredItems.length === 0" class="py-8 text-center text-[#A5B1C2] text-xs">
+            <div v-if="filteredItems.length === 0" class="py-8 text-center text-slate-500 text-xs">
                 Tidak ada data barang yang sesuai filter.
             </div>
         </div>

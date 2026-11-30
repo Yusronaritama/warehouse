@@ -151,24 +151,24 @@ function handleSubmit() {
     <!-- Slide-Over Backdrop -->
     <div
         v-if="modelValue"
-        class="fixed inset-0 z-[70] overflow-hidden bg-[#242933]/70 backdrop-blur-xs transition-opacity"
+        class="fixed inset-0 z-[70] overflow-hidden bg-white/85 backdrop-blur-xl backdrop-blur-xs transition-opacity"
         @click.self="close"
     >
         <div class="fixed inset-y-0 right-0 flex max-w-full pl-0 sm:pl-10">
             <!-- Slide-Over Drawer Container (Full height & viewport safe on mobile) -->
             <div
-                class="w-screen max-w-full sm:max-w-md h-full max-h-[100dvh] bg-[#3B4252] border-l border-[#4C566A]/60 shadow-2xl flex flex-col justify-between"
+                class="w-screen max-w-full sm:max-w-md h-full max-h-[100dvh] bg-white/70 backdrop-blur-xl border-l border-white/80 shadow-2xl flex flex-col justify-between"
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="drawer-title"
             >
-                <!-- Drawer Header (bg-[#2E3440] border-b border-[#4C566A]/60) -->
-                <div class="shrink-0 px-4 sm:px-6 py-4 sm:py-5 border-b border-[#4C566A]/60 bg-[#2E3440] flex items-center justify-between">
+                <!-- Drawer Header (bg-white/80 border-b border-white/80) -->
+                <div class="shrink-0 px-4 sm:px-6 py-4 sm:py-5 border-b border-white/80 bg-white/80 flex items-center justify-between">
                     <div>
-                        <span class="text-[11px] font-mono uppercase tracking-wider text-[#88C0D0] font-semibold">
+                        <span class="text-[11px] font-mono uppercase tracking-wider text-sky-600 font-semibold">
                             {{ isEditMode ? 'PEMBARUAN DATA BARANG' : 'REGISTRASI INVENTARIS' }}
                         </span>
-                        <h2 id="drawer-title" class="text-lg font-bold text-[#ECEFF4] mt-0.5">
+                        <h2 id="drawer-title" class="text-lg font-bold text-slate-900 mt-0.5">
                             {{ isEditMode ? 'Edit Barang' : 'Tambah Barang Baru' }}
                         </h2>
                     </div>
@@ -176,7 +176,7 @@ function handleSubmit() {
                     <button
                         type="button"
                         @click="close"
-                        class="p-2 rounded-lg text-[#A5B1C2] hover:text-[#ECEFF4] hover:bg-[#434C5E] transition-colors"
+                        class="p-2 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-sky-50/90 transition-colors"
                         aria-label="Tutup Panel"
                     >
                         <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -190,12 +190,12 @@ function handleSubmit() {
                     <!-- SKU & Code -->
                     <div>
                         <div class="flex items-center justify-between mb-1.5">
-                            <label class="text-xs font-semibold text-[#D8DEE9]">Kode SKU / Aset</label>
+                            <label class="text-xs font-semibold text-slate-700">Kode SKU / Aset</label>
                             <button
                                 v-if="!isEditMode"
                                 type="button"
                                 @click="generateNewSku"
-                                class="text-[11px] text-[#88C0D0] hover:underline font-mono"
+                                class="text-[11px] text-sky-600 hover:underline font-mono"
                             >
                                 Acak Kode Baru
                             </button>
@@ -205,30 +205,30 @@ function handleSubmit() {
                             type="text"
                             required
                             placeholder="cth: SKU-PLT-004"
-                            class="w-full bg-[#2E3440] border border-[#4C566A] rounded-lg px-3.5 py-2.5 text-sm font-mono text-[#88C0D0] focus:outline-none focus:border-[#88C0D0] focus:ring-1 focus:ring-[#88C0D0]"
+                            class="w-full bg-white/80 border border-white/80 rounded-lg px-3.5 py-2.5 text-sm font-mono text-sky-600 focus:outline-none focus:border-sky-400/60 focus:ring-1 focus:ring-sky-400"
                         />
                     </div>
 
                     <!-- Name -->
                     <div>
-                        <label class="block text-xs font-semibold text-[#D8DEE9] mb-1.5">Nama Barang / Aset</label>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Nama Barang / Aset</label>
                         <input
                             v-model="form.name"
                             type="text"
                             required
                             placeholder="cth: Hydraulic Valve Assemblies 120mm"
-                            class="w-full bg-[#2E3440] border border-[#4C566A] rounded-lg px-3.5 py-2.5 text-sm text-[#ECEFF4] focus:outline-none focus:border-[#88C0D0] focus:ring-1 focus:ring-[#88C0D0]"
+                            class="w-full bg-white/80 border border-white/80 rounded-lg px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-sky-400/60 focus:ring-1 focus:ring-sky-400"
                         />
                     </div>
 
                     <!-- Category -->
                     <div>
                         <div class="flex items-center justify-between mb-1.5">
-                            <label class="text-xs font-semibold text-[#D8DEE9]">Kategori</label>
+                            <label class="text-xs font-semibold text-slate-700">Kategori</label>
                             <button
                                 type="button"
                                 @click="isAddingCustomCategory = !isAddingCustomCategory"
-                                class="text-[11px] text-[#88C0D0] hover:underline"
+                                class="text-[11px] text-sky-600 hover:underline"
                             >
                                 {{ isAddingCustomCategory ? 'Pilih yang ada' : '+ Kategori Baru' }}
                             </button>
@@ -239,12 +239,12 @@ function handleSubmit() {
                                 v-model="customCategory"
                                 type="text"
                                 placeholder="Ketik nama kategori..."
-                                class="flex-1 bg-[#2E3440] border border-[#4C566A] rounded-lg px-3 py-2 text-sm text-[#ECEFF4] focus:outline-none focus:border-[#88C0D0]"
+                                class="flex-1 bg-white/80 border border-white/80 rounded-lg px-3 py-2 text-sm text-slate-900 focus:outline-none focus:border-sky-400/60"
                             />
                             <button
                                 type="button"
                                 @click="handleAddCategory"
-                                class="px-3 py-2 bg-[#434C5E] text-xs text-[#88C0D0] border border-[#4C566A] rounded-lg hover:bg-[#4C566A]"
+                                class="px-3 py-2 bg-sky-50/90 text-xs text-sky-600 border border-white/80 rounded-lg hover:bg-sky-100"
                             >
                                 Tambah
                             </button>
@@ -253,7 +253,7 @@ function handleSubmit() {
                         <select
                             v-else
                             v-model="form.category"
-                            class="w-full bg-[#2E3440] border border-[#4C566A] rounded-lg px-3.5 py-2.5 text-sm text-[#ECEFF4] focus:outline-none focus:border-[#88C0D0]"
+                            class="w-full bg-white/80 border border-white/80 rounded-lg px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-sky-400/60"
                         >
                             <option v-for="cat in allCategories" :key="cat" :value="cat">{{ cat }}</option>
                         </select>
@@ -262,11 +262,11 @@ function handleSubmit() {
                     <!-- Physical Location / Rack -->
                     <div>
                         <div class="flex items-center justify-between mb-1.5">
-                            <label class="block text-xs font-semibold text-[#D8DEE9]">Lokasi Rak Penyimpanan Fisik</label>
+                            <label class="block text-xs font-semibold text-slate-700">Lokasi Rak Penyimpanan Fisik</label>
                             <button
                                 type="button"
                                 @click="isCustomLocation = !isCustomLocation"
-                                class="text-[11px] text-[#88C0D0] hover:underline"
+                                class="text-[11px] text-sky-600 hover:underline"
                             >
                                 {{ isCustomLocation ? 'Pilih Opsi Rak DB' : '+ Ketik Manual' }}
                             </button>
@@ -275,7 +275,7 @@ function handleSubmit() {
                         <select
                             v-if="!isCustomLocation"
                             v-model="form.location"
-                            class="w-full bg-[#2E3440] border border-[#4C566A] rounded-lg px-3.5 py-2.5 text-sm font-mono text-[#ECEFF4] focus:outline-none focus:border-[#88C0D0]"
+                            class="w-full bg-white/80 border border-white/80 rounded-lg px-3.5 py-2.5 text-sm font-mono text-slate-900 focus:outline-none focus:border-sky-400/60"
                         >
                             <option value="" disabled>-- Pilih Rak dari Database --</option>
                             <option v-for="opt in dbRackOptions" :key="opt" :value="opt">
@@ -289,17 +289,17 @@ function handleSubmit() {
                             type="text"
                             required
                             placeholder="cth: Zone B (B-02) Rak 1"
-                            class="w-full bg-[#2E3440] border border-[#4C566A] rounded-lg px-3.5 py-2.5 text-sm font-mono text-[#ECEFF4] focus:outline-none focus:border-[#88C0D0]"
+                            class="w-full bg-white/80 border border-white/80 rounded-lg px-3.5 py-2.5 text-sm font-mono text-slate-900 focus:outline-none focus:border-sky-400/60"
                         />
 
                         <div v-if="rackLocations.length > 0" class="mt-2 flex flex-wrap gap-1.5 items-center">
-                            <span class="text-[10px] text-[#A5B1C2]">Pilihan Cepat:</span>
+                            <span class="text-[10px] text-slate-500">Pilihan Cepat:</span>
                             <button
                                 v-for="r in rackLocations.slice(0, 6)"
                                 :key="r.code"
                                 type="button"
                                 @click="form.location = `${r.zone || 'Zone A'} (${r.code}) Rak 1`"
-                                class="text-[10px] font-mono px-2 py-0.5 rounded bg-[#2E3440] hover:bg-[#434C5E] text-[#D8DEE9] border border-[#4C566A]"
+                                class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/80 hover:bg-sky-50/90 text-slate-700 border border-white/80"
                             >
                                 {{ r.code }}
                             </button>
@@ -309,21 +309,21 @@ function handleSubmit() {
                     <!-- Stock & Base Unit (2 columns) -->
                     <div class="grid grid-cols-2 gap-3">
                         <div>
-                            <label class="block text-xs font-semibold text-[#D8DEE9] mb-1.5">Jumlah Stok Fisik</label>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Jumlah Stok Fisik</label>
                             <input
                                 v-model.number="form.stock"
                                 type="number"
                                 min="0"
                                 required
-                                class="w-full bg-[#2E3440] border border-[#4C566A] rounded-lg px-3.5 py-2.5 text-sm font-mono text-[#ECEFF4] focus:outline-none focus:border-[#88C0D0]"
+                                class="w-full bg-white/80 border border-white/80 rounded-lg px-3.5 py-2.5 text-sm font-mono text-slate-900 focus:outline-none focus:border-sky-400/60"
                             />
                         </div>
 
                         <div>
-                            <label class="block text-xs font-semibold text-[#D8DEE9] mb-1.5">Satuan Dasar (UoM)</label>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Satuan Dasar (UoM)</label>
                             <select
                                 v-model="form.base_unit"
-                                class="w-full bg-[#2E3440] border border-[#4C566A] rounded-lg px-3 py-2.5 text-sm text-[#ECEFF4] focus:outline-none focus:border-[#88C0D0]"
+                                class="w-full bg-white/80 border border-white/80 rounded-lg px-3 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-sky-400/60"
                             >
                                 <option value="Pcs">Pcs</option>
                                 <option value="Liter">Liter</option>
@@ -339,15 +339,15 @@ function handleSubmit() {
 
                     <!-- Min Stock Threshold -->
                     <div>
-                        <label class="block text-xs font-semibold text-[#D8DEE9] mb-1.5">Ambang Batas Minimum (Min Stock Alert)</label>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Ambang Batas Minimum (Min Stock Alert)</label>
                         <input
                             v-model.number="form.min_stock"
                             type="number"
                             min="0"
                             required
-                            class="w-full bg-[#2E3440] border border-[#4C566A] rounded-lg px-3.5 py-2.5 text-sm font-mono text-[#ECEFF4] focus:outline-none focus:border-[#88C0D0]"
+                            class="w-full bg-white/80 border border-white/80 rounded-lg px-3.5 py-2.5 text-sm font-mono text-slate-900 focus:outline-none focus:border-sky-400/60"
                         />
-                        <p class="text-[11px] text-[#A5B1C2] mt-1">
+                        <p class="text-[11px] text-slate-500 mt-1">
                             Sistem akan otomatis menandai "Low Stock" bila stok tersisa berada di bawah atau sama dengan angka ini.
                         </p>
                     </div>
@@ -355,10 +355,10 @@ function handleSubmit() {
                     <!-- Status & Condition (2 columns) -->
                     <div class="grid grid-cols-2 gap-3">
                         <div>
-                            <label class="block text-xs font-semibold text-[#D8DEE9] mb-1.5">Status Barang</label>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Status Barang</label>
                             <select
                                 v-model="form.status"
-                                class="w-full bg-[#2E3440] border border-[#4C566A] rounded-lg px-3 py-2.5 text-sm text-[#ECEFF4] focus:outline-none focus:border-[#88C0D0]"
+                                class="w-full bg-white/80 border border-white/80 rounded-lg px-3 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-sky-400/60"
                             >
                                 <option value="Ready">Ready</option>
                                 <option value="Low Stock">Low Stock</option>
@@ -367,10 +367,10 @@ function handleSubmit() {
                         </div>
 
                         <div>
-                            <label class="block text-xs font-semibold text-[#D8DEE9] mb-1.5">Kondisi Fisik</label>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Kondisi Fisik</label>
                             <select
                                 v-model="form.condition"
-                                class="w-full bg-[#2E3440] border border-[#4C566A] rounded-lg px-3 py-2.5 text-sm text-[#ECEFF4] focus:outline-none focus:border-[#88C0D0]"
+                                class="w-full bg-white/80 border border-white/80 rounded-lg px-3 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-sky-400/60"
                             >
                                 <option value="Good">Good (Baik)</option>
                                 <option value="Baru">Baru</option>
@@ -384,20 +384,20 @@ function handleSubmit() {
                 </form>
 
                 <!-- Drawer Footer Actions (Sticky bottom & shrink-0) -->
-                <div class="shrink-0 sticky bottom-0 z-10 px-4 sm:px-6 py-3.5 sm:py-4 border-t border-[#4C566A]/60 bg-[#2E3440] flex items-center justify-end gap-3 pb-[max(1rem,env(safe-area-inset-bottom))]">
+                <div class="shrink-0 sticky bottom-0 z-10 px-4 sm:px-6 py-3.5 sm:py-4 border-t border-white/80 bg-white/80 flex items-center justify-end gap-3 pb-[max(1rem,env(safe-area-inset-bottom))]">
                     <button
                         type="button"
                         @click="close"
-                        class="px-4 py-2.5 rounded-lg text-sm font-medium text-[#A5B1C2] hover:text-[#ECEFF4] hover:bg-[#434C5E] transition-colors"
+                        class="px-4 py-2.5 rounded-lg text-sm font-medium text-slate-500 hover:text-slate-900 hover:bg-sky-50/90 transition-colors"
                     >
                         Batal
                     </button>
-                    <!-- CTA Button (+ Simpan): bg-[#5E81AC] hover:bg-[#81A1C1] text-[#ECEFF4] -->
+                    <!-- CTA Button (+ Simpan): bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white -->
                     <button
                         type="submit"
                         form="drawer-form"
                         :disabled="isSubmitting"
-                        class="px-5 py-2.5 rounded-lg bg-[#5E81AC] hover:bg-[#81A1C1] text-[#ECEFF4] font-semibold text-sm shadow-xs active:scale-95 transition-all disabled:opacity-50"
+                        class="px-5 py-2.5 rounded-lg bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white font-semibold text-sm shadow-xs active:scale-95 transition-all disabled:opacity-50"
                     >
                         {{ isSubmitting ? 'Menyimpan...' : (isEditMode ? 'Simpan Pembaruan' : 'Daftarkan Barang') }}
                     </button>

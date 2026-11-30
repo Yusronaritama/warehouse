@@ -53,7 +53,7 @@ const features = [
             >
                 <div class="wh-card-top">
                     <div class="wh-card-icon" aria-hidden="true">
-                        <svg class="w-5 h-5 text-[#88C0D0]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <svg class="w-5 h-5 text-sky-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" :d="f.icon"/>
                         </svg>
                     </div>
@@ -82,8 +82,8 @@ const features = [
 .wh-section-badge {
     display: inline-block;
     padding: 0.35rem 0.95rem;
-    background: rgba(136, 192, 208, 0.12);
-    color: #88C0D0;
+    background: rgba(14, 165, 233, 0.12);
+    color: #0284c7;
     border: 1px solid rgba(136, 192, 208, 0.25);
     border-radius: 8px;
     font-size: 0.72rem;
@@ -97,7 +97,7 @@ const features = [
     font-size: 2.15rem;
     font-weight: 800;
     letter-spacing: -0.025em;
-    color: #ECEFF4;
+    color: #0f172a;
     margin-bottom: 1rem;
     line-height: 1.25;
 }
@@ -105,7 +105,7 @@ const features = [
 .wh-section-subtitle {
     font-size: 1.05rem;
     line-height: 1.7;
-    color: #A5B1C2;
+    color: #475569;
 }
 
 .wh-features-grid {
@@ -115,18 +115,18 @@ const features = [
 }
 
 .wh-card {
-    background: #3B4252;
-    border: 1px solid rgba(76, 86, 106, 0.6);
+    background: rgba(255, 255, 255, 0.68); backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.85);
     border-radius: 16px;
     padding: 2rem;
     transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-    box-shadow: 0 4px 20px -4px rgba(36, 41, 51, 0.5);
+    box-shadow: 0 10px 30px -8px rgba(14, 116, 144, 0.12);
 }
 
 .wh-card:hover {
-    border-color: rgba(136, 192, 208, 0.5);
+    border-color: rgba(14, 165, 233, 0.45);
     transform: translateY(-2px);
-    box-shadow: 0 16px 30px -8px rgba(36, 41, 51, 0.7);
+    box-shadow: 0 10px 30px -8px rgba(14, 116, 144, 0.12);
 }
 
 .wh-card-top {
@@ -140,8 +140,8 @@ const features = [
     width: 44px;
     height: 44px;
     border-radius: 12px;
-    background: #434C5E;
-    border: 1px solid #4C566A;
+    background: rgba(224, 242, 254, 0.85);
+    border: 1px solid rgba(186, 230, 253, 0.9);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -151,9 +151,9 @@ const features = [
     font-size: 0.7rem;
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     font-weight: 700;
-    color: #88C0D0;
-    background: #2E3440;
-    border: 1px solid rgba(76, 86, 106, 0.6);
+    color: #0284c7;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.85);
     padding: 0.3rem 0.65rem;
     border-radius: 6px;
 }
@@ -161,7 +161,7 @@ const features = [
 .wh-card-title {
     font-size: 1.2rem;
     font-weight: 700;
-    color: #ECEFF4;
+    color: #0f172a;
     margin-bottom: 0.75rem;
     line-height: 1.35;
 }
@@ -169,7 +169,7 @@ const features = [
 .wh-card-desc {
     font-size: 0.92rem;
     line-height: 1.65;
-    color: #A5B1C2;
+    color: #475569;
 }
 
 @media (max-width: 768px) {

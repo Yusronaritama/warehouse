@@ -56,7 +56,7 @@ onMounted(() => {
                 <div class="wh-hero-content">
                     <!-- Facility Badge Pill -->
                     <div class="wh-hero-pill">
-                        <span class="w-2 h-2 rounded-full bg-[#88C0D0]"></span>
+                        <span class="w-2 h-2 rounded-full bg-sky-500"></span>
                         <span>HUB LOGISTIK WH-KRWNG BARAT &bull; ENTERPRISE WMS</span>
                     </div>
 
@@ -203,7 +203,7 @@ onMounted(() => {
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
                         <div class="wh-spec-card">
                             <div class="wh-spec-icon">
-                                <svg class="w-6 h-6 text-[#88C0D0]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <svg class="w-6 h-6 text-sky-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
                                 </svg>
                             </div>
@@ -211,14 +211,14 @@ onMounted(() => {
                             <p class="wh-spec-card-desc">
                                 Format penomoran konsisten memudahkan penemuan barang oleh picker dan operator forklift. Meminimalisir waktu pencarian dan kekeliruan pengambilan barang di lorong gudang.
                             </p>
-                            <div class="mt-4 pt-4 border-t border-[#4C566A]/60 text-xs font-mono text-[#A5B1C2]">
+                            <div class="mt-4 pt-4 border-t border-white/80 text-xs font-mono text-slate-500">
                                 Dukungan: Selective Racks, Drive-in, Mezzanine
                             </div>
                         </div>
 
                         <div class="wh-spec-card">
                             <div class="wh-spec-icon">
-                                <svg class="w-6 h-6 text-[#A3BE8C]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <svg class="w-6 h-6 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
                                 </svg>
                             </div>
@@ -226,14 +226,14 @@ onMounted(() => {
                             <p class="wh-spec-card-desc">
                                 Desain cetak stiker disesuaikan dengan dimensi label barcode industri 100x50 mm dan 50x30 mm. Kompatibel dengan printer label thermal ternama melalui ekspor PDF dan ZPL langsung.
                             </p>
-                            <div class="mt-4 pt-4 border-t border-[#4C566A]/60 text-xs font-mono text-[#A5B1C2]">
+                            <div class="mt-4 pt-4 border-t border-white/80 text-xs font-mono text-slate-500">
                                 Standar Format: Code 128, ISO/IEC 18004
                             </div>
                         </div>
 
                         <div class="wh-spec-card">
                             <div class="wh-spec-icon">
-                                <svg class="w-6 h-6 text-[#81A1C1]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <svg class="w-6 h-6 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
                                 </svg>
                             </div>
@@ -241,7 +241,7 @@ onMounted(() => {
                             <p class="wh-spec-card-desc">
                                 Setiap perpindahan stok, perubahan status rak, maupun kuantitas barang dicatat secara kronologis. Memberikan transparansi menyeluruh untuk pelaporan manajerial dan audit kepatuhan.
                             </p>
-                            <div class="mt-4 pt-4 border-t border-[#4C566A]/60 text-xs font-mono text-[#A5B1C2]">
+                            <div class="mt-4 pt-4 border-t border-white/80 text-xs font-mono text-slate-500">
                                 Keamanan: Role-Based Clearance & Timestamping
                             </div>
                         </div>
@@ -254,10 +254,10 @@ onMounted(() => {
                 <div class="wh-cta-box">
                     <div class="max-w-2xl mx-auto text-center">
                         <span class="wh-section-badge">AKSES TERMINAL GUDANG</span>
-                        <h2 class="text-2xl sm:text-3xl font-extrabold text-[#ECEFF4] mb-4">
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-4">
                             Siap Mengoptimalkan Manajemen Gudang Anda?
                         </h2>
-                        <p class="text-[#D8DEE9] text-sm sm:text-base mb-8 leading-relaxed">
+                        <p class="text-slate-700 text-sm sm:text-base mb-8 leading-relaxed">
                             Masuk ke dashboard WAREFIVE sekarang untuk mulai memantau kapasitas rak, memindai barcode, dan mengelola inventaris secara presisi.
                         </p>
                         <div class="flex flex-wrap items-center justify-center gap-4">
@@ -294,14 +294,14 @@ onMounted(() => {
             <div class="wh-footer-inner">
                 <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
                     <div class="flex flex-col sm:flex-row items-center gap-2 sm:gap-3 text-center sm:text-left">
-                        <span class="wh-footer-logo">WAREFIVE<span class="text-[#88C0D0]">.</span></span>
-                        <span class="text-xs text-[#A5B1C2]">
-                            &copy; {{ new Date().getFullYear() }} <strong class="text-[#ECEFF4]">Hols</strong> &times; <strong class="text-[#88C0D0]">WAREFIVE</strong>. All rights reserved.
+                        <span class="wh-footer-logo">WAREFIVE<span class="text-sky-600">.</span></span>
+                        <span class="text-xs text-slate-500">
+                            &copy; {{ new Date().getFullYear() }} <strong class="text-slate-900">Hols</strong> &times; <strong class="text-sky-600">WAREFIVE</strong>. All rights reserved.
                         </span>
                     </div>
 
-                    <div class="text-xs text-[#A5B1C2]">
-                        Made by <span class="text-[#ECEFF4] font-medium">Creactivities</span> &bull; Fasilitas WH-KRWNG Barat
+                    <div class="text-xs text-slate-500">
+                        Made by <span class="text-slate-900 font-medium">Creactivities</span> &bull; Fasilitas WH-KRWNG Barat
                     </div>
                 </div>
             </div>
@@ -313,20 +313,20 @@ onMounted(() => {
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap');
 
 :root {
-    --wh-bg: #2E3440;
-    --wh-surface: #3B4252;
-    --wh-surface-border: rgba(76, 86, 106, 0.6);
-    --wh-text-heading: #ECEFF4;
-    --wh-text-body: #A5B1C2;
-    --wh-accent-primary: #5E81AC;
-    --wh-accent-frost: #88C0D0;
+    --wh-bg: #e0f2fe;
+    --wh-surface: rgba(255, 255, 255, 0.7);
+    --wh-surface-border: rgba(255, 255, 255, 0.85);
+    --wh-text-heading: #0f172a;
+    --wh-text-body: #475569;
+    --wh-accent-primary: #0284c7;
+    --wh-accent-frost: #0ea5e9;
 }
 
 .wh-root {
     position: relative;
     min-height: 100vh;
-    background: #2E3440;
-    color: #ECEFF4;
+    background: transparent;
+    color: #0f172a;
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     display: flex;
     flex-direction: column;
@@ -338,8 +338,8 @@ onMounted(() => {
     top: -60px;
     left: 1rem;
     z-index: 200;
-    background: #5E81AC;
-    color: #ECEFF4;
+    background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
+    color: #0f172a;
     padding: 0.5rem 1rem;
     font-weight: 700;
     border-radius: 8px;
@@ -380,8 +380,8 @@ onMounted(() => {
     align-items: center;
     gap: 0.5rem;
     padding: 0.4rem 1rem;
-    background: rgba(136, 192, 208, 0.12);
-    color: #88C0D0;
+    background: rgba(14, 165, 233, 0.12);
+    color: #0284c7;
     border: 1px solid rgba(136, 192, 208, 0.25);
     border-radius: 9999px;
     font-size: 0.75rem;
@@ -396,14 +396,14 @@ onMounted(() => {
     line-height: 1.2;
     font-weight: 800;
     letter-spacing: -0.03em;
-    color: #ECEFF4;
+    color: #0f172a;
     margin-bottom: 1.5rem;
 }
 
 .wh-hero-desc {
     font-size: 1.15rem;
     line-height: 1.75;
-    color: #D8DEE9;
+    color: #334155;
     max-width: 720px;
     margin-bottom: 2.25rem;
 }
@@ -421,8 +421,8 @@ onMounted(() => {
     align-items: center;
     gap: 0.6rem;
     padding: 0.85rem 1.75rem;
-    background: #5E81AC;
-    color: #ECEFF4;
+    background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
+    color: #ffffff;
     font-size: 0.95rem;
     font-weight: 700;
     border-radius: 10px;
@@ -433,7 +433,7 @@ onMounted(() => {
 }
 
 .wh-btn-hero-primary:hover {
-    background: #81A1C1;
+    background: linear-gradient(135deg, #0284c7 0%, #1d4ed8 100%);
     box-shadow: 0 6px 20px rgba(94, 129, 172, 0.35);
     transform: translateY(-1px);
 }
@@ -447,21 +447,21 @@ onMounted(() => {
     display: inline-flex;
     align-items: center;
     padding: 0.85rem 1.75rem;
-    border: 1px solid #4C566A;
-    color: #ECEFF4;
+    border: 1px solid rgba(186, 230, 253, 0.9);
+    color: #0f172a;
     font-size: 0.95rem;
     font-weight: 600;
     border-radius: 10px;
     text-decoration: none;
-    background: #3B4252;
+    background: rgba(255, 255, 255, 0.68); backdrop-filter: blur(16px);
     transition: all 0.15s ease;
     min-height: 48px;
 }
 
 .wh-btn-hero-secondary:hover {
-    color: #ECEFF4;
-    background: #434C5E;
-    border-color: rgba(136, 192, 208, 0.4);
+    color: #0f172a;
+    background: rgba(224, 242, 254, 0.85);
+    border-color: rgba(14, 165, 233, 0.45);
 }
 
 .wh-btn-hero-secondary:focus-visible {
@@ -485,22 +485,22 @@ onMounted(() => {
     gap: 0.5rem;
     padding: 0.5rem 1rem;
     border-radius: 9999px;
-    background: #3B4252;
-    border: 1px solid rgba(76, 86, 106, 0.6);
+    background: rgba(255, 255, 255, 0.68); backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.85);
     box-shadow: 0 2px 8px rgba(36, 41, 51, 0.3);
 }
 
 .wh-chip-label {
     font-size: 0.72rem;
     font-family: 'IBM Plex Mono', monospace;
-    color: #A5B1C2;
+    color: #475569;
     text-transform: uppercase;
 }
 
 .wh-chip-val {
     font-size: 0.82rem;
     font-weight: 600;
-    color: #ECEFF4;
+    color: #0f172a;
 }
 
 .wh-hero-stage {
@@ -511,9 +511,9 @@ onMounted(() => {
 .wh-workflow-section {
     width: 100%;
     padding: 5.5rem 1.5rem;
-    background: #2E3440;
-    border-top: 1px solid rgba(76, 86, 106, 0.6);
-    border-bottom: 1px solid rgba(76, 86, 106, 0.6);
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.85);
 }
 
 .wh-workflow-container {
@@ -525,8 +525,8 @@ onMounted(() => {
 .wh-section-badge {
     display: inline-block;
     padding: 0.35rem 0.95rem;
-    background: rgba(136, 192, 208, 0.12);
-    color: #88C0D0;
+    background: rgba(14, 165, 233, 0.12);
+    color: #0284c7;
     border: 1px solid rgba(136, 192, 208, 0.25);
     border-radius: 8px;
     font-size: 0.72rem;
@@ -540,7 +540,7 @@ onMounted(() => {
     font-size: 2.15rem;
     font-weight: 800;
     letter-spacing: -0.025em;
-    color: #ECEFF4;
+    color: #0f172a;
     margin-bottom: 1rem;
     line-height: 1.25;
 }
@@ -548,46 +548,46 @@ onMounted(() => {
 .wh-section-subtitle {
     font-size: 1.05rem;
     line-height: 1.7;
-    color: #A5B1C2;
+    color: #475569;
 }
 
 .wh-step-card {
     min-width: 0;
-    background: #3B4252;
-    border: 1px solid rgba(76, 86, 106, 0.6);
+    background: rgba(255, 255, 255, 0.68); backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.85);
     border-radius: 16px;
     padding: 1.75rem;
     display: flex;
     flex-direction: column;
     gap: 0.85rem;
     transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-    box-shadow: 0 4px 16px -2px rgba(36, 41, 51, 0.4);
+    box-shadow: 0 10px 30px -8px rgba(14, 116, 144, 0.12);
 }
 
 .wh-step-card:hover {
-    border-color: rgba(136, 192, 208, 0.4);
+    border-color: rgba(14, 165, 233, 0.45);
     transform: translateY(-2px);
-    box-shadow: 0 12px 24px -6px rgba(36, 41, 51, 0.5);
+    box-shadow: 0 10px 30px -8px rgba(14, 116, 144, 0.12);
 }
 
 .wh-step-number {
     font-family: 'IBM Plex Mono', monospace;
     font-size: 1.4rem;
     font-weight: 800;
-    color: #88C0D0;
+    color: #0284c7;
 }
 
 .wh-step-title {
     font-size: 1.1rem;
     font-weight: 700;
-    color: #ECEFF4;
+    color: #0f172a;
     line-height: 1.35;
 }
 
 .wh-step-desc {
     font-size: 0.9rem;
     line-height: 1.65;
-    color: #A5B1C2;
+    color: #475569;
 }
 
 /* Specs Section */
@@ -602,28 +602,28 @@ onMounted(() => {
 }
 
 .wh-spec-card {
-    background: #3B4252;
-    border: 1px solid rgba(76, 86, 106, 0.6);
+    background: rgba(255, 255, 255, 0.68); backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.85);
     border-radius: 16px;
     padding: 2rem;
     display: flex;
     flex-direction: column;
     transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-    box-shadow: 0 4px 16px -2px rgba(36, 41, 51, 0.4);
+    box-shadow: 0 10px 30px -8px rgba(14, 116, 144, 0.12);
 }
 
 .wh-spec-card:hover {
-    border-color: rgba(136, 192, 208, 0.4);
+    border-color: rgba(14, 165, 233, 0.45);
     transform: translateY(-2px);
-    box-shadow: 0 12px 24px -6px rgba(36, 41, 51, 0.5);
+    box-shadow: 0 10px 30px -8px rgba(14, 116, 144, 0.12);
 }
 
 .wh-spec-icon {
     width: 48px;
     height: 48px;
     border-radius: 12px;
-    background: #434C5E;
-    border: 1px solid #4C566A;
+    background: rgba(224, 242, 254, 0.85);
+    border: 1px solid rgba(186, 230, 253, 0.9);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -633,14 +633,14 @@ onMounted(() => {
 .wh-spec-card-title {
     font-size: 1.2rem;
     font-weight: 700;
-    color: #ECEFF4;
+    color: #0f172a;
     margin-bottom: 0.75rem;
 }
 
 .wh-spec-card-desc {
     font-size: 0.92rem;
     line-height: 1.65;
-    color: #A5B1C2;
+    color: #475569;
     flex: 1;
 }
 
@@ -653,19 +653,20 @@ onMounted(() => {
 }
 
 .wh-cta-box {
-    background: linear-gradient(145deg, #3B4252 0%, #2E3440 100%);
-    border: 1px solid rgba(76, 86, 106, 0.8);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.82) 0%, rgba(254, 243, 199, 0.72) 100%);
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.9);
     border-radius: 20px;
     padding: 4rem 2rem;
-    box-shadow: 0 20px 40px -15px rgba(36, 41, 51, 0.7);
+    box-shadow: 0 20px 40px -15px rgba(14, 116, 144, 0.14);
 }
 
 /* Footer */
 .wh-footer {
     position: relative;
     z-index: 10;
-    border-top: 1px solid #3B4252;
-    background: #242933;
+    border-top: 1px solid rgba(255, 255, 255, 0.85);
+    background: rgba(255, 255, 255, 0.72); backdrop-filter: blur(18px);
     padding: 2.25rem 1.5rem;
     margin-top: auto;
 }
@@ -679,7 +680,7 @@ onMounted(() => {
     font-size: 1.15rem;
     font-weight: 800;
     letter-spacing: -0.02em;
-    color: #ECEFF4;
+    color: #0f172a;
 }
 
 @media (max-width: 900px) {

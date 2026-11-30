@@ -35,12 +35,12 @@ const closeModal = () => {
 
 <template>
     <section class="space-y-5">
-        <header class="pb-4 border-b border-[#BF616A]/30">
-            <h2 class="text-base sm:text-lg font-bold text-[#BF616A]">
+        <header class="pb-4 border-b border-rose-400/50">
+            <h2 class="text-base sm:text-lg font-bold text-rose-600">
                 Hapus Akun
             </h2>
 
-            <p class="mt-1 text-xs sm:text-sm text-[#A5B1C2]">
+            <p class="mt-1 text-xs sm:text-sm text-slate-500">
                 Setelah akun dihapus, seluruh akses dan data profil akun Anda akan dihapus secara permanen. Pastikan Anda telah menyimpan informasi penting sebelum melanjutkan.
             </p>
         </header>
@@ -48,7 +48,7 @@ const closeModal = () => {
         <button
             type="button"
             @click="confirmUserDeletion"
-            class="px-5 py-2.5 rounded-lg bg-[#BF616A]/20 hover:bg-[#BF616A] text-[#BF616A] hover:text-[#ECEFF4] border border-[#BF616A]/40 font-semibold text-sm transition-all active:scale-95"
+            class="px-5 py-2.5 rounded-lg bg-rose-500/20 hover:bg-rose-600 text-rose-600 hover:text-slate-900 border border-rose-400/50 font-semibold text-sm transition-all active:scale-95"
         >
             Hapus Akun Permanen
         </button>
@@ -56,15 +56,15 @@ const closeModal = () => {
         <!-- Modal Konfirmasi Hapus Akun (Nordic Dim, z-[70]) -->
         <div
             v-if="confirmingUserDeletion"
-            class="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-[#242933]/80 backdrop-blur-xs"
+            class="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-white/85 backdrop-blur-xl backdrop-blur-xs"
             @click.self="closeModal"
         >
-            <div class="bg-[#3B4252] border border-[#BF616A]/40 rounded-2xl max-w-md w-full p-6 shadow-2xl text-[#ECEFF4]">
-                <h2 class="text-lg font-bold text-[#ECEFF4]">
+            <div class="bg-white/70 backdrop-blur-xl border border-rose-400/50 rounded-2xl max-w-md w-full p-6 shadow-2xl text-slate-900">
+                <h2 class="text-lg font-bold text-slate-900">
                     Yakin ingin menghapus akun Anda?
                 </h2>
 
-                <p class="mt-2 text-xs sm:text-sm text-[#D8DEE9] leading-relaxed">
+                <p class="mt-2 text-xs sm:text-sm text-slate-700 leading-relaxed">
                     Tindakan ini bersifat permanen dan tidak dapat dibatalkan. Masukkan kata sandi Anda untuk mengonfirmasi penghapusan akun.
                 </p>
 
@@ -76,7 +76,7 @@ const closeModal = () => {
                         ref="passwordInput"
                         v-model="form.password"
                         type="password"
-                        class="w-full bg-[#2E3440] border border-[#4C566A] rounded-lg px-3.5 py-2.5 text-sm text-[#ECEFF4] placeholder-[#A5B1C2] focus:outline-none focus:border-[#BF616A]"
+                        class="w-full bg-white/80 border border-white/80 rounded-lg px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-rose-400/50"
                         placeholder="Masukkan kata sandi Anda..."
                         @keyup.enter="deleteUser"
                     />
@@ -88,7 +88,7 @@ const closeModal = () => {
                     <button
                         type="button"
                         @click="closeModal"
-                        class="px-4 py-2 rounded-lg bg-[#434C5E] hover:bg-[#4C566A] text-sm font-medium text-[#D8DEE9] transition-colors"
+                        class="px-4 py-2 rounded-lg bg-sky-50/90 hover:bg-sky-100 text-sm font-medium text-slate-700 transition-colors"
                     >
                         Batal
                     </button>
@@ -97,7 +97,7 @@ const closeModal = () => {
                         type="button"
                         :disabled="form.processing"
                         @click="deleteUser"
-                        class="px-4 py-2 rounded-lg bg-[#BF616A] hover:bg-[#D08770] text-sm font-semibold text-[#ECEFF4] shadow-xs transition-all disabled:opacity-50"
+                        class="px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-sm font-semibold text-white shadow-xs transition-all disabled:opacity-50"
                     >
                         {{ form.processing ? 'Menghapus...' : 'Ya, Hapus Akun' }}
                     </button>

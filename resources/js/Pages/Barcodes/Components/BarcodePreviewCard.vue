@@ -77,21 +77,21 @@ onMounted(() => {
 
 <template>
     <!-- Physical Warehouse Sticker Card Preview -->
-    <div class="bg-[#3B4252] border border-[#4C566A]/60 rounded-xl p-5 shadow-lg flex flex-col">
-        <div class="flex items-center justify-between pb-3 border-b border-[#4C566A]/60 text-xs">
-            <span class="font-bold text-[#ECEFF4] uppercase tracking-wider flex items-center gap-1.5">
-                <span class="h-2 w-2 rounded-full bg-[#88C0D0]"></span>
+    <div class="bg-white/70 backdrop-blur-xl border border-white/80 rounded-xl p-5 shadow-lg flex flex-col">
+        <div class="flex items-center justify-between pb-3 border-b border-white/80 text-xs">
+            <span class="font-bold text-slate-900 uppercase tracking-wider flex items-center gap-1.5">
+                <span class="h-2 w-2 rounded-full bg-sky-500"></span>
                 Live Preview Stiker Rak Gudang
             </span>
-            <span class="text-[#A5B1C2] font-mono text-[11px]">Label Ukuran Standar</span>
+            <span class="text-slate-500 font-mono text-[11px]">Label Ukuran Standar</span>
         </div>
 
         <!-- Industrial Label Mockup (High Contrast White Card for actual thermal paper look) -->
-        <div class="mt-4 p-4 bg-white text-slate-900 rounded-lg border-2 border-dashed border-[#5E81AC] shadow-xl flex flex-col items-center select-none">
+        <div class="mt-4 p-4 bg-white text-slate-900 rounded-lg border-2 border-dashed border-sky-500 shadow-xl flex flex-col items-center select-none">
             <!-- Top Strip: Facility and Zone -->
             <div class="w-full flex items-center justify-between pb-2 border-b-2 border-slate-900 font-bold text-xs uppercase tracking-wider">
                 <div class="flex items-center gap-1.5 text-slate-800">
-                    <span class="bg-slate-900 text-white px-1.5 py-0.5 rounded text-[10px]">WAREFIVE</span>
+                    <span class="bg-white/85 backdrop-blur-xl text-white px-1.5 py-0.5 rounded text-[10px]">WAREFIVE</span>
                     <span>KRWNG LOGISTICS</span>
                 </div>
                 <span class="px-2 py-0.5 bg-slate-100 text-slate-900 rounded border border-slate-300 font-mono text-[11px]">
@@ -123,7 +123,7 @@ onMounted(() => {
             </div>
         </div>
 
-        <div class="mt-3 text-center text-xs text-[#A5B1C2]">
+        <div class="mt-3 text-center text-xs text-slate-500">
             Label ini siap dicetak langsung pada stiker thermal atau kertas label rak gudang.
         </div>
     </div>

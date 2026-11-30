@@ -22,19 +22,19 @@ const submit = () => {
         <Head title="Konfirmasi Password Keamanan" />
 
         <div class="mb-5">
-            <h2 class="text-lg font-bold text-[#ECEFF4] tracking-tight">Konfirmasi Akses Aman</h2>
-            <p class="text-xs text-[#A5B1C2] mt-1 leading-relaxed">
+            <h2 class="text-lg font-bold text-slate-900 tracking-tight">Konfirmasi Akses Aman</h2>
+            <p class="text-xs text-slate-500 mt-1 leading-relaxed">
                 Ini adalah area sensitif sistem pergudangan. Silakan konfirmasi kata sandi Anda sebelum melanjutkan.
             </p>
         </div>
 
         <form @submit.prevent="submit" class="space-y-4">
             <div>
-                <InputLabel for="password" value="Kata Sandi" class="!text-[#D8DEE9] !font-semibold text-xs" />
+                <InputLabel for="password" value="Kata Sandi" class="!text-slate-700 !font-semibold text-xs" />
                 <TextInput
                     id="password"
                     type="password"
-                    class="mt-1.5 block w-full !bg-[#2E3440] !border-[#4C566A] !text-[#ECEFF4] placeholder-[#8C96A9] focus:!border-[#88C0D0] focus:!ring-[#88C0D0]"
+                    class="mt-1.5 block w-full !bg-white/85 !border-sky-200 !text-slate-900 placeholder-slate-400 focus:!border-sky-400/60 focus:!ring-sky-400"
                     v-model="form.password"
                     required
                     autocomplete="current-password"
@@ -46,7 +46,7 @@ const submit = () => {
 
             <div class="pt-2 flex justify-end">
                 <PrimaryButton
-                    class="!bg-[#5E81AC] hover:!bg-[#81A1C1] !text-[#ECEFF4] !font-bold !py-2 !px-5 !rounded-lg !border-0 shadow-lg shadow-[#5E81AC]/25"
+                    class="!bg-gradient-to-r !from-sky-500 !to-blue-600 hover:!from-sky-600 hover:!to-blue-700 !text-white !font-bold !py-2 !px-5 !rounded-lg !border-0 shadow-lg shadow-[#5E81AC]/25"
                     :class="{ 'opacity-25': form.processing }"
                     :disabled="form.processing"
                 >

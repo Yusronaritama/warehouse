@@ -28,19 +28,19 @@ const submit = () => {
         <Head title="Registrasi Petugas Gudang" />
 
         <div class="mb-5">
-            <h2 class="text-lg font-bold text-[#ECEFF4] tracking-tight">Daftar Akun Operator</h2>
-            <p class="text-xs text-[#A5B1C2] mt-1">Buat akun untuk mengakses kontrol inventaris dan aset.</p>
+            <h2 class="text-lg font-bold text-slate-900 tracking-tight">Daftar Akun Operator</h2>
+            <p class="text-xs text-slate-500 mt-1">Buat akun untuk mengakses kontrol inventaris dan aset.</p>
         </div>
 
         <form @submit.prevent="submit" class="space-y-4">
             <!-- Username -->
             <div>
-                <InputLabel for="name" value="Username Petugas" class="!text-[#D8DEE9] !font-semibold text-xs" />
+                <InputLabel for="name" value="Username Petugas" class="!text-slate-700 !font-semibold text-xs" />
 
                 <TextInput
                     id="name"
                     type="text"
-                    class="mt-1.5 block w-full !bg-[#2E3440] !border-[#4C566A] !text-[#ECEFF4] placeholder-[#8C96A9] focus:!border-[#88C0D0] focus:!ring-[#88C0D0]"
+                    class="mt-1.5 block w-full !bg-white/85 !border-sky-200 !text-slate-900 placeholder-slate-400 focus:!border-sky-400/60 focus:!ring-sky-400"
                     v-model="form.name"
                     required
                     autofocus
@@ -53,13 +53,13 @@ const submit = () => {
 
             <!-- Password -->
             <div>
-                <InputLabel for="password" value="Password" class="!text-[#D8DEE9] !font-semibold text-xs" />
+                <InputLabel for="password" value="Password" class="!text-slate-700 !font-semibold text-xs" />
 
                 <div class="relative mt-1.5">
                     <TextInput
                         id="password"
                         :type="showPassword ? 'text' : 'password'"
-                        class="block w-full pr-10 !bg-[#2E3440] !border-[#4C566A] !text-[#ECEFF4] placeholder-[#8C96A9] focus:!border-[#88C0D0] focus:!ring-[#88C0D0]"
+                        class="block w-full pr-10 !bg-white/85 !border-sky-200 !text-slate-900 placeholder-slate-400 focus:!border-sky-400/60 focus:!ring-sky-400"
                         v-model="form.password"
                         required
                         autocomplete="new-password"
@@ -68,7 +68,7 @@ const submit = () => {
                     <button
                         type="button"
                         @click="showPassword = !showPassword"
-                        class="absolute inset-y-0 right-0 flex items-center pr-3 text-[#A5B1C2] hover:text-[#ECEFF4] transition-colors focus:outline-none"
+                        class="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-500 hover:text-slate-900 transition-colors focus:outline-none"
                         :aria-label="showPassword ? 'Sembunyikan password' : 'Lihat password'"
                     >
                         <svg v-if="showPassword" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -89,14 +89,14 @@ const submit = () => {
                 <InputLabel
                     for="password_confirmation"
                     value="Konfirmasi Password"
-                    class="!text-[#D8DEE9] !font-semibold text-xs"
+                    class="!text-slate-700 !font-semibold text-xs"
                 />
 
                 <div class="relative mt-1.5">
                     <TextInput
                         id="password_confirmation"
                         :type="showPasswordConfirmation ? 'text' : 'password'"
-                        class="block w-full pr-10 !bg-[#2E3440] !border-[#4C566A] !text-[#ECEFF4] placeholder-[#8C96A9] focus:!border-[#88C0D0] focus:!ring-[#88C0D0]"
+                        class="block w-full pr-10 !bg-white/85 !border-sky-200 !text-slate-900 placeholder-slate-400 focus:!border-sky-400/60 focus:!ring-sky-400"
                         v-model="form.password_confirmation"
                         required
                         autocomplete="new-password"
@@ -105,7 +105,7 @@ const submit = () => {
                     <button
                         type="button"
                         @click="showPasswordConfirmation = !showPasswordConfirmation"
-                        class="absolute inset-y-0 right-0 flex items-center pr-3 text-[#A5B1C2] hover:text-[#ECEFF4] transition-colors focus:outline-none"
+                        class="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-500 hover:text-slate-900 transition-colors focus:outline-none"
                         :aria-label="showPasswordConfirmation ? 'Sembunyikan konfirmasi password' : 'Lihat konfirmasi password'"
                     >
                         <svg v-if="showPasswordConfirmation" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -128,13 +128,13 @@ const submit = () => {
             <div class="pt-2 flex items-center justify-between">
                 <Link
                     :href="route('login')"
-                    class="text-xs text-[#A5B1C2] hover:text-[#88C0D0] transition-colors"
+                    class="text-xs text-slate-500 hover:text-sky-700 transition-colors"
                 >
                     Sudah punya akun? Masuk
                 </Link>
 
                 <PrimaryButton
-                    class="!bg-[#5E81AC] hover:!bg-[#81A1C1] !text-[#ECEFF4] !font-bold !py-2 !px-5 !rounded-lg !border-0 shadow-lg shadow-[#5E81AC]/25"
+                    class="!bg-gradient-to-r !from-sky-500 !to-blue-600 hover:!from-sky-600 hover:!to-blue-700 !text-white !font-bold !py-2 !px-5 !rounded-lg !border-0 shadow-lg shadow-[#5E81AC]/25"
                     :class="{ 'opacity-25': form.processing }"
                     :disabled="form.processing"
                 >

@@ -390,53 +390,53 @@ async function handleStockConfirm(payload) {
 function getCategoryBadge(category) {
     switch (category) {
         case 'Bahan Baku':
-            return 'bg-[#81A1C1]/15 text-[#81A1C1] border-[#81A1C1]/30';
+            return 'bg-[#81A1C1]/15 text-blue-600 border-[#81A1C1]/30';
         case 'Painting':
             return 'bg-[#B48EAD]/15 text-[#B48EAD] border-[#B48EAD]/30';
         case 'Masking':
-            return 'bg-[#EBCB8B]/15 text-[#EBCB8B] border-[#EBCB8B]/30';
+            return 'bg-amber-400/15 text-amber-700 border-amber-400/60';
         case 'Buffing':
-            return 'bg-[#A3BE8C]/15 text-[#A3BE8C] border-[#A3BE8C]/30';
+            return 'bg-emerald-500/15 text-emerald-600 border-emerald-400/50';
         case 'Packaging':
-            return 'bg-[#88C0D0]/15 text-[#88C0D0] border-[#88C0D0]/30';
+            return 'bg-sky-500/15 text-sky-600 border-sky-400/60';
         case 'Heavy Equipment':
-            return 'bg-[#EBCB8B]/15 text-[#EBCB8B] border-[#EBCB8B]/30';
+            return 'bg-amber-400/15 text-amber-700 border-amber-400/60';
         case 'Material Handlers':
-            return 'bg-[#81A1C1]/15 text-[#81A1C1] border-[#81A1C1]/30';
+            return 'bg-[#81A1C1]/15 text-blue-600 border-[#81A1C1]/30';
         case 'Safety Gear':
-            return 'bg-[#A3BE8C]/15 text-[#A3BE8C] border-[#A3BE8C]/30';
+            return 'bg-emerald-500/15 text-emerald-600 border-emerald-400/50';
         case 'Electronics':
             return 'bg-[#B48EAD]/15 text-[#B48EAD] border-[#B48EAD]/30';
         case 'Spare Parts':
-            return 'bg-[#88C0D0]/15 text-[#88C0D0] border-[#88C0D0]/30';
+            return 'bg-sky-500/15 text-sky-600 border-sky-400/60';
         default:
-            return 'bg-[#434C5E]/60 text-[#D8DEE9] border-[#4C566A]/60';
+            return 'bg-sky-50/90 text-slate-700 border-white/80';
     }
 }
 
 function getConditionBadge(condition) {
     switch (condition) {
         case 'Good':
-            return 'bg-[#A3BE8C]/15 text-[#A3BE8C] border-[#A3BE8C]/30';
+            return 'bg-emerald-500/15 text-emerald-600 border-emerald-400/50';
         case 'Fair':
-            return 'bg-[#EBCB8B]/15 text-[#EBCB8B] border-[#EBCB8B]/30';
+            return 'bg-amber-400/15 text-amber-700 border-amber-400/60';
         case 'Damaged':
-            return 'bg-[#BF616A]/15 text-[#BF616A] border-[#BF616A]/30';
+            return 'bg-rose-500/15 text-rose-600 border-rose-400/50';
         default:
-            return 'bg-[#434C5E]/60 text-[#D8DEE9] border-[#4C566A]/60';
+            return 'bg-sky-50/90 text-slate-700 border-white/80';
     }
 }
 
 function getStatusBadge(status) {
     switch (status) {
         case 'Ready':
-            return 'bg-[#A3BE8C]/15 text-[#A3BE8C] border-[#A3BE8C]/30';
+            return 'bg-emerald-500/15 text-emerald-600 border-emerald-400/50';
         case 'Low Stock':
-            return 'bg-[#BF616A]/15 text-[#BF616A] border-[#BF616A]/30';
+            return 'bg-rose-500/15 text-rose-600 border-rose-400/50';
         case 'In Maintenance':
-            return 'bg-[#EBCB8B]/15 text-[#EBCB8B] border-[#EBCB8B]/30';
+            return 'bg-amber-400/15 text-amber-700 border-amber-400/60';
         default:
-            return 'bg-[#434C5E]/60 text-[#D8DEE9] border-[#4C566A]/60';
+            return 'bg-sky-50/90 text-slate-700 border-white/80';
     }
 }
 </script>
@@ -447,36 +447,36 @@ function getStatusBadge(status) {
     <AuthenticatedLayout>
         <div class="py-6 sm:py-8 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
             <!-- 1. Breadcrumbs & Top Navigation -->
-            <div class="flex flex-wrap items-center justify-between gap-3 pb-2 border-b border-[#4C566A]/60">
-                <div class="flex items-center gap-2 text-xs text-[#A5B1C2] font-medium">
-                    <Link :href="route('dashboard')" class="hover:text-[#88C0D0] transition-colors flex items-center gap-1">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-2 border-b border-white/80">
+                <div class="flex items-center gap-2 text-xs text-slate-500 font-medium">
+                    <Link :href="route('dashboard')" class="hover:text-sky-700 transition-colors flex items-center gap-1">
                         <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
                         </svg>
                         Dashboard
                     </Link>
                     <span>/</span>
-                    <Link :href="route('barcodes.index')" class="hover:text-[#88C0D0] transition-colors">
+                    <Link :href="route('barcodes.index')" class="hover:text-sky-700 transition-colors">
                         Master Barcode Rak
                     </Link>
                     <span>/</span>
-                    <span class="text-[#88C0D0] font-mono font-bold">Rak {{ rack.rack_code }}</span>
+                    <span class="text-sky-600 font-mono font-bold">Rak {{ rack.rack_code }}</span>
                 </div>
 
                 <div class="flex items-center gap-2">
                     <button
                         type="button"
                         @click="showPrintModal = true"
-                        class="px-3.5 py-1.5 rounded-lg bg-[#434C5E] hover:bg-[#4C566A] text-[#ECEFF4] border border-[#4C566A] text-xs font-semibold flex items-center gap-1.5 transition-all shadow-xs"
+                        class="px-3.5 py-1.5 rounded-lg bg-sky-50/90 hover:bg-sky-100 text-slate-900 border border-white/80 text-xs font-semibold flex items-center gap-1.5 transition-all shadow-xs"
                     >
-                        <svg class="w-3.5 h-3.5 text-[#88C0D0]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <svg class="w-3.5 h-3.5 text-sky-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
                         </svg>
                         Cetak Stiker Barcode
                     </button>
                     <Link
                         :href="route('dashboard')"
-                        class="px-3 py-1.5 rounded-lg bg-[#2E3440] hover:bg-[#434C5E] text-[#A5B1C2] hover:text-[#ECEFF4] border border-[#4C566A]/60 text-xs font-semibold flex items-center gap-1 transition-all"
+                        class="px-3 py-1.5 rounded-lg bg-white/80 hover:bg-sky-50/90 text-slate-500 hover:text-slate-900 border border-white/80 text-xs font-semibold flex items-center gap-1 transition-all"
                     >
                         &larr; Kembali
                     </Link>
@@ -487,45 +487,45 @@ function getStatusBadge(status) {
             <div
                 v-if="rackAlert"
                 class="p-4 rounded-xl border flex items-center justify-between transition-all"
-                :class="rackAlert.type === 'success' ? 'bg-[#A3BE8C]/15 border-[#A3BE8C]/30 text-[#A3BE8C]' : 'bg-[#BF616A]/15 border-[#BF616A]/30 text-[#BF616A]'"
+                :class="rackAlert.type === 'success' ? 'bg-emerald-500/15 border-emerald-400/50 text-emerald-600' : 'bg-rose-500/15 border-rose-400/50 text-rose-600'"
             >
                 <div class="flex items-center gap-2.5 text-sm">
-                    <span v-if="rackAlert.type === 'success'" class="h-2 w-2 rounded-full bg-[#A3BE8C] animate-pulse"></span>
-                    <span v-else class="h-2 w-2 rounded-full bg-[#BF616A] animate-pulse"></span>
+                    <span v-if="rackAlert.type === 'success'" class="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span v-else class="h-2 w-2 rounded-full bg-rose-500 animate-pulse"></span>
                     <span>{{ rackAlert.message }}</span>
                 </div>
-                <button @click="rackAlert = null" class="text-[#A5B1C2] hover:text-[#ECEFF4] text-xs">&times;</button>
+                <button @click="rackAlert = null" class="text-slate-500 hover:text-slate-900 text-xs">&times;</button>
             </div>
 
             <!-- 2. Header Card: Nama Rak & Fitur Ubah Nama Rak -->
-            <div class="bg-[#3B4252] border border-[#4C566A]/60 rounded-2xl p-6 shadow-xl relative overflow-hidden">
+            <div class="bg-white/70 backdrop-blur-xl border border-white/80 rounded-2xl p-6 shadow-xl relative overflow-hidden">
                 <!-- View Mode Header -->
                 <div v-if="!isEditingRackInfo" class="flex flex-col md:flex-row md:items-center justify-between gap-6">
                     <div class="space-y-2">
                         <div class="flex flex-wrap items-center gap-2.5">
-                            <span class="px-3 py-1 rounded-md bg-[#88C0D0]/15 text-[#88C0D0] border border-[#88C0D0]/30 font-mono text-sm font-extrabold tracking-wider">
+                            <span class="px-3 py-1 rounded-md bg-sky-500/15 text-sky-600 border border-sky-400/60 font-mono text-sm font-extrabold tracking-wider">
                                 LOKASI RAK: {{ rack.rack_code }}
                             </span>
-                            <span class="px-2.5 py-1 rounded-md bg-[#2E3440] text-[#D8DEE9] border border-[#4C566A]/60 font-mono text-xs font-semibold">
+                            <span class="px-2.5 py-1 rounded-md bg-white/80 text-slate-700 border border-white/80 font-mono text-xs font-semibold">
                                 {{ rack.barcode_code }}
                             </span>
                             <span
                                 class="px-2.5 py-1 rounded-md text-xs font-bold border"
-                                :class="rack.status === 'ACTIVE' ? 'bg-[#A3BE8C]/15 text-[#A3BE8C] border-[#A3BE8C]/30' : 'bg-[#BF616A]/15 text-[#BF616A] border-[#BF616A]/30'"
+                                :class="rack.status === 'ACTIVE' ? 'bg-emerald-500/15 text-emerald-600 border-emerald-400/50' : 'bg-rose-500/15 text-rose-600 border-rose-400/50'"
                             >
                                 {{ rack.status }}
                             </span>
-                            <span class="px-2 py-0.5 rounded bg-[#2E3440] border border-[#4C566A]/60 text-[#D8DEE9] text-xs font-mono">
+                            <span class="px-2 py-0.5 rounded bg-white/80 border border-white/80 text-slate-700 text-xs font-mono">
                                 {{ rack.zone }}
                             </span>
                         </div>
 
                         <!-- Nama Rak Utama -->
-                        <h1 class="text-2xl sm:text-3xl font-extrabold text-[#ECEFF4] tracking-tight flex items-center gap-3">
+                        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight flex items-center gap-3">
                             <span>{{ rack.label }}</span>
                         </h1>
 
-                        <p class="text-sm text-[#A5B1C2] max-w-2xl leading-relaxed">
+                        <p class="text-sm text-slate-500 max-w-2xl leading-relaxed">
                             {{ rack.description || 'Tidak ada catatan atau deskripsi spesifik untuk lokasi rak ini.' }}
                         </p>
                     </div>
@@ -535,9 +535,9 @@ function getStatusBadge(status) {
                         <button
                             type="button"
                             @click="isEditingRackInfo = true"
-                            class="px-4 py-2.5 rounded-xl bg-[#434C5E] hover:bg-[#4C566A] text-[#ECEFF4] border border-[#4C566A] font-bold text-xs flex items-center justify-center gap-2 shadow-xs active:scale-95 transition-all"
+                            class="px-4 py-2.5 rounded-xl bg-sky-50/90 hover:bg-sky-100 text-slate-900 border border-white/80 font-bold text-xs flex items-center justify-center gap-2 shadow-xs active:scale-95 transition-all"
                         >
-                            <svg class="w-4 h-4 text-[#88C0D0]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <svg class="w-4 h-4 text-sky-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
                             </svg>
                             Ubah Nama & Info Rak
@@ -546,7 +546,7 @@ function getStatusBadge(status) {
                         <button
                             type="button"
                             @click="openAddModal"
-                            class="px-4 py-2.5 rounded-xl bg-[#5E81AC] hover:bg-[#81A1C1] text-[#ECEFF4] font-bold text-xs flex items-center justify-center gap-2 shadow-xs active:scale-95 transition-all"
+                            class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-xs active:scale-95 transition-all"
                         >
                             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
@@ -558,44 +558,44 @@ function getStatusBadge(status) {
 
                 <!-- Edit Mode Form: Mengubah Nama Rak -->
                 <form v-else @submit.prevent="submitRackUpdate" class="space-y-4">
-                    <div class="flex items-center justify-between pb-3 border-b border-[#4C566A]/60">
+                    <div class="flex items-center justify-between pb-3 border-b border-white/80">
                         <div class="flex items-center gap-2">
-                            <span class="p-1 bg-[#434C5E] text-[#88C0D0] border border-[#4C566A] rounded">
+                            <span class="p-1 bg-sky-50/90 text-sky-600 border border-white/80 rounded">
                                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
                                 </svg>
                             </span>
-                            <h3 class="text-sm font-bold text-[#ECEFF4]">Edit Nama & Informasi Rak {{ rack.rack_code }}</h3>
+                            <h3 class="text-sm font-bold text-slate-900">Edit Nama & Informasi Rak {{ rack.rack_code }}</h3>
                         </div>
-                        <span class="text-xs text-[#A5B1C2] font-mono">Kode Rak: {{ rack.rack_code }} (Permanen)</span>
+                        <span class="text-xs text-slate-500 font-mono">Kode Rak: {{ rack.rack_code }} (Permanen)</span>
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                         <!-- Nama / Label Rak Input -->
                         <div class="md:col-span-2">
-                            <label class="block text-xs font-semibold text-[#A5B1C2] mb-1.5">
-                                Nama / Label Rak <span class="text-[#BF616A]">*</span>
+                            <label class="block text-xs font-semibold text-slate-500 mb-1.5">
+                                Nama / Label Rak <span class="text-rose-600">*</span>
                             </label>
                             <input
                                 v-model="rackForm.label"
                                 type="text"
                                 placeholder="cth: Rak Pallet Utama Heavy Equipment"
-                                class="w-full bg-[#2E3440] border border-[#4C566A] rounded-lg px-3.5 py-2 text-sm text-[#ECEFF4] placeholder-[#8C96A9] focus:border-[#88C0D0] focus:ring-1 focus:ring-[#88C0D0]"
+                                class="w-full bg-white/80 border border-white/80 rounded-lg px-3.5 py-2 text-sm text-slate-900 placeholder-slate-400 focus:border-sky-400/60 focus:ring-1 focus:ring-sky-400"
                                 required
                             />
-                            <p class="text-[11px] text-[#A5B1C2] mt-1">Nama ini akan tercetak pada stiker barcode dan muncul di pencarian sistem.</p>
+                            <p class="text-[11px] text-slate-500 mt-1">Nama ini akan tercetak pada stiker barcode dan muncul di pencarian sistem.</p>
                         </div>
 
                         <!-- Zona Gudang Input -->
                         <div>
-                            <label class="block text-xs font-semibold text-[#A5B1C2] mb-1.5">
+                            <label class="block text-xs font-semibold text-slate-500 mb-1.5">
                                 Zona Gudang
                             </label>
                             <input
                                 v-model="rackForm.zone"
                                 type="text"
                                 placeholder="cth: Zone A"
-                                class="w-full bg-[#2E3440] border border-[#4C566A] rounded-lg px-3.5 py-2 text-sm text-[#ECEFF4] placeholder-[#8C96A9] focus:border-[#88C0D0] focus:ring-1 focus:ring-[#88C0D0] font-mono"
+                                class="w-full bg-white/80 border border-white/80 rounded-lg px-3.5 py-2 text-sm text-slate-900 placeholder-slate-400 focus:border-sky-400/60 focus:ring-1 focus:ring-sky-400 font-mono"
                             />
                         </div>
                     </div>
@@ -603,25 +603,25 @@ function getStatusBadge(status) {
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                         <!-- Deskripsi / Catatan Rak -->
                         <div class="md:col-span-2">
-                            <label class="block text-xs font-semibold text-[#A5B1C2] mb-1.5">
+                            <label class="block text-xs font-semibold text-slate-500 mb-1.5">
                                 Deskripsi / Catatan Lokasi Rak
                             </label>
                             <input
                                 v-model="rackForm.description"
                                 type="text"
                                 placeholder="cth: Lantai 1 dekat pintu timur, khusus aset berat"
-                                class="w-full bg-[#2E3440] border border-[#4C566A] rounded-lg px-3.5 py-2 text-sm text-[#ECEFF4] placeholder-[#8C96A9] focus:border-[#88C0D0] focus:ring-1 focus:ring-[#88C0D0]"
+                                class="w-full bg-white/80 border border-white/80 rounded-lg px-3.5 py-2 text-sm text-slate-900 placeholder-slate-400 focus:border-sky-400/60 focus:ring-1 focus:ring-sky-400"
                             />
                         </div>
 
                         <!-- Status Rak -->
                         <div>
-                            <label class="block text-xs font-semibold text-[#A5B1C2] mb-1.5">
+                            <label class="block text-xs font-semibold text-slate-500 mb-1.5">
                                 Status Rak
                             </label>
                             <select
                                 v-model="rackForm.status"
-                                class="w-full bg-[#2E3440] border border-[#4C566A] rounded-lg px-3.5 py-2 text-sm text-[#ECEFF4] focus:border-[#88C0D0] focus:ring-1 focus:ring-[#88C0D0]"
+                                class="w-full bg-white/80 border border-white/80 rounded-lg px-3.5 py-2 text-sm text-slate-900 focus:border-sky-400/60 focus:ring-1 focus:ring-sky-400"
                             >
                                 <option value="ACTIVE">ACTIVE (Tersedia)</option>
                                 <option value="INACTIVE">INACTIVE (Nonaktif / Pemeliharaan)</option>
@@ -630,18 +630,18 @@ function getStatusBadge(status) {
                     </div>
 
                     <!-- Submit & Cancel buttons -->
-                    <div class="flex items-center justify-end gap-2.5 pt-2 border-t border-[#4C566A]/60">
+                    <div class="flex items-center justify-end gap-2.5 pt-2 border-t border-white/80">
                         <button
                             type="button"
                             @click="cancelRackEdit"
-                            class="px-4 py-2 rounded-lg bg-[#2E3440] hover:bg-[#434C5E] text-[#A5B1C2] hover:text-[#ECEFF4] text-xs font-semibold transition-all"
+                            class="px-4 py-2 rounded-lg bg-white/80 hover:bg-sky-50/90 text-slate-500 hover:text-slate-900 text-xs font-semibold transition-all"
                         >
                             Batal
                         </button>
                         <button
                             type="submit"
                             :disabled="isSavingRack"
-                            class="px-5 py-2 rounded-lg bg-[#5E81AC] hover:bg-[#81A1C1] text-[#ECEFF4] font-bold text-xs shadow-md disabled:opacity-50 transition-all flex items-center gap-1.5 active:scale-95"
+                            class="px-5 py-2 rounded-lg bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white font-bold text-xs shadow-md disabled:opacity-50 transition-all flex items-center gap-1.5 active:scale-95"
                         >
                             <svg v-if="isSavingRack" class="animate-spin h-3.5 w-3.5" viewBox="0 0 24 24">
                                 <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" fill="none"></circle>
@@ -653,46 +653,46 @@ function getStatusBadge(status) {
                 </form>
 
                 <!-- Mini Stats Bar inside header -->
-                <div class="mt-5 pt-4 border-t border-[#4C566A]/60 grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-                    <div class="p-2.5 rounded-lg bg-[#2E3440] border border-[#4C566A]/60">
-                        <span class="text-[#A5B1C2] block text-[11px]">Total Item di Rak</span>
-                        <span class="font-bold font-mono text-[#ECEFF4] text-base">{{ totalItemsCount }} SKU</span>
+                <div class="mt-5 pt-4 border-t border-white/80 grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+                    <div class="p-2.5 rounded-lg bg-white/80 border border-white/80">
+                        <span class="text-slate-500 block text-[11px]">Total Item di Rak</span>
+                        <span class="font-bold font-mono text-slate-900 text-base">{{ totalItemsCount }} SKU</span>
                     </div>
-                    <div class="p-2.5 rounded-lg bg-[#2E3440] border border-[#4C566A]/60">
-                        <span class="text-[#A5B1C2] block text-[11px]">Total Fisik Tersimpan</span>
-                        <span class="font-bold font-mono text-[#A3BE8C] text-base">{{ totalStockCount }} Unit</span>
+                    <div class="p-2.5 rounded-lg bg-white/80 border border-white/80">
+                        <span class="text-slate-500 block text-[11px]">Total Fisik Tersimpan</span>
+                        <span class="font-bold font-mono text-emerald-600 text-base">{{ totalStockCount }} Unit</span>
                     </div>
-                    <div class="p-2.5 rounded-lg bg-[#2E3440] border border-[#4C566A]/60">
-                        <span class="text-[#A5B1C2] block text-[11px]">Total Dipindai</span>
-                        <span class="font-bold font-mono text-[#88C0D0] text-base">{{ rack.scan_count }} Kali</span>
+                    <div class="p-2.5 rounded-lg bg-white/80 border border-white/80">
+                        <span class="text-slate-500 block text-[11px]">Total Dipindai</span>
+                        <span class="font-bold font-mono text-sky-600 text-base">{{ rack.scan_count }} Kali</span>
                     </div>
-                    <div class="p-2.5 rounded-lg bg-[#2E3440] border border-[#4C566A]/60">
-                        <span class="text-[#A5B1C2] block text-[11px]">Didaftarkan Oleh</span>
-                        <span class="font-medium text-[#ECEFF4] text-xs truncate block">{{ rack.created_by || 'Petugas Terminal' }}</span>
+                    <div class="p-2.5 rounded-lg bg-white/80 border border-white/80">
+                        <span class="text-slate-500 block text-[11px]">Didaftarkan Oleh</span>
+                        <span class="font-medium text-slate-900 text-xs truncate block">{{ rack.created_by || 'Petugas Terminal' }}</span>
                     </div>
                 </div>
             </div>
 
             <!-- 3. Section CRUD Barang di Rak Ini -->
-            <div class="bg-[#3B4252] border border-[#4C566A]/60 rounded-2xl p-6 shadow-xl space-y-4">
+            <div class="bg-white/70 backdrop-blur-xl border border-white/80 rounded-2xl p-6 shadow-xl space-y-4">
                 <!-- Section Header & Controls -->
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#4C566A]/60">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-white/80">
                     <div class="flex items-center gap-2.5">
-                        <span class="p-1.5 bg-[#434C5E] text-[#88C0D0] border border-[#4C566A] rounded-lg">
+                        <span class="p-1.5 bg-sky-50/90 text-sky-600 border border-white/80 rounded-lg">
                             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
                             </svg>
                         </span>
                         <div>
-                            <h2 class="text-base font-bold text-[#ECEFF4]">Daftar Barang & Aset di Rak Ini</h2>
-                            <p class="text-xs text-[#A5B1C2]">Kelola inventaris fisik pada rak {{ rack.rack_code }} secara langsung (CRUD).</p>
+                            <h2 class="text-base font-bold text-slate-900">Daftar Barang & Aset di Rak Ini</h2>
+                            <p class="text-xs text-slate-500">Kelola inventaris fisik pada rak {{ rack.rack_code }} secara langsung (CRUD).</p>
                         </div>
                     </div>
 
                     <button
                         type="button"
                         @click="openAddModal"
-                        class="px-3.5 py-2 rounded-lg bg-[#5E81AC] hover:bg-[#81A1C1] text-[#ECEFF4] font-bold text-xs flex items-center justify-center gap-1.5 transition-all shadow-xs active:scale-95"
+                        class="px-3.5 py-2 rounded-lg bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white font-bold text-xs flex items-center justify-center gap-1.5 transition-all shadow-xs active:scale-95"
                     >
                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
@@ -708,9 +708,9 @@ function getStatusBadge(status) {
                             v-model="searchQuery"
                             type="text"
                             placeholder="Cari nama barang atau kode SKU di rak ini..."
-                            class="w-full bg-[#2E3440] border border-[#4C566A] rounded-lg pl-9 pr-3 py-2 text-xs text-[#ECEFF4] placeholder-[#8C96A9] focus:border-[#88C0D0] focus:ring-1 focus:ring-[#88C0D0]"
+                            class="w-full bg-white/80 border border-white/80 rounded-lg pl-9 pr-3 py-2 text-xs text-slate-900 placeholder-slate-400 focus:border-sky-400/60 focus:ring-1 focus:ring-sky-400"
                         />
-                        <svg class="w-4 h-4 text-[#8C96A9] absolute left-3 top-2.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <svg class="w-4 h-4 text-slate-500 absolute left-3 top-2.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
                         </svg>
                     </div>
@@ -718,7 +718,7 @@ function getStatusBadge(status) {
                     <div class="flex items-center gap-2">
                         <select
                             v-model="selectedCategoryFilter"
-                            class="bg-[#2E3440] border border-[#4C566A] rounded-lg px-3 py-2 text-xs text-[#ECEFF4] focus:border-[#88C0D0]"
+                            class="bg-white/80 border border-white/80 rounded-lg px-3 py-2 text-xs text-slate-900 focus:border-sky-400/60"
                         >
                             <option value="ALL">Semua Kategori</option>
                             <option v-for="cat in mergedCategories" :key="cat" :value="cat">{{ cat }}</option>
@@ -726,7 +726,7 @@ function getStatusBadge(status) {
 
                         <select
                             v-model="selectedStatusFilter"
-                            class="bg-[#2E3440] border border-[#4C566A] rounded-lg px-3 py-2 text-xs text-[#ECEFF4] focus:border-[#88C0D0]"
+                            class="bg-white/80 border border-white/80 rounded-lg px-3 py-2 text-xs text-slate-900 focus:border-sky-400/60"
                         >
                             <option value="ALL">Semua Status</option>
                             <option value="Ready">Ready</option>
@@ -737,9 +737,9 @@ function getStatusBadge(status) {
                 </div>
 
                 <!-- Table of Items (READ) -->
-                <div class="overflow-x-auto rounded-xl border border-[#4C566A]/60">
-                    <table class="w-full text-left text-xs text-[#D8DEE9]">
-                        <thead class="bg-[#434C5E]/60 text-[#D8DEE9] font-semibold border-b border-[#4C566A]/60">
+                <div class="overflow-x-auto rounded-xl border border-white/80">
+                    <table class="w-full text-left text-xs text-slate-700">
+                        <thead class="bg-sky-50/90 text-slate-700 font-semibold border-b border-white/80">
                             <tr>
                                 <th class="py-3 px-4">SKU / Kode</th>
                                 <th class="py-3 px-4">Nama Barang</th>
@@ -754,17 +754,17 @@ function getStatusBadge(status) {
                             <tr
                                 v-for="item in filteredItems"
                                 :key="item.id"
-                                class="hover:bg-[#434C5E]/50 transition-colors group"
+                                class="hover:bg-sky-50/90 transition-colors group"
                             >
                                 <!-- SKU -->
-                                <td class="py-3 px-4 font-mono font-bold text-[#88C0D0] whitespace-nowrap">
+                                <td class="py-3 px-4 font-mono font-bold text-sky-600 whitespace-nowrap">
                                     {{ item.code }}
                                 </td>
 
                                 <!-- Nama Barang -->
                                 <td class="py-3 px-4">
-                                    <div class="font-bold text-[#ECEFF4] text-sm">{{ item.name }}</div>
-                                    <div class="text-[11px] text-[#A5B1C2] font-mono mt-0.5 truncate max-w-xs">
+                                    <div class="font-bold text-slate-900 text-sm">{{ item.name }}</div>
+                                    <div class="text-[11px] text-slate-500 font-mono mt-0.5 truncate max-w-xs">
                                         {{ item.location }}
                                     </div>
                                 </td>
@@ -778,10 +778,10 @@ function getStatusBadge(status) {
 
                                 <!-- Stok Aktual (Dual UoM) -->
                                 <td class="py-3 px-4 text-right whitespace-nowrap font-mono">
-                                    <div class="text-sm font-extrabold text-[#A3BE8C]">
+                                    <div class="text-sm font-extrabold text-emerald-600">
                                         {{ item.formatted_stock }}
                                     </div>
-                                    <div v-if="item.packaging_unit && item.conversion_factor > 1" class="text-[10px] text-[#A5B1C2]">
+                                    <div v-if="item.packaging_unit && item.conversion_factor > 1" class="text-[10px] text-slate-500">
                                         ({{ item.stock }} {{ item.base_unit }})
                                     </div>
                                 </td>
@@ -808,7 +808,7 @@ function getStatusBadge(status) {
                                             type="button"
                                             @click="openStockModal(item, 'in')"
                                             title="Tambah Stok (Inbound)"
-                                            class="p-1.5 rounded-lg bg-[#A3BE8C]/15 hover:bg-[#A3BE8C]/25 text-[#A3BE8C] border border-[#A3BE8C]/30 transition-all"
+                                            class="p-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-600 border border-emerald-400/50 transition-all"
                                         >
                                             <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
@@ -820,7 +820,7 @@ function getStatusBadge(status) {
                                             type="button"
                                             @click="openStockModal(item, 'out')"
                                             title="Keluarkan Stok (Outbound)"
-                                            class="p-1.5 rounded-lg bg-[#BF616A]/15 hover:bg-[#BF616A]/25 text-[#BF616A] border border-[#BF616A]/30 transition-all"
+                                            class="p-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-600 border border-rose-400/50 transition-all"
                                         >
                                             <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4"/>
@@ -832,9 +832,9 @@ function getStatusBadge(status) {
                                             type="button"
                                             @click="openEditModal(item)"
                                             title="Edit Data Barang"
-                                            class="px-2.5 py-1.5 rounded-lg bg-[#434C5E] hover:bg-[#4C566A] text-[#ECEFF4] border border-[#4C566A] text-xs font-semibold flex items-center gap-1 transition-all"
+                                            class="px-2.5 py-1.5 rounded-lg bg-sky-50/90 hover:bg-sky-100 text-slate-900 border border-white/80 text-xs font-semibold flex items-center gap-1 transition-all"
                                         >
-                                            <svg class="w-3.5 h-3.5 text-[#88C0D0]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <svg class="w-3.5 h-3.5 text-sky-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
                                             </svg>
                                             Edit
@@ -845,7 +845,7 @@ function getStatusBadge(status) {
                                             type="button"
                                             @click="openDeleteModal(item)"
                                             title="Hapus Barang"
-                                            class="p-1.5 rounded-lg bg-[#434C5E] hover:bg-[#BF616A]/15 text-[#A5B1C2] hover:text-[#BF616A] border border-[#4C566A] transition-all"
+                                            class="p-1.5 rounded-lg bg-sky-50/90 hover:bg-rose-500/15 text-slate-500 hover:text-rose-600 border border-white/80 transition-all"
                                         >
                                             <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
@@ -857,13 +857,13 @@ function getStatusBadge(status) {
 
                             <!-- Empty State -->
                             <tr v-if="filteredItems.length === 0">
-                                <td colspan="7" class="py-12 text-center text-[#A5B1C2]">
+                                <td colspan="7" class="py-12 text-center text-slate-500">
                                     <div class="flex flex-col items-center justify-center gap-2">
                                         <svg class="w-8 h-8 text-[#4C566A]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
                                         </svg>
-                                        <span class="text-sm font-semibold text-[#D8DEE9]">Belum ada barang di rak ini</span>
-                                        <p class="text-xs text-[#8C96A9] max-w-sm">
+                                        <span class="text-sm font-semibold text-slate-700">Belum ada barang di rak ini</span>
+                                        <p class="text-xs text-slate-500 max-w-sm">
                                             Klik tombol "+ Tambah Barang ke Rak Ini" di atas untuk mendaftarkan barang baru langsung ke rak {{ rack.rack_code }}.
                                         </p>
                                     </div>
@@ -878,40 +878,40 @@ function getStatusBadge(status) {
         <!-- ================================================================= -->
         <!-- MODAL 1: Tambah Barang Baru ke Rak (CREATE)                        -->
         <!-- ================================================================= -->
-        <div v-if="showAddModal" class="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-            <div class="bg-[#3B4252] border border-[#4C566A]/60 rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto text-[#ECEFF4]">
-                <div class="flex items-center justify-between pb-3 border-b border-[#4C566A]/60">
+        <div v-if="showAddModal" class="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-white/85 backdrop-blur-xl backdrop-blur-xs">
+            <div class="bg-white/70 backdrop-blur-xl border border-white/80 rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto text-slate-900">
+                <div class="flex items-center justify-between pb-3 border-b border-white/80">
                     <div class="flex items-center gap-2">
-                        <span class="p-1 bg-[#434C5E] text-[#88C0D0] border border-[#4C566A] rounded">
+                        <span class="p-1 bg-sky-50/90 text-sky-600 border border-white/80 rounded">
                             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
                             </svg>
                         </span>
-                        <h3 class="text-base font-bold text-[#ECEFF4]">Tambah Barang ke Rak {{ rack.rack_code }}</h3>
+                        <h3 class="text-base font-bold text-slate-900">Tambah Barang ke Rak {{ rack.rack_code }}</h3>
                     </div>
-                    <button @click="showAddModal = false" class="text-[#A5B1C2] hover:text-[#ECEFF4]">&times;</button>
+                    <button @click="showAddModal = false" class="text-slate-500 hover:text-slate-900">&times;</button>
                 </div>
 
-                <div v-if="addError" class="p-3 rounded-lg bg-[#BF616A]/15 border border-[#BF616A]/30 text-[#BF616A] text-xs">
+                <div v-if="addError" class="p-3 rounded-lg bg-rose-500/15 border border-rose-400/50 text-rose-600 text-xs">
                     {{ addError }}
                 </div>
 
                 <form @submit.prevent="submitAddItem" class="space-y-4 text-xs">
                     <!-- SKU & Generator -->
                     <div>
-                        <label class="block font-semibold text-[#A5B1C2] mb-1">Kode SKU <span class="text-[#BF616A]">*</span></label>
+                        <label class="block font-semibold text-slate-500 mb-1">Kode SKU <span class="text-rose-600">*</span></label>
                         <div class="flex gap-2">
                             <input
                                 v-model="newItem.code"
                                 type="text"
                                 placeholder="cth: SKU-A01-102"
-                                class="flex-1 bg-[#2E3440] border border-[#4C566A] rounded-lg px-3 py-2 text-[#ECEFF4] font-mono uppercase focus:border-[#88C0D0]"
+                                class="flex-1 bg-white/80 border border-white/80 rounded-lg px-3 py-2 text-slate-900 font-mono uppercase focus:border-sky-400/60"
                                 required
                             />
                             <button
                                 type="button"
                                 @click="autoGenerateSkuAdd"
-                                class="px-3 py-2 bg-[#434C5E] hover:bg-[#4C566A] text-[#88C0D0] border border-[#4C566A] rounded-lg font-mono text-[11px]"
+                                class="px-3 py-2 bg-sky-50/90 hover:bg-sky-100 text-sky-600 border border-white/80 rounded-lg font-mono text-[11px]"
                             >
                                 Auto SKU
                             </button>
@@ -920,24 +920,24 @@ function getStatusBadge(status) {
 
                     <!-- Nama Barang -->
                     <div>
-                        <label class="block font-semibold text-[#A5B1C2] mb-1">Nama Barang <span class="text-[#BF616A]">*</span></label>
+                        <label class="block font-semibold text-slate-500 mb-1">Nama Barang <span class="text-rose-600">*</span></label>
                         <input
                             v-model="newItem.name"
                             type="text"
                             placeholder="cth: Safety Helmet Pro Yellow"
-                            class="w-full bg-[#2E3440] border border-[#4C566A] rounded-lg px-3 py-2 text-[#ECEFF4] focus:border-[#88C0D0]"
+                            class="w-full bg-white/80 border border-white/80 rounded-lg px-3 py-2 text-slate-900 focus:border-sky-400/60"
                             required
                         />
                     </div>
 
                     <!-- Kategori -->
                     <div>
-                        <label class="block font-semibold text-[#A5B1C2] mb-1 flex items-center justify-between">
+                        <label class="block font-semibold text-slate-500 mb-1 flex items-center justify-between">
                             <span>Kategori</span>
                             <button
                                 type="button"
                                 @click="isCustomCategoryAdd = !isCustomCategoryAdd"
-                                class="text-[10px] text-[#88C0D0] hover:underline"
+                                class="text-[10px] text-sky-600 hover:underline"
                             >
                                 {{ isCustomCategoryAdd ? 'Pilih Kategori Yang Ada' : '+ Kategori Baru' }}
                             </button>
@@ -947,34 +947,34 @@ function getStatusBadge(status) {
                             v-model="customCategoryInputAdd"
                             type="text"
                             placeholder="Ketik kategori baru..."
-                            class="w-full bg-[#2E3440] border border-[#88C0D0]/50 rounded-lg px-3 py-2 text-[#ECEFF4] focus:border-[#88C0D0]"
+                            class="w-full bg-white/80 border border-sky-400/60 rounded-lg px-3 py-2 text-slate-900 focus:border-sky-400/60"
                         />
                         <select
                             v-else
                             v-model="newItem.category"
-                            class="w-full bg-[#2E3440] border border-[#4C566A] rounded-lg px-3 py-2 text-[#ECEFF4] focus:border-[#88C0D0]"
+                            class="w-full bg-white/80 border border-white/80 rounded-lg px-3 py-2 text-slate-900 focus:border-sky-400/60"
                         >
                             <option v-for="cat in mergedCategories" :key="cat" :value="cat">{{ cat }}</option>
                         </select>
                     </div>
 
                     <!-- Multi-UoM (Satuan Bertingkat) Toggle -->
-                    <div class="p-3 bg-[#2E3440] border border-[#4C566A]/60 rounded-xl space-y-3">
+                    <div class="p-3 bg-white/80 border border-white/80 rounded-xl space-y-3">
                         <div class="flex items-center justify-between">
-                            <span class="font-bold text-[#ECEFF4]">Konfigurasi Satuan (Multi-UoM)</span>
+                            <span class="font-bold text-slate-900">Konfigurasi Satuan (Multi-UoM)</span>
                             <label class="inline-flex items-center cursor-pointer gap-2">
                                 <input type="checkbox" v-model="enablePackagingAdd" class="sr-only peer" />
-                                <div class="w-8 h-4 bg-[#434C5E] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-[#5E81AC]"></div>
-                                <span class="text-[11px] text-[#A5B1C2]">Gunakan Kemasan (Box/Dus)</span>
+                                <div class="w-8 h-4 bg-sky-50/90 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-sky-600"></div>
+                                <span class="text-[11px] text-slate-500">Gunakan Kemasan (Box/Dus)</span>
                             </label>
                         </div>
 
                         <div class="grid grid-cols-2 gap-3">
                             <div>
-                                <label class="block text-[#A5B1C2] text-[11px] mb-1">Satuan Dasar (Terkecil) <span class="text-[#BF616A]">*</span></label>
+                                <label class="block text-slate-500 text-[11px] mb-1">Satuan Dasar (Terkecil) <span class="text-rose-600">*</span></label>
                                 <select
                                     v-model="newItem.base_unit"
-                                    class="w-full bg-[#3B4252] border border-[#4C566A] rounded px-2.5 py-1.5 text-[#ECEFF4] focus:border-[#88C0D0]"
+                                    class="w-full bg-white/70 backdrop-blur-xl border border-white/80 rounded px-2.5 py-1.5 text-slate-900 focus:border-sky-400/60"
                                     required
                                 >
                                     <option value="Pcs">Pcs</option>
@@ -988,10 +988,10 @@ function getStatusBadge(status) {
                                 </select>
                             </div>
                             <div v-if="enablePackagingAdd">
-                                <label class="block text-[#A5B1C2] text-[11px] mb-1">Satuan Kemasan Besar</label>
+                                <label class="block text-slate-500 text-[11px] mb-1">Satuan Kemasan Besar</label>
                                 <select
                                     v-model="newItem.packaging_unit"
-                                    class="w-full bg-[#3B4252] border border-[#4C566A] rounded px-2.5 py-1.5 text-[#ECEFF4] focus:border-[#88C0D0]"
+                                    class="w-full bg-white/70 backdrop-blur-xl border border-white/80 rounded px-2.5 py-1.5 text-slate-900 focus:border-sky-400/60"
                                 >
                                     <option value="Box">Box</option>
                                     <option value="Karton">Karton</option>
@@ -1004,22 +1004,22 @@ function getStatusBadge(status) {
                             </div>
                         </div>
 
-                        <div v-if="enablePackagingAdd" class="grid grid-cols-2 gap-3 pt-1 border-t border-[#4C566A]/60">
+                        <div v-if="enablePackagingAdd" class="grid grid-cols-2 gap-3 pt-1 border-t border-white/80">
                             <div>
-                                <label class="block text-[#A5B1C2] text-[11px] mb-1">Isi per Kemasan</label>
+                                <label class="block text-slate-500 text-[11px] mb-1">Isi per Kemasan</label>
                                 <input
                                     v-model.number="newItem.conversion_factor"
                                     type="number"
                                     min="2"
                                     placeholder="cth: 10"
-                                    class="w-full bg-[#3B4252] border border-[#4C566A] rounded px-2.5 py-1.5 text-[#ECEFF4] font-mono"
+                                    class="w-full bg-white/70 backdrop-blur-xl border border-white/80 rounded px-2.5 py-1.5 text-slate-900 font-mono"
                                 />
                             </div>
                             <div>
-                                <label class="block text-[#A5B1C2] text-[11px] mb-1">Input Stok Awal Dalam</label>
+                                <label class="block text-slate-500 text-[11px] mb-1">Input Stok Awal Dalam</label>
                                 <select
                                     v-model="newItem.initial_unit"
-                                    class="w-full bg-[#3B4252] border border-[#4C566A] rounded px-2.5 py-1.5 text-[#ECEFF4]"
+                                    class="w-full bg-white/70 backdrop-blur-xl border border-white/80 rounded px-2.5 py-1.5 text-slate-900"
                                 >
                                     <option :value="newItem.packaging_unit">{{ newItem.packaging_unit || 'Kemasan' }}</option>
                                     <option :value="newItem.base_unit">{{ newItem.base_unit || 'Satuan Dasar' }}</option>
@@ -1031,24 +1031,24 @@ function getStatusBadge(status) {
                     <!-- Stok & Minimum Stock -->
                     <div class="grid grid-cols-2 gap-3">
                         <div>
-                            <label class="block font-semibold text-[#A5B1C2] mb-1">
+                            <label class="block font-semibold text-slate-500 mb-1">
                                 Jumlah Stok Awal ({{ enablePackagingAdd ? newItem.initial_unit : newItem.base_unit }})
                             </label>
                             <input
                                 v-model.number="newItem.stock"
                                 type="number"
                                 min="0"
-                                class="w-full bg-[#2E3440] border border-[#4C566A] rounded-lg px-3 py-2 text-[#ECEFF4] font-mono font-bold"
+                                class="w-full bg-white/80 border border-white/80 rounded-lg px-3 py-2 text-slate-900 font-mono font-bold"
                                 required
                             />
                         </div>
                         <div>
-                            <label class="block font-semibold text-[#A5B1C2] mb-1">Batas Minimum Stok</label>
+                            <label class="block font-semibold text-slate-500 mb-1">Batas Minimum Stok</label>
                             <input
                                 v-model.number="newItem.min_stock"
                                 type="number"
                                 min="0"
-                                class="w-full bg-[#2E3440] border border-[#4C566A] rounded-lg px-3 py-2 text-[#ECEFF4] font-mono"
+                                class="w-full bg-white/80 border border-white/80 rounded-lg px-3 py-2 text-slate-900 font-mono"
                             />
                         </div>
                     </div>
@@ -1056,16 +1056,16 @@ function getStatusBadge(status) {
                     <!-- Kondisi & Status -->
                     <div class="grid grid-cols-2 gap-3">
                         <div>
-                            <label class="block font-semibold text-[#A5B1C2] mb-1">Kondisi Fisik</label>
-                            <select v-model="newItem.condition" class="w-full bg-[#2E3440] border border-[#4C566A] rounded-lg px-3 py-2 text-[#ECEFF4]">
+                            <label class="block font-semibold text-slate-500 mb-1">Kondisi Fisik</label>
+                            <select v-model="newItem.condition" class="w-full bg-white/80 border border-white/80 rounded-lg px-3 py-2 text-slate-900">
                                 <option value="Good">Good (Bagus / Baru)</option>
                                 <option value="Fair">Fair (Bekas / Normal)</option>
                                 <option value="Damaged">Damaged (Rusak / Afkir)</option>
                             </select>
                         </div>
                         <div>
-                            <label class="block font-semibold text-[#A5B1C2] mb-1">Status Ketersediaan</label>
-                            <select v-model="newItem.status" class="w-full bg-[#2E3440] border border-[#4C566A] rounded-lg px-3 py-2 text-[#ECEFF4]">
+                            <label class="block font-semibold text-slate-500 mb-1">Status Ketersediaan</label>
+                            <select v-model="newItem.status" class="w-full bg-white/80 border border-white/80 rounded-lg px-3 py-2 text-slate-900">
                                 <option value="Ready">Ready</option>
                                 <option value="Low Stock">Low Stock</option>
                                 <option value="In Maintenance">In Maintenance</option>
@@ -1075,28 +1075,28 @@ function getStatusBadge(status) {
 
                     <!-- Shelf Level Detail -->
                     <div>
-                        <label class="block font-semibold text-[#A5B1C2] mb-1">Detail Ambalan / Baris Rak</label>
+                        <label class="block font-semibold text-slate-500 mb-1">Detail Ambalan / Baris Rak</label>
                         <input
                             v-model="newItem.shelf_detail"
                             type="text"
                             placeholder="cth: Rak 1, Tingkat 2, Slot B"
-                            class="w-full bg-[#2E3440] border border-[#4C566A] rounded-lg px-3 py-2 text-[#ECEFF4]"
+                            class="w-full bg-white/80 border border-white/80 rounded-lg px-3 py-2 text-slate-900"
                         />
                     </div>
 
                     <!-- Modal Action Buttons -->
-                    <div class="pt-4 flex items-center justify-end gap-2.5 border-t border-[#4C566A]/60">
+                    <div class="pt-4 flex items-center justify-end gap-2.5 border-t border-white/80">
                         <button
                             type="button"
                             @click="showAddModal = false"
-                            class="px-4 py-2 rounded-lg bg-[#2E3440] text-[#A5B1C2] hover:text-[#ECEFF4] font-semibold hover:bg-[#434C5E]"
+                            class="px-4 py-2 rounded-lg bg-white/80 text-slate-500 hover:text-slate-900 font-semibold hover:bg-sky-50/90"
                         >
                             Batal
                         </button>
                         <button
                             type="submit"
                             :disabled="isSubmittingAdd"
-                            class="px-5 py-2 rounded-lg bg-[#5E81AC] hover:bg-[#81A1C1] text-[#ECEFF4] font-bold shadow-md disabled:opacity-50 flex items-center gap-1.5 active:scale-95"
+                            class="px-5 py-2 rounded-lg bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white font-bold shadow-md disabled:opacity-50 flex items-center gap-1.5 active:scale-95"
                         >
                             <svg v-if="isSubmittingAdd" class="animate-spin h-3.5 w-3.5" viewBox="0 0 24 24">
                                 <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" fill="none"></circle>
@@ -1112,21 +1112,21 @@ function getStatusBadge(status) {
         <!-- ================================================================= -->
         <!-- MODAL 2: Edit Barang Terdaftar (UPDATE)                           -->
         <!-- ================================================================= -->
-        <div v-if="showEditModal" class="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-            <div class="bg-[#3B4252] border border-[#4C566A]/60 rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto text-[#ECEFF4]">
-                <div class="flex items-center justify-between pb-3 border-b border-[#4C566A]/60">
+        <div v-if="showEditModal" class="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-white/85 backdrop-blur-xl backdrop-blur-xs">
+            <div class="bg-white/70 backdrop-blur-xl border border-white/80 rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto text-slate-900">
+                <div class="flex items-center justify-between pb-3 border-b border-white/80">
                     <div class="flex items-center gap-2">
-                        <span class="p-1 bg-[#434C5E] text-[#88C0D0] border border-[#4C566A] rounded">
+                        <span class="p-1 bg-sky-50/90 text-sky-600 border border-white/80 rounded">
                             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
                             </svg>
                         </span>
-                        <h3 class="text-base font-bold text-[#ECEFF4]">Edit Data Barang ({{ editForm.code }})</h3>
+                        <h3 class="text-base font-bold text-slate-900">Edit Data Barang ({{ editForm.code }})</h3>
                     </div>
-                    <button @click="showEditModal = false" class="text-[#A5B1C2] hover:text-[#ECEFF4]">&times;</button>
+                    <button @click="showEditModal = false" class="text-slate-500 hover:text-slate-900">&times;</button>
                 </div>
 
-                <div v-if="editError" class="p-3 rounded-lg bg-[#BF616A]/15 border border-[#BF616A]/30 text-[#BF616A] text-xs">
+                <div v-if="editError" class="p-3 rounded-lg bg-rose-500/15 border border-rose-400/50 text-rose-600 text-xs">
                     {{ editError }}
                 </div>
 
@@ -1134,20 +1134,20 @@ function getStatusBadge(status) {
                     <!-- SKU & Name -->
                     <div class="grid grid-cols-3 gap-3">
                         <div>
-                            <label class="block font-semibold text-[#A5B1C2] mb-1">Kode SKU <span class="text-[#BF616A]">*</span></label>
+                            <label class="block font-semibold text-slate-500 mb-1">Kode SKU <span class="text-rose-600">*</span></label>
                             <input
                                 v-model="editForm.code"
                                 type="text"
-                                class="w-full bg-[#2E3440] border border-[#4C566A] rounded-lg px-3 py-2 text-[#ECEFF4] font-mono uppercase focus:border-[#88C0D0]"
+                                class="w-full bg-white/80 border border-white/80 rounded-lg px-3 py-2 text-slate-900 font-mono uppercase focus:border-sky-400/60"
                                 required
                             />
                         </div>
                         <div class="col-span-2">
-                            <label class="block font-semibold text-[#A5B1C2] mb-1">Nama Barang <span class="text-[#BF616A]">*</span></label>
+                            <label class="block font-semibold text-slate-500 mb-1">Nama Barang <span class="text-rose-600">*</span></label>
                             <input
                                 v-model="editForm.name"
                                 type="text"
-                                class="w-full bg-[#2E3440] border border-[#4C566A] rounded-lg px-3 py-2 text-[#ECEFF4] focus:border-[#88C0D0]"
+                                class="w-full bg-white/80 border border-white/80 rounded-lg px-3 py-2 text-slate-900 focus:border-sky-400/60"
                                 required
                             />
                         </div>
@@ -1155,12 +1155,12 @@ function getStatusBadge(status) {
 
                     <!-- Kategori -->
                     <div>
-                        <label class="block font-semibold text-[#A5B1C2] mb-1 flex items-center justify-between">
+                        <label class="block font-semibold text-slate-500 mb-1 flex items-center justify-between">
                             <span>Kategori</span>
                             <button
                                 type="button"
                                 @click="isCustomCategoryEdit = !isCustomCategoryEdit"
-                                class="text-[10px] text-[#88C0D0] hover:underline"
+                                class="text-[10px] text-sky-600 hover:underline"
                             >
                                 {{ isCustomCategoryEdit ? 'Pilih Kategori Yang Ada' : '+ Kategori Baru' }}
                             </button>
@@ -1170,12 +1170,12 @@ function getStatusBadge(status) {
                             v-model="customCategoryInputEdit"
                             type="text"
                             placeholder="Ketik kategori baru..."
-                            class="w-full bg-[#2E3440] border border-[#88C0D0]/50 rounded-lg px-3 py-2 text-[#ECEFF4] focus:border-[#88C0D0]"
+                            class="w-full bg-white/80 border border-sky-400/60 rounded-lg px-3 py-2 text-slate-900 focus:border-sky-400/60"
                         />
                         <select
                             v-else
                             v-model="editForm.category"
-                            class="w-full bg-[#2E3440] border border-[#4C566A] rounded-lg px-3 py-2 text-[#ECEFF4] focus:border-[#88C0D0]"
+                            class="w-full bg-white/80 border border-white/80 rounded-lg px-3 py-2 text-slate-900 focus:border-sky-400/60"
                         >
                             <option v-for="cat in mergedCategories" :key="cat" :value="cat">{{ cat }}</option>
                         </select>
@@ -1183,33 +1183,33 @@ function getStatusBadge(status) {
 
                     <!-- Lokasi Rak Penyimpanan -->
                     <div>
-                        <label class="block font-semibold text-[#A5B1C2] mb-1">Lokasi Rak & Ambalan</label>
+                        <label class="block font-semibold text-slate-500 mb-1">Lokasi Rak & Ambalan</label>
                         <input
                             v-model="editForm.location"
                             type="text"
                             placeholder="cth: Zone A (A-01) Rak 1"
-                            class="w-full bg-[#2E3440] border border-[#4C566A] rounded-lg px-3 py-2 text-[#ECEFF4] font-mono focus:border-[#88C0D0]"
+                            class="w-full bg-white/80 border border-white/80 rounded-lg px-3 py-2 text-slate-900 font-mono focus:border-sky-400/60"
                             required
                         />
                     </div>
 
                     <!-- Multi-UoM Konfigurasi -->
-                    <div class="p-3 bg-[#2E3440] border border-[#4C566A]/60 rounded-xl space-y-3">
+                    <div class="p-3 bg-white/80 border border-white/80 rounded-xl space-y-3">
                         <div class="flex items-center justify-between">
-                            <span class="font-bold text-[#ECEFF4]">Satuan & Konversi Bertingkat</span>
+                            <span class="font-bold text-slate-900">Satuan & Konversi Bertingkat</span>
                             <label class="inline-flex items-center cursor-pointer gap-2">
                                 <input type="checkbox" v-model="enablePackagingEdit" class="sr-only peer" />
-                                <div class="w-8 h-4 bg-[#434C5E] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-[#5E81AC]"></div>
-                                <span class="text-[11px] text-[#A5B1C2]">Gunakan Kemasan</span>
+                                <div class="w-8 h-4 bg-sky-50/90 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-sky-600"></div>
+                                <span class="text-[11px] text-slate-500">Gunakan Kemasan</span>
                             </label>
                         </div>
 
                         <div class="grid grid-cols-2 gap-3">
                             <div>
-                                <label class="block text-[#A5B1C2] text-[11px] mb-1">Satuan Dasar</label>
+                                <label class="block text-slate-500 text-[11px] mb-1">Satuan Dasar</label>
                                 <select
                                     v-model="editForm.base_unit"
-                                    class="w-full bg-[#3B4252] border border-[#4C566A] rounded px-2.5 py-1.5 text-[#ECEFF4] focus:border-[#88C0D0]"
+                                    class="w-full bg-white/70 backdrop-blur-xl border border-white/80 rounded px-2.5 py-1.5 text-slate-900 focus:border-sky-400/60"
                                 >
                                     <option value="Pcs">Pcs</option>
                                     <option value="Liter">Liter</option>
@@ -1222,10 +1222,10 @@ function getStatusBadge(status) {
                                 </select>
                             </div>
                             <div v-if="enablePackagingEdit">
-                                <label class="block text-[#A5B1C2] text-[11px] mb-1">Satuan Kemasan</label>
+                                <label class="block text-slate-500 text-[11px] mb-1">Satuan Kemasan</label>
                                 <select
                                     v-model="editForm.packaging_unit"
-                                    class="w-full bg-[#3B4252] border border-[#4C566A] rounded px-2.5 py-1.5 text-[#ECEFF4] focus:border-[#88C0D0]"
+                                    class="w-full bg-white/70 backdrop-blur-xl border border-white/80 rounded px-2.5 py-1.5 text-slate-900 focus:border-sky-400/60"
                                 >
                                     <option value="Box">Box</option>
                                     <option value="Karton">Karton</option>
@@ -1239,12 +1239,12 @@ function getStatusBadge(status) {
                         </div>
 
                         <div v-if="enablePackagingEdit">
-                            <label class="block text-[#A5B1C2] text-[11px] mb-1">Faktor Konversi (1 {{ editForm.packaging_unit }} = X {{ editForm.base_unit }})</label>
+                            <label class="block text-slate-500 text-[11px] mb-1">Faktor Konversi (1 {{ editForm.packaging_unit }} = X {{ editForm.base_unit }})</label>
                             <input
                                 v-model.number="editForm.conversion_factor"
                                 type="number"
                                 min="2"
-                                class="w-full bg-[#3B4252] border border-[#4C566A] rounded px-2.5 py-1.5 text-[#ECEFF4] font-mono"
+                                class="w-full bg-white/70 backdrop-blur-xl border border-white/80 rounded px-2.5 py-1.5 text-slate-900 font-mono"
                             />
                         </div>
                     </div>
@@ -1252,22 +1252,22 @@ function getStatusBadge(status) {
                     <!-- Stok & Batas Minimum -->
                     <div class="grid grid-cols-2 gap-3">
                         <div>
-                            <label class="block font-semibold text-[#A5B1C2] mb-1">Stok Aktual (Dalam {{ editForm.base_unit }})</label>
+                            <label class="block font-semibold text-slate-500 mb-1">Stok Aktual (Dalam {{ editForm.base_unit }})</label>
                             <input
                                 v-model.number="editForm.stock"
                                 type="number"
                                 min="0"
-                                class="w-full bg-[#2E3440] border border-[#4C566A] rounded-lg px-3 py-2 text-[#ECEFF4] font-mono font-bold"
+                                class="w-full bg-white/80 border border-white/80 rounded-lg px-3 py-2 text-slate-900 font-mono font-bold"
                                 required
                             />
                         </div>
                         <div>
-                            <label class="block font-semibold text-[#A5B1C2] mb-1">Batas Minimum Stok</label>
+                            <label class="block font-semibold text-slate-500 mb-1">Batas Minimum Stok</label>
                             <input
                                 v-model.number="editForm.min_stock"
                                 type="number"
                                 min="0"
-                                class="w-full bg-[#2E3440] border border-[#4C566A] rounded-lg px-3 py-2 text-[#ECEFF4] font-mono"
+                                class="w-full bg-white/80 border border-white/80 rounded-lg px-3 py-2 text-slate-900 font-mono"
                             />
                         </div>
                     </div>
@@ -1275,16 +1275,16 @@ function getStatusBadge(status) {
                     <!-- Kondisi & Status -->
                     <div class="grid grid-cols-2 gap-3">
                         <div>
-                            <label class="block font-semibold text-[#A5B1C2] mb-1">Kondisi</label>
-                            <select v-model="editForm.condition" class="w-full bg-[#2E3440] border border-[#4C566A] rounded-lg px-3 py-2 text-[#ECEFF4]">
+                            <label class="block font-semibold text-slate-500 mb-1">Kondisi</label>
+                            <select v-model="editForm.condition" class="w-full bg-white/80 border border-white/80 rounded-lg px-3 py-2 text-slate-900">
                                 <option value="Good">Good</option>
                                 <option value="Fair">Fair</option>
                                 <option value="Damaged">Damaged</option>
                             </select>
                         </div>
                         <div>
-                            <label class="block font-semibold text-[#A5B1C2] mb-1">Status</label>
-                            <select v-model="editForm.status" class="w-full bg-[#2E3440] border border-[#4C566A] rounded-lg px-3 py-2 text-[#ECEFF4]">
+                            <label class="block font-semibold text-slate-500 mb-1">Status</label>
+                            <select v-model="editForm.status" class="w-full bg-white/80 border border-white/80 rounded-lg px-3 py-2 text-slate-900">
                                 <option value="Ready">Ready</option>
                                 <option value="Low Stock">Low Stock</option>
                                 <option value="In Maintenance">In Maintenance</option>
@@ -1293,18 +1293,18 @@ function getStatusBadge(status) {
                     </div>
 
                     <!-- Modal Actions -->
-                    <div class="pt-4 flex items-center justify-end gap-2.5 border-t border-[#4C566A]/60">
+                    <div class="pt-4 flex items-center justify-end gap-2.5 border-t border-white/80">
                         <button
                             type="button"
                             @click="showEditModal = false"
-                            class="px-4 py-2 rounded-lg bg-[#2E3440] text-[#A5B1C2] hover:text-[#ECEFF4] font-semibold hover:bg-[#434C5E]"
+                            class="px-4 py-2 rounded-lg bg-white/80 text-slate-500 hover:text-slate-900 font-semibold hover:bg-sky-50/90"
                         >
                             Batal
                         </button>
                         <button
                             type="submit"
                             :disabled="isSubmittingEdit"
-                            class="px-5 py-2 rounded-lg bg-[#5E81AC] hover:bg-[#81A1C1] text-[#ECEFF4] font-bold shadow-md disabled:opacity-50 flex items-center gap-1.5 active:scale-95"
+                            class="px-5 py-2 rounded-lg bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white font-bold shadow-md disabled:opacity-50 flex items-center gap-1.5 active:scale-95"
                         >
                             <svg v-if="isSubmittingEdit" class="animate-spin h-3.5 w-3.5" viewBox="0 0 24 24">
                                 <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" fill="none"></circle>
@@ -1320,31 +1320,31 @@ function getStatusBadge(status) {
         <!-- ================================================================= -->
         <!-- MODAL 3: Konfirmasi Hapus Barang (DELETE)                         -->
         <!-- ================================================================= -->
-        <div v-if="showDeleteModal && itemToDelete" class="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-            <div class="bg-[#3B4252] border border-[#4C566A]/60 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4 text-[#ECEFF4]">
-                <div class="flex items-center gap-3 text-[#BF616A]">
-                    <span class="p-2 bg-[#BF616A]/15 border border-[#BF616A]/30 rounded-xl">
+        <div v-if="showDeleteModal && itemToDelete" class="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-white/85 backdrop-blur-xl backdrop-blur-xs">
+            <div class="bg-white/70 backdrop-blur-xl border border-white/80 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4 text-slate-900">
+                <div class="flex items-center gap-3 text-rose-600">
+                    <span class="p-2 bg-rose-500/15 border border-rose-400/50 rounded-xl">
                         <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
                         </svg>
                     </span>
                     <div>
-                        <h3 class="text-base font-bold text-[#ECEFF4]">Konfirmasi Hapus Barang</h3>
-                        <p class="text-xs text-[#A5B1C2]">Tindakan ini permanen dan tidak dapat dibatalkan.</p>
+                        <h3 class="text-base font-bold text-slate-900">Konfirmasi Hapus Barang</h3>
+                        <p class="text-xs text-slate-500">Tindakan ini permanen dan tidak dapat dibatalkan.</p>
                     </div>
                 </div>
 
-                <div class="p-3.5 rounded-xl bg-[#2E3440] border border-[#4C566A]/60 text-xs space-y-1.5">
-                    <div class="font-bold text-[#ECEFF4] text-sm">{{ itemToDelete.name }}</div>
-                    <div class="text-[#A5B1C2]">SKU: <span class="font-mono text-[#88C0D0]">{{ itemToDelete.code }}</span></div>
-                    <div class="text-[#A5B1C2]">Stok Saat Ini: <span class="font-mono text-[#A3BE8C] font-bold">{{ itemToDelete.formatted_stock }}</span></div>
+                <div class="p-3.5 rounded-xl bg-white/80 border border-white/80 text-xs space-y-1.5">
+                    <div class="font-bold text-slate-900 text-sm">{{ itemToDelete.name }}</div>
+                    <div class="text-slate-500">SKU: <span class="font-mono text-sky-600">{{ itemToDelete.code }}</span></div>
+                    <div class="text-slate-500">Stok Saat Ini: <span class="font-mono text-emerald-600 font-bold">{{ itemToDelete.formatted_stock }}</span></div>
                 </div>
 
                 <div class="flex items-center justify-end gap-2.5 pt-2">
                     <button
                         type="button"
                         @click="showDeleteModal = false"
-                        class="px-4 py-2 rounded-lg bg-[#2E3440] text-[#A5B1C2] hover:text-[#ECEFF4] font-semibold text-xs hover:bg-[#434C5E]"
+                        class="px-4 py-2 rounded-lg bg-white/80 text-slate-500 hover:text-slate-900 font-semibold text-xs hover:bg-sky-50/90"
                     >
                         Batal
                     </button>
@@ -1352,7 +1352,7 @@ function getStatusBadge(status) {
                         type="button"
                         @click="confirmDeleteItem"
                         :disabled="isDeleting"
-                        class="px-5 py-2 rounded-lg bg-[#BF616A] hover:bg-[#BF616A]/90 text-[#ECEFF4] font-bold text-xs shadow-md disabled:opacity-50 flex items-center gap-1.5 active:scale-95"
+                        class="px-5 py-2 rounded-lg bg-rose-500 hover:bg-rose-500/90 text-slate-900 font-bold text-xs shadow-md disabled:opacity-50 flex items-center gap-1.5 active:scale-95"
                     >
                         <svg v-if="isDeleting" class="animate-spin h-3.5 w-3.5" viewBox="0 0 24 24">
                             <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" fill="none"></circle>

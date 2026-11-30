@@ -154,11 +154,11 @@ onUnmounted(() => {
 <template>
     <div
         v-if="modelValue"
-        class="fixed inset-0 z-[75] flex items-center justify-center p-4 bg-black/85 backdrop-blur-md"
+        class="fixed inset-0 z-[75] flex items-center justify-center p-4 bg-white/85 backdrop-blur-xl backdrop-blur-md"
     >
-        <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-4 text-slate-100 relative">
+        <div class="bg-white/85 backdrop-blur-xl border border-sky-100 rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-4 text-slate-900 relative">
             <!-- Header -->
-            <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+            <div class="flex items-center justify-between pb-3 border-b border-sky-100">
                 <div class="flex items-center gap-2">
                     <span class="p-1.5 bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 rounded-lg">
                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -168,13 +168,13 @@ onUnmounted(() => {
                     </span>
                     <div>
                         <h3 class="text-sm font-bold text-white">Live Scanner Kamera HP</h3>
-                        <p class="text-[11px] text-slate-400">Arahkan kamera ke Barcode atau QR Code Rak</p>
+                        <p class="text-[11px] text-slate-500">Arahkan kamera ke Barcode atau QR Code Rak</p>
                     </div>
                 </div>
                 <button
                     type="button"
                     @click="close"
-                    class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+                    class="p-1.5 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-sky-50/85 transition-colors"
                 >
                     <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
@@ -193,7 +193,7 @@ onUnmounted(() => {
                     </svg>
                     <span>Izin Kamera Diperlukan</span>
                 </div>
-                <p class="text-[11px] text-slate-400 leading-relaxed">{{ cameraError }}</p>
+                <p class="text-[11px] text-slate-500 leading-relaxed">{{ cameraError }}</p>
                 <button
                     type="button"
                     @click="startCamera"
@@ -204,13 +204,13 @@ onUnmounted(() => {
             </div>
 
             <!-- Viewfinder Area -->
-            <div class="relative bg-black rounded-xl overflow-hidden min-h-[280px] flex items-center justify-center border border-slate-800">
+            <div class="relative bg-black rounded-xl overflow-hidden min-h-[280px] flex items-center justify-center border border-sky-100">
                 <div id="live-camera-scanner-viewfinder" class="w-full"></div>
 
                 <!-- Loading overlay -->
                 <div
                     v-if="isStarting"
-                    class="absolute inset-0 bg-slate-950/90 flex flex-col items-center justify-center gap-2 text-xs text-slate-400"
+                    class="absolute inset-0 bg-slate-950/90 flex flex-col items-center justify-center gap-2 text-xs text-slate-500"
                 >
                     <svg class="animate-spin h-6 w-6 text-cyan-400" viewBox="0 0 24 24">
                         <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" fill="none"></circle>
@@ -237,15 +237,15 @@ onUnmounted(() => {
                 </div>
             </div>
 
-            <div class="text-center text-[11px] text-slate-400">
+            <div class="text-center text-[11px] text-slate-500">
                 Setelah barcode atau QR code terdeteksi, Anda akan otomatis dialihkan ke halaman edit rak.
             </div>
 
-            <div class="flex justify-end pt-2 border-t border-slate-800">
+            <div class="flex justify-end pt-2 border-t border-sky-100">
                 <button
                     type="button"
                     @click="close"
-                    class="w-full py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg text-xs font-semibold transition-colors"
+                    class="w-full py-2 bg-sky-50/85 hover:bg-slate-700 text-slate-700 rounded-lg text-xs font-semibold transition-colors"
                 >
                     Tutup Kamera
                 </button>
