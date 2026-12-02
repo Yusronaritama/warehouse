@@ -121,15 +121,26 @@ const submit = () => {
                 </Link>
             </div>
 
-            <!-- Submit -->
-            <div class="pt-2">
+            <!-- Submit & Guest View-Only -->
+            <div class="pt-2 space-y-2.5">
                 <PrimaryButton
-                    class="w-full justify-center !bg-gradient-to-r !from-sky-500 !to-blue-600 hover:!from-sky-600 hover:!to-blue-700 !text-white !font-bold !py-2.5 !rounded-lg !border-0 shadow-lg shadow-[#5E81AC]/25"
+                    class="w-full justify-center !bg-gradient-to-r !from-sky-500 !to-blue-600 hover:!from-sky-600 hover:!to-blue-700 !text-white !font-bold !py-2.5 !rounded-lg !border-0 shadow-lg shadow-sky-500/25"
                     :class="{ 'opacity-25': form.processing }"
                     :disabled="form.processing"
                 >
                     Masuk ke Terminal Warehouse
                 </PrimaryButton>
+
+                <Link
+                    :href="route('public.racks')"
+                    class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg bg-amber-400/20 hover:bg-amber-400/35 border border-amber-400/60 text-amber-900 font-semibold text-xs sm:text-sm transition-all active:scale-98"
+                >
+                    <svg class="w-4 h-4 text-amber-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                    </svg>
+                    Masuk sebagai Tamu (View-Only)
+                </Link>
             </div>
 
             <!-- Bantuan / Quick Links -->

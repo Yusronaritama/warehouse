@@ -226,4 +226,92 @@ class RackController extends Controller
 
         return redirect()->back()->with('success', "Nama dan informasi Rak {$barcode->rack_code} berhasil diperbarui.");
     }
+
+    /**
+     * Public Read-Only Directory: Displays all rack locations and their stored items.
+     * Can be accessed directly from Welcome.vue or via QR/Barcode scan without login.
+     * Editing requires authentication (Login/Register).
+     */
+    public function publicDirectory(Request $request, ?string $code = null)
+    {
+        $rawQuery = trim((string) ($code ?: $request->query('code', $request->query('scan', ''))));
+
+        $allItems = WarehouseItem::orderBy('name')->get();
+        $allBarcodes = RackBarcode::all();
+        $allLocations = RackLocation::orderBy('code')->get();
+
+        // Resolve scanned code (could be rack code like A-01 or barcode_code like BC-A01-1234)
+        $highlightedRackCode = null;
+        if ($rawQuery !== '') {
+            $cleanQuery = str_replace(['-', ' ', '_'], '', strtoupper($rawQuery));
+
+            $matchedBarcode = $allBarcodes->first(function ($b) use ($rawQuery, $cleanQuery) {
+                return strcasecmp($b->rack_code, $rawQuery) === 0
+                    || strcasecmp($b->barcode_code, $rawQuery) === 0
+                    || str_replace(['-', ' ', '_'], '', strtoupper($b->rack_code)) === $cleanQuery
+                    || str_replace(['-', ' ', '_'], '', strtoupper($b->barcode_code)) === $cleanQuery;
+            });
+
+            if ($matchedBarcode) {
+                $highlightedRackCode = $matchedBarcode->rack_code;
+            } else {
+                $matchedLocation = $allLocations->first(function ($r) use ($rawQuery, $cleanQuery) {
+                    return strcasecmp($r->code, $rawQuery) === 0
+                        || str_replace(['-', ' ', '_'], '', strtoupper($r->code)) === $cleanQuery;
+                });
+                if ($matchedLocation) {
+                    $highlightedRackCode = $matchedLocation->code;
+                }
+            }
+        }
+
+        $racks = $allLocations->map(function ($rack) use ($allItems, $allBarcodes) {
+            $rackBarcode = $allBarcodes->first(function ($b) use ($rack) {
+                return strcasecmp($b->rack_code, $rack->code) === 0;
+            });
+
+            $itemsInRack = $allItems->filter(function ($item) use ($rack) {
+                return str_contains(strtoupper((string) $item->location), strtoupper($rack->code));
+            })->values();
+
+            $totalStock = $itemsInRack->sum('stock');
+            $capacityPercent = $totalStock > 0 ? min(100, (int) round(($totalStock / 200) * 100)) : 0;
+
+            return [
+                'id'              => $rack->id,
+                'code'            => $rack->code,
+                'zone'            => $rack->zone ?: 'Zone A',
+                'type'            => $rack->type ?: 'Standard Rack',
+                'label'           => $rackBarcode?->label ?: "Rak {$rack->code}",
+                'barcode_code'    => $rackBarcode?->barcode_code,
+                'barcode_type'    => $rackBarcode?->barcode_type ?: 'QR_CODE',
+                'barcode_status'  => $rackBarcode?->status ?: 'ACTIVE',
+                'capacityPercent' => $capacityPercent,
+                'totalStock'      => $totalStock,
+                'itemCount'       => $itemsInRack->count(),
+                'items'           => $itemsInRack->map(function ($item) {
+                    return [
+                        'id'        => $item->id,
+                        'code'      => $item->code,
+                        'name'      => $item->name,
+                        'category'  => $item->category,
+                        'location'  => $item->location,
+                        'stock'     => $item->stock,
+                        'unit'      => $item->base_unit ?: ($item->unit ?: 'Pcs'),
+                        'min_stock' => $item->min_stock,
+                        'status'    => $item->status,
+                        'condition' => $item->condition,
+                    ];
+                })->values(),
+            ];
+        })->values();
+
+        return Inertia::render('Racks/PublicDirectory', [
+            'racks'               => $racks,
+            'highlightedRackCode' => $highlightedRackCode,
+            'scannedQuery'        => $rawQuery !== '' ? $rawQuery : null,
+            'canLogin'            => \Illuminate\Support\Facades\Route::has('login'),
+            'canRegister'         => \Illuminate\Support\Facades\Route::has('register'),
+        ]);
+    }
 }

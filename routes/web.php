@@ -15,6 +15,10 @@ Route::get('/', function () {
     ]);
 });
 
+// Public Read-Only Rack & Inventory Directory (accessible via Barcode/QR Scan from Welcome)
+Route::get('/gudang-rak/{code?}', [\App\Http\Controllers\RackController::class, 'publicDirectory'])
+    ->name('public.racks');
+
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/dashboard', [WarehouseController::class, 'index'])->name('dashboard');
     Route::get('/logs', [WarehouseController::class, 'logs'])->name('logs.index');

@@ -8,6 +8,10 @@ const props = defineProps({
         type: Boolean,
         default: false,
     },
+    publicRedirect: {
+        type: Boolean,
+        default: false,
+    },
 });
 
 const emit = defineEmits(['update:modelValue', 'scanned']);
@@ -108,12 +112,15 @@ function handleScannedCode(rawCode) {
 
     const text = rawCode.trim();
 
-    // 1. If scanned text is already a full URL pointing to /racks/
-    if (text.includes('/racks/')) {
-        const parts = text.split('/racks/');
+    const targetRoute = props.publicRedirect ? 'public.racks' : 'racks.show';
+
+    // 1. If scanned text is already a full URL pointing to /racks/ or /gudang-rak/
+    if (text.includes('/racks/') || text.includes('/gudang-rak/')) {
+        const splitter = text.includes('/racks/') ? '/racks/' : '/gudang-rak/';
+        const parts = text.split(splitter);
         if (parts[1]) {
             const rackPart = parts[1].split('?')[0].split('#')[0];
-            router.visit(route('racks.show', decodeURIComponent(rackPart)));
+            router.visit(route(targetRoute, decodeURIComponent(rackPart)));
             return;
         }
     }
@@ -124,7 +131,7 @@ function handleScannedCode(rawCode) {
             const url = new URL(text);
             const scanParam = url.searchParams.get('scan') || url.searchParams.get('code');
             if (scanParam) {
-                router.visit(route('racks.show', scanParam));
+                router.visit(route(targetRoute, scanParam));
                 return;
             }
             // If it's a URL within the same origin or ngrok
@@ -138,7 +145,7 @@ function handleScannedCode(rawCode) {
     }
 
     // 3. Raw barcode code or rack code (e.g. BC-A01-1024 or A-01)
-    router.visit(route('racks.show', text));
+    router.visit(route(targetRoute, text));
 }
 
 function close() {

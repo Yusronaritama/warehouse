@@ -1,5 +1,5 @@
 <script setup>
-import { Head, Link } from '@inertiajs/vue3';
+import { Head, Link, router } from '@inertiajs/vue3';
 import { ref, onMounted } from 'vue';
 
 // Modular Professional Warehouse Components
@@ -7,6 +7,7 @@ import WarehouseBackground from '@/Components/Warehouse/WarehouseBackground.vue'
 import WarehouseHeaderBar from '@/Components/Warehouse/WarehouseHeaderBar.vue';
 import WarehouseCategoryGrid from '@/Components/Warehouse/WarehouseCategoryGrid.vue';
 import WarehouseInteractiveConsole from '@/Components/Warehouse/WarehouseInteractiveConsole.vue';
+import LiveCameraScanner from '@/Components/Warehouse/LiveCameraScanner.vue';
 
 defineProps({
     canLogin: { type: Boolean, default: false },
@@ -17,6 +18,17 @@ defineProps({
 
 const featuresRef = ref(null);
 const featuresVisible = ref(true);
+const quickBarcodeInput = ref('');
+const isWelcomeScannerOpen = ref(false);
+
+function handleWelcomeBarcodeSubmit() {
+    const code = quickBarcodeInput.value.trim();
+    if (!code) {
+        router.visit(route('public.racks'));
+        return;
+    }
+    router.visit(route('public.racks', code));
+}
 
 onMounted(() => {
     if (typeof IntersectionObserver !== 'undefined' && featuresRef.value) {
@@ -124,6 +136,54 @@ onMounted(() => {
                             <span class="wh-chip-label">Audit Keamanan</span>
                             <span class="wh-chip-val">Log Mutasi Real-Time</span>
                         </div>
+                    </div>
+
+                    <!-- Public Barcode & QR Scanner Card -->
+                    <div class="mt-8 w-full max-w-3xl bg-white/75 backdrop-blur-xl border border-white/90 rounded-2xl p-5 sm:p-6 shadow-xl shadow-sky-900/10 text-left">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                            <div>
+                                <div class="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-sky-700">
+                                    <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                                    Cek Lokasi &amp; Isi Rak Cepat (QR / Barcode)
+                                </div>
+                                <h2 class="text-base sm:text-lg font-bold text-slate-900 mt-0.5">
+                                    Pindai Barcode Rak atau Lihat Semua Isi Gudang
+                                </h2>
+                            </div>
+
+                            <Link
+                                :href="route('public.racks')"
+                                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-400/20 hover:bg-amber-400/35 border border-amber-400/60 text-xs font-bold text-amber-900 transition-colors self-start sm:self-auto shrink-0"
+                            >
+                                Lihat Semua Rak &rarr;
+                            </Link>
+                        </div>
+
+                        <form @submit.prevent="handleWelcomeBarcodeSubmit" class="flex flex-col sm:flex-row gap-2.5">
+                            <input
+                                v-model="quickBarcodeInput"
+                                type="text"
+                                placeholder="Scan / ketik kode rak atau barcode (cth: A-01, BC-A01-...)"
+                                class="flex-1 bg-white/90 border border-sky-200 rounded-xl px-4 py-3 text-sm font-mono text-slate-900 placeholder-slate-400 focus:outline-none focus:border-sky-500"
+                            />
+                            <button
+                                type="submit"
+                                class="px-5 py-3 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white text-sm font-bold shadow-md shadow-sky-500/20 active:scale-95 transition-all shrink-0"
+                            >
+                                Buka Rak
+                            </button>
+                            <button
+                                type="button"
+                                @click="isWelcomeScannerOpen = true"
+                                class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-white/90 hover:bg-sky-50 border border-sky-200 text-sky-700 text-sm font-bold shadow-xs active:scale-95 transition-all shrink-0"
+                            >
+                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                </svg>
+                                Scan Kamera
+                            </button>
+                        </form>
                     </div>
                 </div>
 
@@ -306,6 +366,12 @@ onMounted(() => {
                 </div>
             </div>
         </footer>
+
+        <!-- Public Live Camera Scanner Modal -->
+        <LiveCameraScanner
+            v-model="isWelcomeScannerOpen"
+            :public-redirect="true"
+        />
     </div>
 </template>
 
