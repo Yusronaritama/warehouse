@@ -117,13 +117,16 @@ watch(
 
                                 <template #content>
                                     <div class="px-4 py-2 border-b border-slate-100 text-xs text-slate-500">
-                                        Role: <span class="text-sky-700 font-semibold">Warehouse Supervisor</span>
+                                        Role:
+                                        <span class="font-semibold" :class="$page.props.auth?.isGuest ? 'text-amber-700' : 'text-sky-700'">
+                                            {{ $page.props.auth?.isGuest ? 'Guest (View-Only)' : 'Warehouse Supervisor' }}
+                                        </span>
                                     </div>
-                                    <DropdownLink :href="route('profile.edit')">
+                                    <DropdownLink v-if="!$page.props.auth?.isGuest" :href="route('profile.edit')">
                                         Profile Settings
                                     </DropdownLink>
                                     <DropdownLink :href="route('logout')" method="post" as="button" class="!text-rose-600 hover:!bg-rose-50">
-                                        Log Out
+                                        {{ $page.props.auth?.isGuest ? 'Keluar Mode Tamu' : 'Log Out' }}
                                     </DropdownLink>
                                 </template>
                             </Dropdown>
@@ -156,6 +159,29 @@ watch(
 
         <!-- Main Content Area with Bottom Padding for Mobile Nav -->
         <main class="relative z-10 flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-28 sm:pb-6 page-content-enter">
+            <!-- Guest View-Only Banner -->
+            <div
+                v-if="$page.props.auth?.isGuest"
+                class="mb-5 p-3.5 sm:px-5 rounded-xl bg-amber-400/20 backdrop-blur-xl border border-amber-400/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs"
+            >
+                <div class="flex items-center gap-2.5 text-xs sm:text-sm text-amber-950">
+                    <span class="px-2 py-0.5 rounded-md bg-amber-500 text-white font-mono text-[11px] font-bold shrink-0">
+                        VIEW-ONLY
+                    </span>
+                    <span>
+                        Anda masuk sebagai <strong>Tamu (Guest)</strong>. Seluruh fitur Tambah, Edit, Mutasi Stok, dan Hapus dinonaktifkan.
+                    </span>
+                </div>
+                <Link
+                    :href="route('logout')"
+                    method="post"
+                    as="button"
+                    class="px-3.5 py-1.5 rounded-lg bg-white/90 hover:bg-white border border-amber-400 text-xs font-bold text-amber-900 shadow-xs shrink-0 self-start sm:self-auto"
+                >
+                    Keluar &amp; Login Akun
+                </Link>
+            </div>
+
             <slot />
         </main>
 
@@ -233,7 +259,9 @@ watch(
                         <div>
                             <div class="text-sm font-bold text-slate-900">{{ $page.props.auth.user.name }}</div>
                             <div class="text-xs text-slate-500">{{ $page.props.auth.user.email }}</div>
-                            <div class="text-[11px] text-sky-700 font-semibold mt-0.5">Role: Warehouse Supervisor</div>
+                            <div class="text-[11px] font-semibold mt-0.5" :class="$page.props.auth?.isGuest ? 'text-amber-700' : 'text-sky-700'">
+                                Role: {{ $page.props.auth?.isGuest ? 'Guest (View-Only)' : 'Warehouse Supervisor' }}
+                            </div>
                         </div>
                     </div>
                     <button
@@ -250,6 +278,7 @@ watch(
 
                 <div class="space-y-2">
                     <Link
+                        v-if="!$page.props.auth?.isGuest"
                         :href="route('profile.edit')"
                         @click="showingAccountSheet = false"
                         class="w-full flex items-center gap-3 px-4 py-3 rounded-xl bg-sky-50/80 border border-sky-200/80 text-sm font-semibold text-slate-800 hover:bg-sky-100/80 transition-colors"
@@ -270,7 +299,7 @@ watch(
                         <svg class="w-4 h-4 text-rose-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
                         </svg>
-                        Log Out
+                        {{ $page.props.auth?.isGuest ? 'Keluar Mode Tamu' : 'Log Out' }}
                     </Link>
                 </div>
             </div>

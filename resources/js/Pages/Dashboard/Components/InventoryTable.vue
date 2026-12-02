@@ -1,5 +1,9 @@
 <script setup>
 import { ref, computed } from 'vue';
+import { usePage } from '@inertiajs/vue3';
+
+const page = usePage();
+const isGuest = computed(() => Boolean(page.props.auth?.isGuest));
 
 const props = defineProps({
     items: { type: Array, required: true },
@@ -218,8 +222,9 @@ const filteredItems = computed(() => {
                         <span>Scan Rak</span>
                     </button>
 
-                    <!-- Tombol CTA Utama: + Tambah Barang (bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white) -->
+                    <!-- Tombol CTA Utama: + Tambah Barang -->
                     <button
+                        v-if="!isGuest"
                         type="button"
                         @click="emit('openCreateDrawer')"
                         class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white text-xs font-bold shadow-xs active:scale-95 transition-all"
@@ -398,6 +403,7 @@ const filteredItems = computed(() => {
                             <div class="inline-flex items-center gap-1.5 bg-white/80 border border-white/80 rounded-lg p-1">
                                 <!-- Ghost minus button -->
                                 <button
+                                    v-if="!isGuest"
                                     type="button"
                                     @click="emit('stockOut', item)"
                                     class="w-6 h-6 rounded flex items-center justify-center text-slate-500 hover:bg-sky-50/90 hover:text-slate-900 active:scale-95 transition-all text-xs font-bold"
@@ -408,7 +414,7 @@ const filteredItems = computed(() => {
 
                                 <!-- Angka Stok Font-Mono -->
                                 <span
-                                    class="font-mono font-bold text-sm min-w-[36px] text-center"
+                                    class="font-mono font-bold text-sm min-w-[36px] text-center px-1.5"
                                     :class="item.stock <= item.minStock ? 'text-rose-600' : 'text-slate-900'"
                                 >
                                     {{ item.stock }}
@@ -416,6 +422,7 @@ const filteredItems = computed(() => {
 
                                 <!-- Ghost plus button -->
                                 <button
+                                    v-if="!isGuest"
                                     type="button"
                                     @click="emit('stockIn', item)"
                                     class="w-6 h-6 rounded flex items-center justify-center text-slate-500 hover:bg-sky-50/90 hover:text-slate-900 active:scale-95 transition-all text-xs font-bold"
@@ -429,9 +436,9 @@ const filteredItems = computed(() => {
                             </div>
                         </td>
 
-                        <!-- Kolom 5: Aksi 1-Klik Langsung (Ghost Buttons Soft Aurora) -->
+                        <!-- Kolom 5: Aksi 1-Klik Langsung (Atau Badge View-Only untuk Guest) -->
                         <td class="px-4 py-3.5 whitespace-nowrap text-right">
-                            <div class="flex items-center justify-end gap-1">
+                            <div v-if="!isGuest" class="flex items-center justify-end gap-1">
                                 <!-- Tombol Relokasi (hover:bg-sky-500/15 hover:text-sky-700) -->
                                 <button
                                     type="button"
@@ -468,6 +475,9 @@ const filteredItems = computed(() => {
                                     </svg>
                                 </button>
                             </div>
+                            <span v-else class="inline-flex items-center px-2 py-0.5 rounded-md bg-amber-400/15 border border-amber-400/50 text-[10px] font-mono font-semibold text-amber-800">
+                                View-Only
+                            </span>
                         </td>
                     </tr>
 
@@ -540,6 +550,7 @@ const filteredItems = computed(() => {
                     <!-- Stock Stepper Cepat -->
                     <div class="inline-flex items-center gap-1.5 bg-white/80 border border-white/80 rounded-lg p-1">
                         <button
+                            v-if="!isGuest"
                             type="button"
                             @click="emit('stockOut', item)"
                             class="w-7 h-7 rounded flex items-center justify-center text-slate-500 hover:bg-sky-50/90 hover:text-slate-900 border border-white/80 text-xs font-bold active:scale-95 transition-all"
@@ -547,13 +558,14 @@ const filteredItems = computed(() => {
                         >
                             -
                         </button>
-                        <div class="px-1.5 text-center">
+                        <div class="px-2 text-center">
                             <span class="font-mono font-bold text-xs" :class="item.stock <= item.minStock ? 'text-rose-600' : 'text-slate-900'">
                                 {{ item.stock }}
                             </span>
                             <span class="text-[9px] text-slate-500 block font-mono">{{ item.base_unit || item.unit }}</span>
                         </div>
                         <button
+                            v-if="!isGuest"
                             type="button"
                             @click="emit('stockIn', item)"
                             class="w-7 h-7 rounded flex items-center justify-center text-slate-500 hover:bg-sky-50/90 hover:text-slate-900 border border-white/80 text-xs font-bold active:scale-95 transition-all"
@@ -564,7 +576,7 @@ const filteredItems = computed(() => {
                     </div>
 
                     <!-- Direct Action Buttons (Relokasi, Edit, Hapus) -->
-                    <div class="flex items-center gap-1">
+                    <div v-if="!isGuest" class="flex items-center gap-1">
                         <!-- Relokasi (Soft Aurora Frost) -->
                         <button
                             type="button"
@@ -601,6 +613,9 @@ const filteredItems = computed(() => {
                             </svg>
                         </button>
                     </div>
+                    <span v-else class="inline-flex items-center px-2.5 py-1 rounded-lg bg-amber-400/15 border border-amber-400/50 text-[11px] font-mono font-semibold text-amber-800">
+                        View-Only
+                    </span>
                 </div>
 
                 <!-- Inline Edit Location on Mobile if activated -->

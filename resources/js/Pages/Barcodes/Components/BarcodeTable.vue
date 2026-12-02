@@ -285,9 +285,10 @@ function getCategoryBadge(category) {
                             <td class="py-3 px-3 text-center">
                                 <button
                                     type="button"
-                                    @click="emit('toggleStatus', item)"
-                                    title="Klik untuk ubah status aktif/nonaktif"
-                                    class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-semibold border transition-all"
+                                    :disabled="$page.props.auth?.isGuest"
+                                    @click="!$page.props.auth?.isGuest && emit('toggleStatus', item)"
+                                    :title="$page.props.auth?.isGuest ? 'View-Only' : 'Klik untuk ubah status aktif/nonaktif'"
+                                    class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-semibold border transition-all disabled:cursor-default"
                                     :class="item.status === 'ACTIVE' ? 'bg-emerald-500/15 text-emerald-600 border-emerald-400/50 hover:bg-emerald-500/25' : 'bg-rose-500/15 text-rose-600 border-rose-400/50 hover:bg-rose-500/25'"
                                 >
                                     <span class="h-1.5 w-1.5 rounded-full" :class="item.status === 'ACTIVE' ? 'bg-emerald-500 animate-pulse' : 'bg-rose-500'"></span>
@@ -310,8 +311,9 @@ function getCategoryBadge(category) {
                                         <span>Kelola Rak</span>
                                     </Link>
 
-                                    <!-- Quick Scan & Stock Mutation Modal Button -->
+                                    <!-- Quick Scan & Stock Mutation Modal Button (Hidden for Guest) -->
                                     <button
+                                        v-if="!$page.props.auth?.isGuest"
                                         type="button"
                                         @click="emit('openMutation', item, item.items)"
                                         title="Buka Popup Mutasi Stok Rak Ini (IN / OUT)"
@@ -359,8 +361,9 @@ function getCategoryBadge(category) {
                                         </svg>
                                     </button>
 
-                                    <!-- Delete Barcode -->
+                                    <!-- Delete Barcode (Hidden for Guest) -->
                                     <button
+                                        v-if="!$page.props.auth?.isGuest"
                                         type="button"
                                         @click="emit('deleteBarcode', item)"
                                         title="Hapus Barcode"

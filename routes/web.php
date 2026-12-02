@@ -19,7 +19,11 @@ Route::get('/', function () {
 Route::get('/gudang-rak/{code?}', [\App\Http\Controllers\RackController::class, 'publicDirectory'])
     ->name('public.racks');
 
-Route::middleware(['auth', 'verified'])->group(function () {
+Route::post('/guest-login', [\App\Http\Controllers\Auth\AuthenticatedSessionController::class, 'guestLogin'])
+    ->middleware('guest')
+    ->name('login.guest');
+
+Route::middleware(['auth', 'verified', \App\Http\Middleware\PreventGuestWrite::class])->group(function () {
     Route::get('/dashboard', [WarehouseController::class, 'index'])->name('dashboard');
     Route::get('/logs', [WarehouseController::class, 'logs'])->name('logs.index');
     Route::post('/warehouse/items', [WarehouseController::class, 'storeItem'])->name('warehouse.items.store');
@@ -44,7 +48,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('/barcodes/{barcode}/print-log', [\App\Http\Controllers\BarcodeController::class, 'logPrint'])->name('barcodes.printLog');
 });
 
-Route::middleware('auth')->group(function () {
+Route::middleware(['auth', \App\Http\Middleware\PreventGuestWrite::class])->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');

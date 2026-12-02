@@ -132,7 +132,9 @@ const submit = () => {
                 </PrimaryButton>
 
                 <Link
-                    :href="route('public.racks')"
+                    :href="route('login.guest')"
+                    method="post"
+                    as="button"
                     class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg bg-amber-400/20 hover:bg-amber-400/35 border border-amber-400/60 text-amber-900 font-semibold text-xs sm:text-sm transition-all active:scale-98"
                 >
                     <svg class="w-4 h-4 text-amber-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">

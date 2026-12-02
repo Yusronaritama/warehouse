@@ -252,8 +252,8 @@ function openItemsModal(barcode) {
 
         <!-- Upper Grid: Generator Form & Live Sticker Preview + Quick Scanner -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8">
-            <!-- Left: Generator Form (7 cols) -->
-            <div class="lg:col-span-7">
+            <!-- Left: Generator Form (7 cols, hidden for View-Only Guest) -->
+            <div v-if="!$page.props.auth?.isGuest" class="lg:col-span-7">
                 <BarcodeGenerator
                     :form="form"
                     :racks="props.racks"
@@ -263,8 +263,8 @@ function openItemsModal(barcode) {
                 />
             </div>
 
-            <!-- Right: Live Physical Sticker Preview & Quick Scanner (5 cols) -->
-            <div class="lg:col-span-5 flex flex-col gap-6">
+            <!-- Right: Live Physical Sticker Preview & Quick Scanner -->
+            <div class="flex flex-col gap-6" :class="$page.props.auth?.isGuest ? 'lg:col-span-12' : 'lg:col-span-5'">
                 <!-- Physical Warehouse Sticker Card Preview -->
                 <BarcodePreviewCard
                     :form="form"

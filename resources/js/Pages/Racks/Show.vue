@@ -530,8 +530,8 @@ function getStatusBadge(status) {
                         </p>
                     </div>
 
-                    <!-- Action Buttons: Ubah Nama Rak -->
-                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                    <!-- Action Buttons: Ubah Nama Rak (Hidden for View-Only Guest) -->
+                    <div v-if="!$page.props.auth?.isGuest" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
                         <button
                             type="button"
                             @click="isEditingRackInfo = true"
@@ -802,7 +802,7 @@ function getStatusBadge(status) {
 
                                 <!-- Aksi CRUD: Mutasi, Edit, Hapus -->
                                 <td class="py-3 px-4 whitespace-nowrap text-center">
-                                    <div class="inline-flex items-center gap-1.5">
+                                    <div v-if="!$page.props.auth?.isGuest" class="inline-flex items-center gap-1.5">
                                         <!-- Quick Mutasi IN -->
                                         <button
                                             type="button"
@@ -852,6 +852,9 @@ function getStatusBadge(status) {
                                             </svg>
                                         </button>
                                     </div>
+                                    <span v-else class="inline-flex items-center px-2 py-0.5 rounded-md bg-amber-400/15 border border-amber-400/50 text-[10px] font-mono font-semibold text-amber-800">
+                                        View-Only
+                                    </span>
                                 </td>
                             </tr>
 

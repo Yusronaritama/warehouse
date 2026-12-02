@@ -52,6 +52,7 @@ class HandleInertiaRequests extends Middleware
             ...parent::share($request),
             'auth' => [
                 'user' => $request->user(),
+                'isGuest' => fn () => (bool) ($request->session()->get('is_guest', false) || $request->user()?->email === 'guest@warefive.local'),
             ],
             'facility' => [
                 'name' => 'WH-KRWNG Barat',
